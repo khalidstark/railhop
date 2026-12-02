@@ -1,0 +1,233 @@
+// Every word on the page, in English and Arabic. Figures are not typed here: they come from
+// generated/business_case.json (the team business case) or are computed from the shared data,
+// and reach the text through {placeholders}.
+
+import bc from "@/generated/business_case.json";
+
+export const BC = bc;
+export type Lang = "en" | "ar";
+
+export const fmt = (n: number, d = 0) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+export const money = (n: number) => `${n < 0 ? "−" : n > 0 ? "+" : ""}${fmt(Math.abs(n))}`;
+export function fill(s: string, v: Record<string, string | number>) {
+  return s.replace(/\{(\w+)\}/g, (_, k) => (k in v ? String(v[k]) : `{${k}}`));
+}
+
+const en = {
+  dir: "ltr",
+  nav: { story: "Story", analysis: "Analysis", solution: "Solution", app: "App", business: "Business", try: "Try the app", lang: "عربي", langLabel: "Switch to Arabic" },
+  hero: {
+    kicker: "GIW26 · Track 1: Urban Mobility · Team 10",
+    h1a: "Close the gap.", h1b: "Complete the journey.",
+    lede: "RAILHOP puts bikes at every East Nile Monorail station, so the last kilometre stops being the reason people don't ride.",
+    hint: "Drag to spin · scroll to descend",
+    sats: ["Buildings", "Heat", "Streets"],
+    satSrc: ["GlobalBuildingAtlas", "Earth observation", "OpenStreetMap"],
+    cap: "Three satellites stand for the three data feeds behind every map in this story: buildings, heat and streets.",
+  },
+  egypt: {
+    kicker: "Cairo, Egypt",
+    h: "A new monorail, running almost empty.",
+    p: "The East Nile Monorail links eastern Cairo to the New Administrative Capital. The full line opened on {opened}, with service from {hours}.",
+    stations: "stations", capacity: "capacity a day", riders: "riders a day", used: "of capacity used",
+  },
+  cairo: {
+    kicker: "54.2 km of real track",
+    h: "The train isn't the problem. The last kilometre is.",
+    p: "Stations sit in wide new districts. R3 alone has {units} homes and about {residents} residents, {walk} minutes on foot from a station. AUC has {auc} students and GIU {giu}.",
+  },
+  handoff: { ai: "AI illustration", title: "Down to street level.", sub: "From orbit to the platform at Central Business District station." },
+  city: {
+    loading: "Loading the 3D city…",
+    c0k: "East Nile Monorail · New Capital", c0h: "The train arrives.", c0p: "The monorail runs on its OpenStreetMap track. The buildings are real footprints and heights from GlobalBuildingAtlas, over Esri satellite imagery.",
+    c1k: "The walk", c1h: "{min} minutes on foot.", c1p: "From Central Business District station to the German International University is {m} m on the real street network: about {min} minutes at 4.8 km/h. Too far to walk in the heat, too short for a taxi.",
+    c1b: "By bike on the same streets: {bike} min (15 km/h, assumed).",
+    c2k: "Catchment", c2h: "The circle lies. The street network doesn't.", c2p: "Planners draw a 1 km circle around a station. People walk on streets, and streets stop at fences, medians and missing crossings. From CBD station, 15 minutes of real walking reaches {area} km²: {share}% of the circle.",
+    c2l: ["1 km circle", "5 min", "10 min", "15 min", "25 min walk"],
+    c3k: "Analysis 1 / 3 · Demand", c3h: "Where the people are.", c3p: "The RAILHOP demand model (WorldPop and census population, the TfC survey) scores {cells} cells along the line. Brighter means more people who would use a station.",
+    c4k: "Analysis 2 / 3 · Streets", c4h: "Only real streets carry a ride.", c4p: "Every link between points is routed on the OpenStreetMap street graph, on foot and by bike separately. It matters: at CBD the neighbourhood point is {walk} m on foot but {bike} m by bike.",
+    c4n: "Street segments still need a field survey before a booked ride uses them.",
+    c5k: "Analysis 3 / 3 · Placement", c5h: "44 points. Two per station.", c5p: "Point A sits at the station exit, snapped to the walk network. Point B goes where a max-cover search on the real demand reaches the most people within 250 m, 5 to 25 minutes' walk away.",
+    c5a: "station points", c5b: "neighbourhood points",
+    mapBtn: "Explore the full GIS map",
+    timer: "walking", dist: "distance", from: "CBD station", to: "GIU (reference point)",
+  },
+  solution: {
+    kicker: "The solution",
+    h: "Bikes first. Owners add supply. Riders rebalance.",
+    steps: [
+      { t: "Bikes first", p: "{bpp} bikes at each of the {points} points: {bikes} bikes. Ride the last stretch, then return the bike to any point, so no redistribution van is needed. Scooters come later, only inside campuses." },
+      { t: "Owners add supply", p: "Verified owners add inspected bikes during set hours and earn {share}% of net ride revenue, with insurance. New owner bikes join once rides pass {gate} per vehicle a day." },
+      { t: "Riders rebalance", p: "When one point runs empty and another overflows, riders earn HopPoints for moving a bike. Points are paid only after the delivery is verified." },
+    ],
+    hop: "+150 HopPoints",
+    sim: "SIMULATED in the demo",
+  },
+  app: {
+    kicker: "The app",
+    h: "Same student, same station, three options.",
+    p: "The RAILHOP web app compares walking, biking and the shuttle on the real network, books a bike with parking held at the other end, and shows operations the change at once.",
+    demo: "DEMO MODE — NOT LIVE",
+    open: "Open the guided demo",
+    still: "The live app loads here once it is deployed next to this page.",
+    steps: [
+      ["Compare", "Search “GIU”: walk, bike or shuttle, on real paths."],
+      ["Conditions", "Close a road: the bike route turns red and says why."],
+      ["Book & scan", "A 30-minute ride, parking held at the destination, QR unlock (simulated lock)."],
+      ["Return", "Drop the bike at the GIU point: the Ops count updates live."],
+      ["Owner mode", "“Your bike is on a ride”: earnings, never the rider's location."],
+      ["Missions", "Move 1 bike from A to B: +150 HopPoints after verification."],
+      ["EN ↔ AR", "Full Arabic, right to left."],
+    ],
+  },
+  biz: {
+    kicker: "Business model",
+    h: "Honest numbers.",
+    p: "Every figure below comes from the team business case (2 December 2026) and keeps its label.",
+    fare: "Fare", fareF: "{first} EGP for the first km, then {per} EGP per km", km: "km", egp: "EGP", fareEx: "A {km} km ride costs", fareRef: "Reference study average: {ref} EGP",
+    bike: "One bike", bikeCost: "cost a month", bikeBE: "rides a day to break even",
+    ridesT: "Rides per bike per day", ridesBE: "Break-even", ridesBase: "Base case (5% capture)", ridesNacto: "NACTO average, station bikes",
+    pl: "Monthly result by scenario", plFull: "Full network (bikes + scooters)", plBikes: "Bikes only",
+    scen: { Low: "Low", Base: "Base", High: "High" },
+    bikesOnly: "Bikes only, base case", perMonth: "EGP a month", payback: "payback in about {m} months",
+    fullNet: "Full network, base case",
+    uni: "One university contract closes the gap", uniP: "{n} students × {pass} EGP a month = {rev} EGP, more than the {gap} EGP monthly gap.",
+    students: "students",
+    rollout: "Rollout", gate: "Gate", capex: "Capex",
+    risks: "Risks we track", kpis: "What we measure",
+    capexOwner: "owner-funded",
+  },
+  cta: {
+    h: "Close the gap. Complete the journey.",
+    p: "Try the guided demo of the app, or explore the full analysis map.",
+    app: "Try the app", map: "Explore the map",
+    team: "Team 10 · GIW26 · Track 1: Urban Mobility",
+    credits: "Data and credits",
+    creditList: [
+      "Streets, stations, monorail track: © OpenStreetMap contributors (ODbL)",
+      "Population: WorldPop; census counts; TfC survey (demand model)",
+      "Buildings: GlobalBuildingAtlas (TUM), heights estimated",
+      "Earth: NASA Blue Marble and Black Marble; satellites: NASA 3D Resources (Aqua, Suomi NPP)",
+      "Satellite imagery in the city view: Esri World Imagery",
+      "Ridership 8,000/day and capacity: Metro and Monorail chairman, July 2026",
+      "Money figures: GIW26 Business Case (Station Hopper), Team 10, 2 Dec 2026",
+    ],
+    note: "Geography and analysis use real data. Bikes, bookings, shuttles and HopPoints in the app are simulated and labelled. The opening dive video is an AI illustration.",
+  },
+  labels: { DERIVED: "DERIVED", OBSERVED: "OBSERVED", SIMULATED: "SIMULATED" },
+  source: "Source",
+};
+
+type Copy = typeof en;
+
+const ar: Copy = {
+  dir: "rtl",
+  nav: { story: "الحكاية", analysis: "التحليل", solution: "الحل", app: "التطبيق", business: "نموذج العمل", try: "جرّب التطبيق", lang: "EN", langLabel: "Switch to English" },
+  hero: {
+    kicker: "GIW26 · المسار 1: التنقل الحضري · الفريق 10",
+    h1a: "نسدّ الفجوة.", h1b: "ونكمّل الرحلة.",
+    lede: "RAILHOP يضع دراجات عند كل محطة من محطات مونوريل شرق النيل، حتى لا يبقى الكيلومتر الأخير سببًا لعدم ركوب القطار.",
+    hint: "اسحب للتدوير · مرّر للنزول",
+    sats: ["المباني", "الحرارة", "الشوارع"],
+    satSrc: ["GlobalBuildingAtlas", "رصد الأرض", "OpenStreetMap"],
+    cap: "ثلاثة أقمار صناعية ترمز لمصادر البيانات الثلاثة وراء كل خريطة هنا: المباني والحرارة والشوارع.",
+  },
+  egypt: {
+    kicker: "القاهرة، مصر",
+    h: "مونوريل جديد يسير شبه فارغ.",
+    p: "يربط مونوريل شرق النيل شرق القاهرة بالعاصمة الإدارية الجديدة. افتُتح الخط كاملًا في {opened}، ويعمل من {hours}.",
+    stations: "محطة", capacity: "سعة يومية", riders: "راكب يوميًا", used: "من السعة مستخدمة",
+  },
+  cairo: {
+    kicker: "54.2 كم من المسار الحقيقي",
+    h: "القطار ليس المشكلة. المشكلة في الكيلومتر الأخير.",
+    p: "المحطات في أحياء جديدة واسعة. في R3 وحدها {units} وحدة ونحو {residents} ساكن، على بعد {walk} دقيقة سيرًا من المحطة. وفي الجامعة الأمريكية {auc} طالب، وفي الجامعة الألمانية الدولية {giu}.",
+  },
+  handoff: { ai: "رسم توضيحي بالذكاء الاصطناعي", title: "إلى مستوى الشارع.", sub: "من المدار إلى رصيف محطة حي المال والأعمال." },
+  city: {
+    loading: "جارٍ تحميل المدينة ثلاثية الأبعاد…",
+    c0k: "مونوريل شرق النيل · العاصمة الجديدة", c0h: "القطار يصل.", c0p: "يسير المونوريل على مساره في OpenStreetMap. المباني بصماتها وارتفاعاتها حقيقية من GlobalBuildingAtlas، فوق صور Esri الفضائية.",
+    c1k: "المشي", c1h: "{min} دقيقة سيرًا.", c1p: "من محطة حي المال والأعمال إلى الجامعة الألمانية الدولية {m} م على شبكة الشوارع الحقيقية: نحو {min} دقيقة بسرعة 4.8 كم/س. بعيد جدًا للمشي في الحر، وقريب جدًا لسيارة أجرة.",
+    c1b: "بالدراجة على نفس الشوارع: {bike} دقيقة (15 كم/س، افتراض).",
+    c2k: "نطاق الخدمة", c2h: "الدائرة تكذب. شبكة الشوارع لا تكذب.", c2p: "يرسم المخططون دائرة نصف قطرها 1 كم حول المحطة. لكن الناس تمشي في الشوارع، والشوارع تتوقف عند الأسوار والجزر الوسطى والمعابر الناقصة. من محطة حي المال، 15 دقيقة من المشي الحقيقي تصل إلى {area} كم²: {share}% فقط من الدائرة.",
+    c2l: ["دائرة 1 كم", "5 د", "10 د", "15 د", "25 د مشي"],
+    c3k: "التحليل 1 / 3 · الطلب", c3h: "أين يسكن الناس.", c3p: "نموذج الطلب في RAILHOP (سكان WorldPop والتعداد، ومسح TfC) يقيّم {cells} خلية على طول الخط. الأكثر سطوعًا يعني ناسًا أكثر سيستخدمون المحطة.",
+    c4k: "التحليل 2 / 3 · الشوارع", c4h: "الرحلة لا تمر إلا في شوارع حقيقية.", c4p: "كل وصلة بين النقاط محسوبة على شبكة شوارع OpenStreetMap، مشيًا وبالدراجة كلٌّ على حدة. والفرق كبير: في حي المال، نقطة الحي على بعد {walk} م مشيًا لكن {bike} م بالدراجة.",
+    c4n: "ما زالت أجزاء الشوارع تحتاج إلى مسح ميداني قبل أن تمر بها رحلة محجوزة.",
+    c5k: "التحليل 3 / 3 · المواقع", c5h: "44 نقطة. نقطتان لكل محطة.", c5p: "النقطة A عند مخرج المحطة على شبكة المشي. والنقطة B حيث يصل بحث التغطية القصوى على الطلب الحقيقي إلى أكبر عدد من الناس في نطاق 250 م، على بعد 5 إلى 25 دقيقة مشيًا.",
+    c5a: "نقاط المحطات", c5b: "نقاط الأحياء",
+    mapBtn: "استكشف خريطة التحليل كاملة",
+    timer: "مشي", dist: "المسافة", from: "محطة حي المال", to: "الجامعة الألمانية (نقطة مرجعية)",
+  },
+  solution: {
+    kicker: "الحل",
+    h: "الدراجات أولًا. الملّاك يضيفون. الركاب يعيدون التوزيع.",
+    steps: [
+      { t: "الدراجات أولًا", p: "{bpp} دراجات في كل نقطة من {points} نقطة: {bikes} دراجة. اركب المسافة الأخيرة ثم أعد الدراجة إلى أي نقطة، فلا حاجة لسيارة إعادة توزيع. السكوتر لاحقًا وداخل الحرم الجامعي فقط." },
+      { t: "الملّاك يضيفون", p: "ملّاك موثّقون يضيفون دراجات مفحوصة في ساعات محددة ويحصلون على {share}% من صافي إيراد الرحلات، مع تأمين. تنضم دراجات الملّاك حين تتجاوز الرحلات {gate} لكل مركبة يوميًا." },
+      { t: "الركاب يعيدون التوزيع", p: "حين تفرغ نقطة وتمتلئ أخرى، يكسب الركاب نقاط HopPoints مقابل نقل دراجة، ولا تُصرف إلا بعد التحقق من التسليم." },
+    ],
+    hop: "+150 HopPoints",
+    sim: "محاكاة في العرض",
+  },
+  app: {
+    kicker: "التطبيق",
+    h: "نفس الطالب، نفس المحطة، ثلاثة خيارات.",
+    p: "تطبيق RAILHOP يقارن المشي والدراجة والشاتل على الشبكة الحقيقية، ويحجز دراجة مع موقف محجوز في الطرف الآخر، ويُظهر التغيير للتشغيل فورًا.",
+    demo: "وضع العرض — ليس مباشرًا",
+    open: "افتح العرض الموجَّه",
+    still: "يظهر التطبيق المباشر هنا بعد نشره بجوار هذه الصفحة.",
+    steps: [
+      ["قارن", "ابحث عن «GIU»: مشي أو دراجة أو شاتل، على مسارات حقيقية."],
+      ["الظروف", "أغلق طريقًا: يتحول مسار الدراجة للأحمر ويوضح السبب."],
+      ["احجز وامسح", "رحلة 30 دقيقة، موقف محجوز عند الوصول، فتح بالـQR (قفل محاكى)."],
+      ["أعد الدراجة", "اتركها عند نقطة الجامعة: يتحدث عدد التشغيل فورًا."],
+      ["وضع المالك", "«دراجتك في رحلة»: الأرباح، دون موقع الراكب أبدًا."],
+      ["المهام", "انقل دراجة من A إلى B: ‎+150 HopPoints بعد التحقق."],
+      ["EN ↔ عربي", "عربي كامل من اليمين لليسار."],
+    ],
+  },
+  biz: {
+    kicker: "نموذج العمل",
+    h: "أرقام صادقة.",
+    p: "كل رقم هنا من دراسة الجدوى الخاصة بالفريق (2 ديسمبر 2026) ومعه تصنيفه.",
+    fare: "الأجرة", fareF: "{first} جنيه لأول كم، ثم {per} جنيه لكل كم", km: "كم", egp: "جنيه", fareEx: "رحلة {km} كم تكلف", fareRef: "متوسط الدراسة المرجعية: {ref} جنيه",
+    bike: "دراجة واحدة", bikeCost: "تكلفة شهرية", bikeBE: "رحلة يوميًا لنقطة التعادل",
+    ridesT: "رحلات لكل دراجة يوميًا", ridesBE: "التعادل", ridesBase: "الحالة الأساسية (استقطاب 5%)", ridesNacto: "متوسط NACTO، دراجات المحطات",
+    pl: "النتيجة الشهرية حسب السيناريو", plFull: "الشبكة كاملة (دراجات + سكوتر)", plBikes: "دراجات فقط",
+    scen: { Low: "منخفض", Base: "أساسي", High: "مرتفع" },
+    bikesOnly: "دراجات فقط، الحالة الأساسية", perMonth: "جنيه شهريًا", payback: "استرداد في نحو {m} شهرًا",
+    fullNet: "الشبكة كاملة، الحالة الأساسية",
+    uni: "عقد جامعة واحد يسد الفجوة", uniP: "{n} طالبًا × {pass} جنيه شهريًا = {rev} جنيه، أكثر من الفجوة الشهرية {gap} جنيه.",
+    students: "طالب",
+    rollout: "خطة الإطلاق", gate: "شرط الانتقال", capex: "الاستثمار",
+    risks: "مخاطر نتابعها", kpis: "ما نقيسه",
+    capexOwner: "بتمويل الملّاك",
+  },
+  cta: {
+    h: "نسدّ الفجوة. ونكمّل الرحلة.",
+    p: "جرّب العرض الموجَّه للتطبيق، أو استكشف خريطة التحليل كاملة.",
+    app: "جرّب التطبيق", map: "استكشف الخريطة",
+    team: "الفريق 10 · GIW26 · المسار 1: التنقل الحضري",
+    credits: "البيانات والمصادر",
+    creditList: en_credits(),
+    note: "الجغرافيا والتحليل من بيانات حقيقية. الدراجات والحجوزات والشاتل وHopPoints في التطبيق محاكاة ومعلَّمة. فيديو النزول الافتتاحي رسم توضيحي بالذكاء الاصطناعي.",
+  },
+  labels: { DERIVED: "مشتق", OBSERVED: "مرصود", SIMULATED: "محاكاة" },
+  source: "المصدر",
+};
+
+function en_credits() {
+  return [
+    "الشوارع والمحطات ومسار المونوريل: © مساهمو OpenStreetMap (ODbL)",
+    "السكان: WorldPop، التعداد، مسح TfC (نموذج الطلب)",
+    "المباني: GlobalBuildingAtlas (TUM)، الارتفاعات تقديرية",
+    "الأرض: NASA Blue Marble وBlack Marble؛ الأقمار: NASA 3D Resources (Aqua، Suomi NPP)",
+    "الصور الفضائية في عرض المدينة: Esri World Imagery",
+    "الركاب 8,000 يوميًا والسعة: رئيس هيئة المترو والمونوريل، يوليو 2026",
+    "الأرقام المالية: دراسة جدوى GIW26 (Station Hopper)، الفريق 10، 2 ديسمبر 2026",
+  ];
+}
+
+export const COPY: Record<Lang, Copy> = { en, ar };
+export type { Copy };

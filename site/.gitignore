@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+generated/
+public/data/
+public/tiles/
+public/assets/
+public/maplibre/
+*.tsbuildinfo
+AGENTS.md
