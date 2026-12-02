@@ -1,0 +1,21 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+const page = await browser.newPage();
+const errs=[]; page.on('pageerror', e=>errs.push(e.message)); page.on('console', m=>m.type()==='error'&&errs.push(m.text()));
+await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true });
+await page.evaluateOnNewDocument(() => localStorage.setItem('railhop.ui.v1', JSON.stringify({state:{lang:'en',onboarded:true,mode:'rider',demo:{active:false,step:0}},version:0})));
+await page.goto('http://localhost:5175/app/', { waitUntil: 'networkidle2' });
+const sw = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return !!r.active; });
+await new Promise(r=>setTimeout(r,6000));
+// installability via CDP
+const cdp = await page.createCDPSession();
+const inst = await cdp.send('Page.getInstallabilityErrors').catch(e=>({err:String(e)}));
+await page.goto('http://localhost:5175/app/routes', { waitUntil: 'networkidle2' });
+await new Promise(r=>setTimeout(r,5000));
+await page.setOfflineMode(true);
+await page.reload({ waitUntil: 'domcontentloaded' });
+await new Promise(r=>setTimeout(r,6000));
+const offline = await page.evaluate(() => ({ markers: document.querySelectorAll('.rh-marker').length, routes: !!document.querySelector('[data-testid="opt-bike"]'), banner: !!document.querySelector('[data-testid="demo-banner"]') }));
+await page.screenshot({ path: 'rh-offline.png' });
+console.log(JSON.stringify({ sw, inst, offline, errs: errs.slice(0,5) }, null, 1));
+await browser.close();
