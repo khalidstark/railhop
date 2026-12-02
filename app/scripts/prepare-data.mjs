@@ -42,6 +42,7 @@ for (const sub of ['images', 'models']) {
     if (f.startsWith('.')) continue;
     // Only the files the app uses (keeps the deploy small).
     if (sub === 'models' && !APP_MODELS.includes(f)) continue;
+    if (sub === 'images' && !/^(onboarding-|logo)/.test(f)) continue;
     fs.mkdirSync(path.join(pub, 'assets', sub), { recursive: true });
     fs.copyFileSync(path.join(src, f), path.join(pub, 'assets', sub, f));
     assetFiles.push(`${sub}/${f}`);

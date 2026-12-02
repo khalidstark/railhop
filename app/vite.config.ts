@@ -27,7 +27,6 @@ export default defineConfig({
         theme_color: '#102A43',
         background_color: '#102A43',
         lang: 'en',
-        dir: 'auto',
         categories: ['travel', 'navigation'],
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
