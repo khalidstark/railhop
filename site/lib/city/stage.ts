@@ -268,7 +268,7 @@ export function createCityStage(container: HTMLElement): CityStage {
     } });
     map.addLayer(layer);
     map.addLayer({ id: "stations", type: "circle", source: "stations", paint: {
-      "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 14, 7], "circle-color": "#ffffff", "circle-stroke-color": NAVY, "circle-stroke-width": 2, "circle-opacity": 1, "circle-stroke-opacity": 1,
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 14, 7, 15.2, 6, 16, 0], "circle-color": "#ffffff", "circle-stroke-color": NAVY, "circle-stroke-width": 2, "circle-opacity": 1, "circle-stroke-opacity": 1,
     } });
     map.addLayer({ id: "points-halo", type: "circle", source: "points", filter: ["<", ["get", "order"], 0], paint: {
       "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 9, 14, 22], "circle-color": ["match", ["get", "kind"], "station", TEAL, SKY], "circle-opacity": 0.22, "circle-blur": 0.6,
@@ -405,7 +405,7 @@ export function createCityStage(container: HTMLElement): CityStage {
     if (n !== lastPoints) { lastPoints = n; map.setFilter("points", ["<", ["get", "order"], n]); map.setFilter("points-halo", ["<", ["get", "order"], n]); }
 
     // Train: glides into CBD station as the first chapter centres, waits, then leaves.
-    const trainS = cbdM - 1500 * (1 - smooth(-1.2, -0.05, p)) + 2600 * smooth(1.6, 3.2, p);
+    const trainS = cbdM - 1500 * (1 - smooth(-1.2, 0.35, p)) + 2600 * smooth(1.6, 3.2, p);
     cars.forEach((car, i) => {
       const { pos, heading } = track!.at(trainS - i * (CAR_LEN + 0.8), car.position);
       pos.z = 12 - 1.2;

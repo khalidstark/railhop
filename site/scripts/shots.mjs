@@ -1,6 +1,6 @@
 // Screenshots of every chapter: node scripts/shots.mjs <url> <outdir> <w> <h> <mobile 0|1> [prefix]
-// Uses the scratchpad CDP helper (headless Chrome). Scrolls each chapter's middle to the screen's middle.
-import { launch } from "/private/tmp/claude-501/-Users-khalid-Downloads/0f972ab7-65c2-4d40-98cc-eef08f56f6ef/scratchpad/cdp.mjs";
+// Uses the CDP helper in this folder (headless Chrome). Scrolls each chapter's middle to the screen's middle.
+import { launch } from "./cdp.mjs";
 import fs from "node:fs";
 const [, , url, out, w, h, mob, prefix = ""] = process.argv;
 fs.mkdirSync(out, { recursive: true });
