@@ -44,24 +44,20 @@ export function MapStage() {
     if (!ref.current || mapRef.current) return;
     const map = createMap(ref.current);
     mapRef.current = map;
+    if (import.meta.env.DEV) (window as unknown as { __rhMap: MLMap }).__rhMap = map;
     map.on('load', () => {
       addBaseLayers(map, api.data);
       map.addSource('rh-routes', { type: 'geojson', data: empty });
       map.addSource('rh-closure', { type: 'geojson', data: empty });
       map.addSource('rh-progress', { type: 'geojson', data: empty });
       map.addLayer({ id: 'rh-route-casing', type: 'line', source: 'rh-routes', filter: ['==', ['get', 'sel'], true], paint: { 'line-color': '#ffffff', 'line-width': 10, 'line-opacity': 0.95 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
-      map.addLayer({
-        id: 'rh-route',
-        type: 'line',
-        source: 'rh-routes',
-        paint: {
-          'line-color': ['match', ['get', 'mode'], 'walk', '#102A43', 'bike', '#16B8A6', 'shuttle', '#4C85E8', 'old', '#9AA9B6', '#16B8A6'],
-          'line-width': ['case', ['==', ['get', 'sel'], true], 6, 3],
-          'line-opacity': ['case', ['==', ['get', 'sel'], true], 1, 0.55],
-          'line-dasharray': ['match', ['get', 'mode'], 'walk', ['literal', [0.6, 1.6]], 'old', ['literal', [1, 1.5]], ['literal', [1, 0]]],
-        },
-        layout: { 'line-cap': 'round', 'line-join': 'round' },
-      });
+      const routePaint = {
+        'line-color': ['match', ['get', 'mode'], 'walk', '#102A43', 'bike', '#16B8A6', 'shuttle', '#4C85E8', 'old', '#9AA9B6', '#16B8A6'],
+        'line-width': ['case', ['==', ['get', 'sel'], true], 6, 3],
+        'line-opacity': ['case', ['==', ['get', 'sel'], true], 1, 0.55],
+      } as const;
+      map.addLayer({ id: 'rh-route', type: 'line', source: 'rh-routes', filter: ['!', ['in', ['get', 'mode'], ['literal', ['walk', 'old']]]], paint: routePaint as never, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+      map.addLayer({ id: 'rh-route-dashed', type: 'line', source: 'rh-routes', filter: ['in', ['get', 'mode'], ['literal', ['walk', 'old']]], paint: { ...(routePaint as object), 'line-dasharray': [0.8, 1.6] } as never, layout: { 'line-join': 'round' } });
       map.addLayer({ id: 'rh-closure', type: 'line', source: 'rh-closure', paint: { 'line-color': '#D64545', 'line-width': 7, 'line-opacity': 0.9 }, layout: { 'line-cap': 'round' } });
       map.addLayer({ id: 'rh-closure-x', type: 'line', source: 'rh-closure', paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-dasharray': [1, 2] } });
       map.addLayer({ id: 'rh-progress', type: 'line', source: 'rh-progress', paint: { 'line-color': '#0E8F81', 'line-width': 7 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
@@ -147,7 +143,7 @@ export function MapStage() {
     const first = sceneKey !== lastSceneKey.current;
     lastSceneKey.current = sceneKey;
     const dur = reduced() ? 0 : 1400;
-    const mobile = window.innerWidth < 900;
+    const H = map.getContainer().clientHeight || window.innerHeight;
 
     if (scene.kind !== 'ride' && bikeMarker.current) {
       bikeMarker.current.remove();
@@ -158,7 +154,7 @@ export function MapStage() {
       routes.setData(empty);
       closure.setData(empty);
       progress.setData(empty);
-      if (first) map.fitBounds([[31.31, 29.99], [31.78, 30.075]], { padding: { top: 140, bottom: mobile ? 250 : 200, left: 24, right: 24 }, pitch: 0, bearing: 0, duration: dur });
+      if (first) map.fitBounds([[31.31, 29.99], [31.78, 30.075]], { padding: { top: 130, bottom: Math.round(H * 0.42), left: 20, right: 20 }, pitch: 0, bearing: 0, duration: dur });
     } else if (scene.kind === 'routes') {
       const opts = planCbdToGiu(d, snap);
       const feats: GeoJSON.Feature[] = [];
@@ -174,14 +170,14 @@ export function MapStage() {
       progress.setData(empty);
       if (first) {
         const b = bbox([...d.routes['CBD-GIU-bike'].coords, ...d.routes['CBD-GIU-bike-detour'].coords]);
-        map.fitBounds(b, { padding: { top: 120, bottom: mobile ? Math.round(window.innerHeight * 0.5) : 360, left: 40, right: 40 }, pitch: 45, bearing: -20, duration: dur, maxZoom: 15 });
+        map.fitBounds(b, { padding: { top: 80, bottom: Math.round(H * 0.56) + 12, left: 36, right: 36 }, pitch: 35, bearing: 0, duration: dur, maxZoom: 15.5 });
       }
     } else if (scene.kind === 'point') {
       routes.setData(empty);
       closure.setData(empty);
       progress.setData(empty);
       const p = d.pointById[scene.id];
-      if (first && p) map.easeTo({ center: p.lngLat, zoom: 16, pitch: 55, bearing: 25, duration: dur, padding: { top: 60, bottom: mobile ? Math.round(window.innerHeight * 0.45) : 300, left: 0, right: 0 } });
+      if (first && p) map.easeTo({ center: p.lngLat, zoom: 16, pitch: 55, bearing: 25, duration: dur, padding: { top: 60, bottom: Math.round(H * 0.6), left: 0, right: 0 } });
     } else if (scene.kind === 'mission') {
       const m = snap.missions.find((x) => x.id === scene.missionId);
       if (m) {
@@ -189,7 +185,7 @@ export function MapStage() {
         routes.setData({ type: 'FeatureCollection', features: [line(r.coords, { mode: 'bike', sel: true })] });
         closure.setData(empty);
         progress.setData(empty);
-        if (first) map.fitBounds(bbox(r.coords), { padding: { top: 120, bottom: mobile ? Math.round(window.innerHeight * 0.5) : 340, left: 40, right: 40 }, pitch: 40, bearing: 160, duration: dur });
+        if (first) map.fitBounds(bbox(r.coords), { padding: { top: 80, bottom: Math.round(H * 0.56), left: 40, right: 40 }, pitch: 35, bearing: 0, duration: dur });
       }
     } else if (scene.kind === 'ride') {
       const trip = snap.trips.find((t) => t.id === scene.tripId);
@@ -206,7 +202,7 @@ export function MapStage() {
         bikeMarker.current = new maplibregl.Marker({ element: el }).setLngLat(pos.p).addTo(map);
       } else bikeMarker.current.setLngLat(pos.p);
       if (first) {
-        map.easeTo({ center: pos.p, zoom: 16.2, pitch: 58, bearing: pos.bearing, duration: dur, padding: { top: 160, bottom: mobile ? Math.round(window.innerHeight * 0.36) : 260, left: 0, right: 0 } });
+        map.easeTo({ center: pos.p, zoom: 16.2, pitch: 58, bearing: pos.bearing, duration: dur, padding: { top: 180, bottom: Math.round(H * 0.3), left: 0, right: 0 } });
       } else if (!map.isMoving()) {
         map.easeTo({ center: pos.p, bearing: pos.bearing, duration: reduced() ? 0 : 900, easing: (x) => x });
       }

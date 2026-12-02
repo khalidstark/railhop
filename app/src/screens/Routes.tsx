@@ -101,7 +101,7 @@ export function Routes() {
         </div>
       </div>
 
-      <Sheet maxH="66%">
+      <Sheet maxH="56%">
         <div className="flex items-center justify-between">
           <h1 className="text-[19px] font-extrabold tracking-tight text-navy">{t('routes.title')}</h1>
           <span className="text-[11px] font-semibold text-muted">{fmtTime(lang, s.now)}</span>
@@ -194,7 +194,7 @@ export function Routes() {
         <div className="sticky bottom-0 -mx-5 mt-3 bg-gradient-to-t from-white via-white to-white/0 px-5 pb-1 pt-3">
           {sel === 'bike' ? (
             <div className="flex gap-2">
-              <Btn variant="secondary" onClick={() => nav(`/point/${CBD_ID}`)} icon={<Navigation className="h-4 w-4" />}>
+              <Btn variant="secondary" onClick={() => nav(`/point/${CBD_ID}`)} icon={<Navigation className="h-4 w-4" />} className="!px-3 whitespace-nowrap">
                 {t('routes.pointDetail')}
               </Btn>
               <Btn full disabled={!o.bookable} onClick={() => nav('/quote')} testid="book-bike">

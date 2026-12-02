@@ -76,7 +76,7 @@ export const S = {
   'routes.fareUnknown': ['Unknown', 'غير معروف'],
   'routes.shuttleInfo': ['Shuttle seat booking is not part of this demo', 'حجز مقاعد الحافلة ليس ضمن هذا العرض'],
   'routes.walkInfo': ['Walking needs no booking', 'المشي لا يحتاج إلى حجز'],
-  'routes.pointDetail': ['Point details', 'تفاصيل النقطة'],
+  'routes.pointDetail': ['Point', 'النقطة'],
   'routes.dataNote': ['Every number shows where it comes from. Tap a tag to learn more.', 'كل رقم يوضح مصدره. اضغط على الوسم لمعرفة المزيد.'],
   'leg.walkAll': ['Walk the whole way', 'مشي طوال الطريق'],
   'leg.walkToPoint': ['Walk to bike point', 'مشي إلى نقطة الدراجات'],

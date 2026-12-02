@@ -49,6 +49,8 @@ export function addBaseLayers(map: MLMap, data: AppData) {
   const before = firstSymbolId(map);
   const origin = window.location.origin;
   if (map.getLayer('building')) map.setLayoutProperty('building', 'visibility', 'none');
+  // Road-shield layers filter on a numeric field that is null for most Cairo roads (console noise); not needed here.
+  for (const l of map.getStyle().layers) if (/shield/.test(l.id)) map.removeLayer(l.id);
   map.addSource('rh-buildings', {
     type: 'vector',
     tiles: [`${origin}${import.meta.env.BASE_URL}tiles/buildings/{z}/{x}/{y}.pbf`],
@@ -65,8 +67,8 @@ export function addBaseLayers(map: MLMap, data: AppData) {
       'source-layer': 'buildings',
       minzoom: 13,
       paint: {
-        'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'h'], 3, '#dfe6ee', 15, '#c9d5e1', 40, '#a9bccf'],
-        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.2, ['get', 'h']],
+        'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'h'], 3], 3, '#dfe6ee', 15, '#c9d5e1', 40, '#a9bccf'],
+        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.2, ['coalesce', ['get', 'h'], 3]],
         'fill-extrusion-opacity': 0.82,
       },
     },
@@ -117,7 +119,9 @@ export function createMap(container: HTMLElement, opts: { interactive?: boolean 
   });
   map.on('error', (e) => {
     // tile/network hiccups are expected offline; keep the console clean
-    if ((e as { error?: Error }).error?.message?.includes('Failed to fetch')) return;
+    const msg = (e as { error?: Error }).error?.message ?? '';
+    if (msg.includes('Failed to fetch') || msg.includes('AbortError')) return;
+    console.warn('map:', msg);
   });
   return map;
 }
