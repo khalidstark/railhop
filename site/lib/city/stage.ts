@@ -11,6 +11,7 @@ import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { asset } from "../assets";
 import { lerp, smooth } from "../orbit/geo3";
+import { R, D } from "./facts";
 
 type LngLat = [number, number];
 type FC = GeoJSON.FeatureCollection;
@@ -27,11 +28,9 @@ export type CityStage = {
   setActive: (a: boolean) => void;
   onFrame: (cb: (i: CityInfo) => void) => void;
   ready: Promise<void>;
-  facts: Promise<CityFacts>;
   dispose: () => void;
 };
 
-export type CityFacts = { walkM: number; walkMin: number; bikeMin: number; isoArea15: number; isoShare: number; cells: number; cbdWalkB: number; cbdBikeB: number };
 
 const CBD: LngLat = [31.6891649, 30.0172912];
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
@@ -40,22 +39,6 @@ const TEAL = "#16B8A6", SKY = "#4C85E8", AMBER = "#F3AC4D", NAVY = "#102A43";
 const getJSON = <T = FC>(u: string): Promise<T> => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
 
 // ---- geometry helpers ---------------------------------------------------------------------
-const R = 6371008.8, D = Math.PI / 180;
-function ringArea(ring: number[][]) {
-  const lat0 = ring[0][1] * D;
-  let s = 0;
-  for (let i = 0; i < ring.length - 1; i++) {
-    const [x1, y1] = [ring[i][0] * D * R * Math.cos(lat0), ring[i][1] * D * R];
-    const [x2, y2] = [ring[i + 1][0] * D * R * Math.cos(lat0), ring[i + 1][1] * D * R];
-    s += x1 * y2 - x2 * y1;
-  }
-  return Math.abs(s) / 2;
-}
-function polyArea(g: GeoJSON.Geometry): number {
-  if (g.type === "Polygon") return ringArea(g.coordinates[0]) - g.coordinates.slice(1).reduce((a, r) => a + ringArea(r), 0);
-  if (g.type === "MultiPolygon") return g.coordinates.reduce((a, poly) => a + ringArea(poly[0]) - poly.slice(1).reduce((b, r) => b + ringArea(r), 0), 0);
-  return 0;
-}
 function circle(center: LngLat, radiusM: number, n = 128): GeoJSON.Feature {
   const ring: number[][] = [];
   for (let i = 0; i <= n; i++) {
@@ -177,8 +160,6 @@ export function createCityStage(container: HTMLElement): CityStage {
     getJSON<{ lon: number[]; lat: number[]; w: number[] }>("/data/demand_cells_corridor.json"), getJSON("/data/demo_routes.geojson"), getJSON("/data/railhop_points.geojson"),
   ]);
 
-  let resolveFacts!: (f: CityFacts) => void;
-  const facts = new Promise<CityFacts>((r) => { resolveFacts = r; });
 
   // three.js scene, filled once the data is in
   const scene = new THREE.Scene();
@@ -215,18 +196,9 @@ export function createCityStage(container: HTMLElement): CityStage {
     const k = track.total / trackF.properties.length_m;
     cbdM = (trackF.properties.stops.find((s) => s.station_id === "S132")?.m ?? 44537) * k;
     const walkF = routes.features.find((f) => f.properties?.route_id === "CBD-GIU-walk") as GeoJSON.Feature<GeoJSON.LineString>;
-    const bikeF = routes.features.find((f) => f.properties?.route_id === "CBD-GIU-bike");
     walk = new Path(walkF.geometry.coordinates as LngLat[], toLocal);
 
-    // Facts computed from the data (never typed in)
     const isoCbd = iso.features.filter((f) => f.properties?.station_id === "S132");
-    const a15 = polyArea(isoCbd.find((f) => f.properties?.band_min === 15)!.geometry) / 1e6;
-    const cbdB = points.features.find((f) => f.properties?.point_id === "S132-B")!.properties!;
-    resolveFacts({
-      walkM: walkF.properties!.length_m, walkMin: walkF.properties!.minutes, bikeMin: bikeF?.properties?.minutes ?? 0,
-      isoArea15: a15, isoShare: (a15 / (Math.PI * 1 * 1)) * 100, cells: cells.lon.length,
-      cbdWalkB: cbdB.walk_from_station_m, cbdBikeB: cbdB.bike_from_station_m,
-    });
 
     // ---- 2D layers ----
     const order = [...points.features].sort((a, b) => (a.properties!.station_no - b.properties!.station_no) || (a.properties!.kind === "station" ? -1 : 1));
@@ -268,7 +240,7 @@ export function createCityStage(container: HTMLElement): CityStage {
     } });
     map.addLayer(layer);
     map.addLayer({ id: "stations", type: "circle", source: "stations", paint: {
-      "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 14, 7, 15.2, 6, 16, 0], "circle-color": "#ffffff", "circle-stroke-color": NAVY, "circle-stroke-width": 2, "circle-opacity": 1, "circle-stroke-opacity": 1,
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 14, 7, 15.2, 6, 16, 0], "circle-color": "#ffffff", "circle-stroke-color": NAVY, "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 15.2, 2, 16, 0], "circle-opacity": 1, "circle-stroke-opacity": 1,
     } });
     map.addLayer({ id: "points-halo", type: "circle", source: "points", filter: ["<", ["get", "order"], 0], paint: {
       "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 9, 14, 22], "circle-color": ["match", ["get", "kind"], "station", TEAL, SKY], "circle-opacity": 0.22, "circle-blur": 0.6,
@@ -450,7 +422,7 @@ export function createCityStage(container: HTMLElement): CityStage {
     setProgress: (x) => { target = x; },
     setActive: (a) => { if (a && !active) { last = performance.now(); key = ""; } active = a; },
     onFrame: (cb) => { frameCb = cb; },
-    ready, facts,
+    ready,
     dispose: () => {
       disposed = true;
       cancelAnimationFrame(raf);

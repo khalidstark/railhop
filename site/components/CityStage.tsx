@@ -6,7 +6,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { CityFacts, CityStage as Stage } from "@/lib/city/stage";
+import type { CityStage as Stage } from "@/lib/city/stage";
+import { loadFacts, type CityFacts } from "@/lib/city/facts";
 import { reducedMotion, webglOk } from "@/lib/motion";
 import { useChapters } from "./useChapters";
 import { useLang } from "./Lang";
@@ -27,8 +28,9 @@ export default function CityStage() {
   useEffect(() => {
     const section = root.current!;
     const setMode = (m: string) => section.setAttribute("data-mode", m);
-    if (reducedMotion() || !webglOk()) { setMode("static"); return; }
     let gone = false;
+    loadFacts().then((f) => { if (!gone) setFacts(f); }).catch(() => {});
+    if (reducedMotion() || !webglOk()) { setMode("static"); return () => { gone = true; }; }
     const io = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting) || stage.current) return;
       io.disconnect();
@@ -37,7 +39,6 @@ export default function CityStage() {
         try {
           const s = createCityStage(mapEl.current!);
           stage.current = s;
-          s.facts.then((f) => { if (!gone) setFacts(f); });
           s.ready.then(() => { if (!gone) setMode("live"); });
           s.onFrame((i) => {
             const walkOn = i.walker.on;
