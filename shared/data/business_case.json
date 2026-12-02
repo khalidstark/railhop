@@ -1,0 +1,53 @@
+{
+  "_source": "GIW26 Business Case (Station Hopper), Team 10, business section by Ahmed Momtaz, 2 December 2026, from Final Business Model v2 (1 December 2026). Copied as written; labels as in the document.",
+  "_rule": "Site and app must read every money/demand figure from this file. Do not invent or round differently.",
+  "line": {
+    "stations": 22, "opened": "2026-06-27", "riders_per_day": 8000, "capacity_per_day": 500000, "utilization_pct": 1.6,
+    "hours": "6 AM to 6 PM", "student_discount_pct": 50,
+    "source": "Metro and Monorail chairman, July 2026 (almasryalyoum.com/news/details/4344504)", "label": "SOURCED"
+  },
+  "access_gap": { "r3_units": 24000, "r3_residents": 100000, "r3_walk_to_station_min": 15, "auc_students": 6880, "giu_students": 3000, "label": "SOURCED" },
+  "network": { "points": 44, "points_per_station": 2, "bikes_per_point": 3, "scooters_per_point": 2, "bikes": 132, "scooters": 88, "return_rule": "Vehicles must be returned to a parking point", "label": "PLAN" },
+  "fare": { "first_km_egp": 10, "per_km_after_egp": 4.5, "example_2km_egp": 14.5, "reference_study_avg_egp": 14.6, "label": "ASSUMPTION" },
+  "demand": {
+    "method": "8,000 boardings/day x capture rate, split across 44 points",
+    "scenarios": [
+      { "name": "Low",  "capture_pct": 2,  "trips_per_point_day": 3.6,  "network_trips_day": 160, "trips_per_vehicle_day": 0.7 },
+      { "name": "Base", "capture_pct": 5,  "trips_per_point_day": 9.1,  "network_trips_day": 400, "trips_per_vehicle_day": 1.8 },
+      { "name": "High", "capture_pct": 10, "trips_per_point_day": 18.2, "network_trips_day": 800, "trips_per_vehicle_day": 3.6 }
+    ],
+    "nacto_benchmark": { "scooter": 2.9, "station_bike": 5.1, "source": "NACTO, Sept 2025" },
+    "label": "ASSUMPTION (capture rates)"
+  },
+  "unit_economics": {
+    "bike": { "price_egp": 7000, "monthly_cost_egp": 514, "breakeven_rides_day": 1.2, "net_base_egp": 253, "net_high_egp": 1020 },
+    "scooter": { "price_egp": 11500, "monthly_cost_egp": 932, "breakeven_rides_day": 2.2, "net_base_egp": -165, "net_high_egp": 602 },
+    "assumptions": "24-month life, maintenance 1.5%/month, theft reserve 1%/month, payment fee 3%, insurance 3%/year, charging 2.58 EGP/kWh, overhead 50,000 EGP/month placeholder",
+    "label": "ASSUMPTION"
+  },
+  "financials_monthly_egp": {
+    "capex": { "bikes": 924000, "scooters": 1012000, "total": 1936000 },
+    "full_network": { "Low": -132411, "Base": -31143, "High": 137637 },
+    "full_network_yearly": { "Low": "-1.59M", "Base": "-0.37M", "High": "+1.65M" },
+    "bikes_only": { "Low": -50358, "Base": 50910, "High": 219690 },
+    "with_3_owner_vehicles_per_point": { "Low": -157728, "Base": -80415, "High": 72541 },
+    "breakeven": { "network_trips_day": 474, "trips_per_point_day": 10.8, "capture_pct": 5.9 },
+    "payback": { "full_network_base": "none", "full_network_high_months": 14, "bikes_only_base_months": 18 },
+    "label": "MODEL OUTPUT on assumptions"
+  },
+  "university": {
+    "bikes_per_100_students": 23, "breakeven_egp_per_student_month": 122, "breakeven_range": [90, 180],
+    "pass_egp_month": 300, "net_per_100_students_egp_month": 17000,
+    "subscribers_to_close_gap": 183, "subscribers_revenue_egp_month": 54900, "gap_closed_egp_month": 31143,
+    "label": "ILLUSTRATIVE (not signed)"
+  },
+  "owners": { "cash_share_of_net_ride_revenue_pct": 25, "terms": "insurance, inspection at intake, points or discounts plus cash share", "add_owners_above_rides_per_vehicle_day": 2.5, "label": "TERMS AGREED" },
+  "rollout": [
+    { "phase": 0, "name": "Contract", "what": "Approach GIU and AUC for a pilot subscription", "capex_egp": 0, "gate": "One signed or written commitment" },
+    { "phase": 1, "name": "Bike pilot", "what": "10 to 15 points (GIU, AUC, R3, densest areas), 3 bikes each", "capex_egp": [210000, 315000], "bikes": [30, 45], "gate": "Rides per vehicle near 1.8 a day or better; real fare and cost data" },
+    { "phase": 2, "name": "Scale", "what": "Add scooters inside campuses and compounds", "capex_egp": 1012000, "gate": "Street ban scope verified; scooter durability proven" },
+    { "phase": 3, "name": "Owners", "what": "Open the owner fleet", "capex_egp": "owner-funded", "gate": "Above 2.5 rides per vehicle per day" }
+  ],
+  "risks": ["E-scooter street ban in Cairo (6 Nov 2025), New Capital scope unverified", "Capture rates unproven", "Monorail hours 6 AM to 6 PM", "Cheap scooter durability", "Fare, overhead and insurance are assumptions", "Ridership may count unique riders", "Ramp-up slower than steady state"],
+  "kpis": ["Rides per vehicle per day", "Capture rate vs 5.9% break-even", "Average fare", "Subscribers signed", "Cost per vehicle per month"]
+}

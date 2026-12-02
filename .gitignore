@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.next/
+out/
+.vercel/
+.env
+*.env
+.env.*
+.DS_Store
+assets/raw/
