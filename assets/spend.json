@@ -63,5 +63,8 @@
   }
  ],
  "credits_after_3d": 50.42,
- "note": "rigging: 5 credits without animation, 8 with; two walk rigs came out broken (kept in raw/, not used)"
+ "note": "rigging: 5 credits without animation, 8 with; two walk rigs came out broken (kept in raw/, not used)",
+ "credits_end": 6.67,
+ "video": "seedance_2_5 omni_reference 720p 5s from cropped gpt_image_2_6 still (pyramids/Cairo Tower cropped out: not visible from New Capital), 35 credits",
+ "images": "7 x gpt_image_2_6 medium 1k (1 credit each) + hero still 2k (1.75)"
 }

@@ -12,9 +12,9 @@ Code must load these paths and fall back to simple geometry or a CSS still while
 | assets/models/pedestrian.glb | Student, static A-pose, 1.75 m tall when scaled (no animation clip: the Higgsfield walk rig failed). Animate walking procedurally: glide along the path, small vertical bob (~3 cm at 2 steps/s) and slight sway | site walker, map walkers |
 | assets/models/rider.glb | Person riding a bike (static pose) | site, map |
 | assets/models/minibus.glb | Feeder shuttle minibus | site, app shuttle option |
-| assets/images/logo-mark.png | RAILHOP mark, transparent | all |
+| (logo) | Use the RAILHOP logo SVG from the teammate prototype (Railhop_RealMap_IdentityFlow_Prototype.html header). No generated logo | all |
 | assets/images/onboarding-{1,2,3}.webp | App onboarding illustrations | app |
-| assets/images/chapter-*.webp | Section art for the website | site |
-| assets/video/hero-dive.mp4 (+ hero-dive.jpg poster) | AI illustration: dive from above New Capital to a monorail station. Always shown with the label "AI illustration" | site |
+| assets/images/chapter-{walk,owners,rebalance,network}.webp | Editorial illustrations (16:9) for website sections: the long walk in the heat; owners add inspected bikes; riders rebalance for HopPoints; the 2-points-per-station network | site |
+| assets/video/hero-dive.mp4 (+ hero-dive.jpg poster) | 5 s, 1280x720, no audio, 1 MB. AI illustration: the monorail pulls into an elevated station, camera drops to a teal bike point and a student rides off. Always shown with the label "AI illustration" | site |
 
 `assets/spend.json` is the Higgsfield credit ledger. Hard stop at 100 credits.
