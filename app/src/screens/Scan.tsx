@@ -158,10 +158,10 @@ export function Scan() {
           {t('scan.simulate')}
         </Btn>
         <div className="flex gap-2">
-          <Btn variant="ghost" className="flex-1 text-white ring-1 ring-white/15 hover:bg-white/10" onClick={startCamera} icon={<Camera className="h-4 w-4" />} disabled={phase !== 'idle'}>
+          <Btn variant="onDark" className="flex-1" onClick={startCamera} icon={<Camera className="h-4 w-4" />} disabled={phase !== 'idle'}>
             {t('scan.camera')}
           </Btn>
-          <Btn variant="ghost" className="flex-1 text-white ring-1 ring-white/15 hover:bg-white/10" onClick={showQr} icon={<QrCode className="h-4 w-4" />} disabled={!bikeId}>
+          <Btn variant="onDark" className="flex-1" onClick={showQr} icon={<QrCode className="h-4 w-4" />} disabled={!bikeId}>
             {t('scan.testQr')}
           </Btn>
         </div>
@@ -174,7 +174,7 @@ export function Scan() {
           }}
         >
           <input value={manual} onChange={(e) => setManual(e.target.value)} placeholder="RH-000" aria-label="Bike ID" dir="ltr" className="min-h-[44px] flex-1 rounded-xl bg-white/10 px-3 text-[15px] font-semibold text-white outline-none ring-1 ring-white/15 placeholder:text-white/35 focus:ring-teal" />
-          <Btn variant="ghost" type="submit" className="text-white ring-1 ring-white/15">
+          <Btn variant="onDark" type="submit">
             OK
           </Btn>
         </form>

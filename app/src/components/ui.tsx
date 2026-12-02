@@ -60,18 +60,26 @@ export function DataTag({ kind, note, dark = false }: { kind: string; note?: str
   }, [open]);
   return (
     <span ref={ref} className="relative inline-flex">
-      <button
-        type="button"
+      <span
+        role="button"
+        tabIndex={0}
         onClick={(e) => {
           e.stopPropagation();
           setOpen((o) => !o);
         }}
-        className={`inline-flex h-[18px] items-center rounded-[5px] px-1.5 text-[9.5px] font-bold uppercase tracking-wider ring-1 ring-inset ${dark ? 'bg-white/10 text-white/85 ring-white/20' : KIND_STYLE[kind] ?? KIND_STYLE.UNKNOWN}`}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            setOpen((o) => !o);
+          }
+        }}
+        className={`inline-flex h-[18px] cursor-help items-center rounded-[5px] px-1.5 text-[9.5px] font-bold uppercase tracking-wider ring-1 ring-inset ${dark ? 'bg-white/10 text-white/85 ring-white/20' : KIND_STYLE[kind] ?? KIND_STYLE.UNKNOWN}`}
         aria-label={`${kind}: ${t(`dk.${kind}`)}`}
         dir="ltr"
       >
         {kind}
-      </button>
+      </span>
       <AnimatePresence>
         {open && (
           <motion.span
@@ -92,7 +100,7 @@ export function DataTag({ kind, note, dark = false }: { kind: string; note?: str
 type BtnProps = {
   children: ReactNode;
   onClick?: () => void | Promise<unknown>;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'dark';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'dark' | 'onDark' | 'onDarkDanger';
   full?: boolean;
   disabled?: boolean;
   icon?: ReactNode;
@@ -110,6 +118,8 @@ export function Btn({ children, onClick, variant = 'primary', full, disabled, ic
     ghost: 'bg-transparent text-navy hover:bg-navy/5',
     danger: 'bg-white text-danger ring-1 ring-danger/30 hover:bg-red-50',
     dark: 'bg-navy text-white hover:bg-navy-2',
+    onDark: 'bg-white/[.06] text-white ring-1 ring-white/15 hover:bg-white/10',
+    onDarkDanger: 'bg-white/[.06] text-[#ffb3b3] ring-1 ring-white/15 hover:bg-white/10',
   }[variant];
   return (
     <button

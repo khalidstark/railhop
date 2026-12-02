@@ -145,7 +145,7 @@ export const S = {
   'res.cancel': ['Cancel reservation', 'إلغاء الحجز'],
   'res.cancelled': ['Reservation cancelled', 'تم إلغاء الحجز'],
   'res.expired': ['Reservation expired', 'انتهى الحجز'],
-  'res.ff': ['+5 min (demo clock)', '+٥ د (ساعة العرض)'],
+  'res.ff': ['+5 min · demo clock', '+٥ د · ساعة العرض'],
   'res.none': ['No active reservation', 'لا يوجد حجز نشط'],
   'res.directions': ['{m} m walk from the station exit', '{m} م سيرًا من مخرج المحطة'],
 

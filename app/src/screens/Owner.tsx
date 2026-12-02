@@ -65,7 +65,7 @@ export function Owner() {
           <ShieldCheck className="h-4 w-4 text-teal" /> {t('own.inspected')}
         </div>
         {o.onRide && (
-          <Btn variant="ghost" className="relative mt-3 text-white ring-1 ring-white/15 hover:bg-white/10" onClick={() => api.endOwnerRide()} icon={<Square className="h-4 w-4" />} testid="owner-end-ride">
+          <Btn variant="onDark" className="relative mt-3" onClick={() => api.endOwnerRide()} icon={<Square className="h-4 w-4" />} testid="owner-end-ride">
             {t('own.endRide')}
           </Btn>
         )}

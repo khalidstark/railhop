@@ -25,7 +25,7 @@ export function Reservation() {
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-navy p-8 text-center text-white" data-testid="reservation-none">
         <p className="text-lg font-bold">{last?.status === 'EXPIRED' ? t('res.expired') : last?.status === 'CANCELLED' ? t('res.cancelled') : t('res.none')}</p>
         <Btn onClick={() => nav('/routes')}>{t('routes.book')}</Btn>
-        <Btn variant="ghost" className="text-white" onClick={() => nav('/')}>
+        <Btn variant="onDark" onClick={() => nav('/')}>
           {t('nav.home')}
         </Btn>
       </div>
@@ -92,12 +92,12 @@ export function Reservation() {
             {t('res.scan')}
           </Btn>
           <div className="flex gap-2">
-            <Btn variant="ghost" className="flex-1 text-white ring-1 ring-white/15 hover:bg-white/10" onClick={() => api.fastForward(5 * 60_000)} icon={<FastForward className="h-4 w-4" />}>
+            <Btn variant="onDark" className="flex-1" onClick={() => api.fastForward(5 * 60_000)} icon={<FastForward className="h-4 w-4" />}>
               {t('res.ff')}
             </Btn>
             <Btn
-              variant="ghost"
-              className="flex-1 text-[#ff9a9a] ring-1 ring-white/15 hover:bg-white/10"
+              variant="onDarkDanger"
+              className="flex-1"
               testid="cancel-res"
               onClick={async () => {
                 const r = await api.cancelBooking(b.id);

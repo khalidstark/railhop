@@ -215,7 +215,7 @@ export function MapStage() {
 
   return (
     <div className="absolute inset-0" dir="ltr">
-      <div ref={ref} className="absolute inset-0" data-coach="map" aria-label="Map of the East Nile Monorail corridor with RAILHOP bike points" role="region" />
+      <div ref={ref} className="h-full w-full" data-coach="map" aria-label="Map of the East Nile Monorail corridor with RAILHOP bike points" role="region" />
       {!loaded && (
         <div className="absolute inset-0 grid place-items-center bg-cloud">
           <div className="flex flex-col items-center gap-3">

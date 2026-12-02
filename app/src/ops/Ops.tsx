@@ -79,7 +79,11 @@ function OpsMap({ points, moves }: { points: Record<string, PointState>; moves: 
     }
   }, [points, moves, loaded]);
 
-  return <div ref={ref} className="absolute inset-0" dir="ltr" />;
+  return (
+    <div className="absolute inset-0" dir="ltr">
+      <div ref={ref} className="h-full w-full" />
+    </div>
+  );
 }
 
 export function Ops() {
