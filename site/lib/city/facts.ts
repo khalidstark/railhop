@@ -3,7 +3,7 @@
 
 export const R = 6371008.8, D = Math.PI / 180;
 
-export type CityFacts = { walkM: number; walkMin: number; bikeMin: number; isoArea15: number; isoShare: number; cells: number; cbdWalkB: number; cbdBikeB: number };
+export type CityFacts = { walkM: number; walkMin: number; bikeMin: number; isoArea15: number; isoShare: number; cells: number; cbdWalkB: number; cbdBikeB: number; cbdLineB: number };
 
 export function ringArea(ring: number[][]) {
   const lat0 = ring[0][1] * D;
@@ -30,9 +30,12 @@ export async function loadFacts(): Promise<CityFacts> {
   const walk = routes.features.find((f) => f.properties?.route_id === "CBD-GIU-walk")!.properties!;
   const bike = routes.features.find((f) => f.properties?.route_id === "CBD-GIU-bike")?.properties;
   const a15 = polyArea(iso.features.find((f) => f.properties?.station_id === "S132" && f.properties?.band_min === 15)!.geometry) / 1e6;
-  const b = points.features.find((f) => f.properties?.point_id === "S132-B")!.properties!;
+  const pa = points.features.find((f) => f.properties?.point_id === "S132-A")!, pb = points.features.find((f) => f.properties?.point_id === "S132-B")!;
+  const b = pb.properties!;
+  const [ax, ay] = (pa.geometry as GeoJSON.Point).coordinates, [bx, by] = (pb.geometry as GeoJSON.Point).coordinates;
+  const line = Math.hypot((ax - bx) * R * Math.cos(((ay + by) / 2) * D) * D, (ay - by) * R * D);
   return {
     walkM: walk.length_m, walkMin: walk.minutes, bikeMin: bike?.minutes ?? 0, isoArea15: a15, isoShare: (a15 / Math.PI) * 100,
-    cells: cells.lon.length, cbdWalkB: b.walk_from_station_m, cbdBikeB: b.bike_from_station_m,
+    cells: cells.lon.length, cbdWalkB: b.walk_from_station_m, cbdBikeB: b.bike_from_station_m, cbdLineB: line,
   };
 }
