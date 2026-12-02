@@ -281,11 +281,13 @@ export function createGlobeScene(canvas: HTMLCanvasElement, labels: HTMLElement[
   let aspect = 1;
   const drag = { lat: 0, lon: 0, vlat: 0, vlon: 0, mx: 0, my: 0 };
 
+  // Text sits left in English and right in Arabic: the globe takes the other side.
+  const side = () => (document.documentElement.dir === "rtl" ? -1 : 1);
   function globe(lat: number, lon: number, dist: number, offX: number, offY = 0): Cam {
     // Phones: the text sits on top, so the globe moves into the lower half and pulls back to fit the width.
     const portrait = aspect < 0.9;
     const d = portrait ? dist * Math.min(1.6, 0.9 / aspect) : dist;
-    return { pos: llToVec(lat, lon, d), target: new THREE.Vector3(), up: Y.clone(), offX: portrait ? 0 : offX, offY: portrait ? (offY || 0.22) : offY };
+    return { pos: llToVec(lat, lon, d), target: new THREE.Vector3(), up: Y.clone(), offX: portrait ? 0 : offX * side(), offY: portrait ? (offY || 0.22) : offY };
   }
   function above(lat: number, lon: number, alt: number, tiltDeg: number, offX: number): Cam {
     // From above a place and to its south, tilted `tilt` from straight down, looking at it.
@@ -293,7 +295,7 @@ export function createGlobeScene(canvas: HTMLCanvasElement, labels: HTMLElement[
     const a = portrait ? alt * Math.min(1.9, 1.05 / aspect) : alt;
     const target = llToVec(lat, lon, 1);
     const pos = llToVec(lat - (a * 57.3) * Math.tan(tiltDeg * DEG), lon, 1 + a);
-    return { pos, target, up: target.clone().normalize(), offX: portrait ? 0 : offX, offY: portrait ? 0.16 : 0 };
+    return { pos, target, up: target.clone().normalize(), offX: portrait ? 0 : offX * side(), offY: portrait ? 0.16 : 0 };
   }
   const keys: ((p: number) => Look)[] = [
     () => ({ ...globe(16, 18, 5.2, 0.2), satScale: 0.1, labels: 1, line: 0, beacon: 0, stars: 1 }),

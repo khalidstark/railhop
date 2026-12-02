@@ -296,9 +296,14 @@ export function createCityStage(container: HTMLElement): CityStage {
       const { pos } = track.at(i * 45 + 20, new THREE.Vector3());
       m4.compose(pos.setZ((BEAM_Z - BEAM_H) / 2), q.identity(), sc.set(1, 1, BEAM_Z - BEAM_H)); piers.setMatrixAt(i, m4);
     }
-    // Station platform at CBD: a long canopy over the beam.
-    const plat = new THREE.Mesh(new THREE.BoxGeometry(90, 22, 1.2), new THREE.MeshStandardMaterial({ color: 0x16b8a6, roughness: 0.4, emissive: 0x0b5c53, emissiveIntensity: 0.4 }));
-    { const { pos, heading } = track.at(cbdM, new THREE.Vector3()); plat.position.set(pos.x, pos.y, BEAM_Z + 9); plat.rotation.z = heading; }
+    // Station at CBD: two side platforms along the beam (no roof, so the train stays in view).
+    const plat = new THREE.Group();
+    {
+      const { pos, heading } = track.at(cbdM, new THREE.Vector3());
+      const pm = new THREE.MeshStandardMaterial({ color: 0x16b8a6, roughness: 0.4, emissive: 0x0b5c53, emissiveIntensity: 0.5 });
+      [-1, 1].forEach((side) => { const b = new THREE.Mesh(new THREE.BoxGeometry(110, 6, 1.4), pm); b.position.set(0, side * 9, 0); plat.add(b); });
+      plat.position.set(pos.x, pos.y, BEAM_Z - 1); plat.rotation.z = heading;
+    }
     scene.add(beam, piers, plat);
 
     const [monoUrl, walkUrl, personUrl] = await Promise.all([asset("models/monorail.glb"), asset("models/pedestrian_walk.glb"), asset("models/pedestrian.glb")]);

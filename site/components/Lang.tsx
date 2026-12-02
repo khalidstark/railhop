@@ -13,7 +13,10 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let saved: string | null = null;
     try { saved = localStorage.getItem("railhop-lang"); } catch { /* no storage */ }
-    const q = new URLSearchParams(location.search).get("lang");
+    const params = new URLSearchParams(location.search);
+    // ?clean=1 hides the text and chrome (used to render the fallback stills from the live stages).
+    if (params.get("clean") === "1") document.documentElement.classList.add("clean");
+    const q = params.get("lang");
     const l = (q || saved) === "ar" ? "ar" : "en";
     if (l !== "en") setLang(l); // eslint-disable-line react-hooks/set-state-in-effect
   }, []);
