@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dev-dist/
+public/data/
+public/tiles/
+public/assets/
+public/vendor/
+*.local
+.env
