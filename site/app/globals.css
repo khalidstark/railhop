@@ -449,3 +449,15 @@ html[dir="rtl"] .bubble > div { border-radius: 18px 18px 6px 18px; }
 .hud > * { position: absolute; left: 0; top: 0; width: max-content; opacity: 0; transition: opacity .4s; will-change: transform; }
 .walker-chip { display: flex; }
 .walker-chip::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; transform: rotate(45deg); }
+
+/* Solution cards: motion scenes instead of pictures */
+.sol-scene { margin: -12px -12px 4px; }
+.scene { display: block; width: 100%; height: auto; }
+.sol-card h3 { display: flex; align-items: center; gap: 12px; }
+.sol-card h3 .kic { width: 38px; height: 38px; border-radius: 13px; }
+.sol-card .sol-n { margin-inline-start: auto; font: 800 13px/1 var(--display); color: #A8B5C3; }
+.sol-card { background: #FFFDF9; }
+.sol-sticky { background: radial-gradient(80% 70% at 50% 35%, #fff, #EAF1F4 70%) !important; border-radius: 32px !important; }
+.row-h { display: inline-flex; align-items: center; gap: 10px; }
+.business .kic, .solution .kic { background: #E3F6F3; color: #0E8C7E; }
+.dots i { background: var(--teal); border-radius: 50% 50% 45% 45%; }

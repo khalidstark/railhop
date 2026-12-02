@@ -64,6 +64,7 @@ const en = {
     ],
     hop: "+150 HopPoints",
     sim: "SIMULATED in the demo",
+    scenes: { bikes: ["Monorail station", "RAILHOP point"] as [string, string], owners: ["Owner", "Inspected bike", "Owner's share"] as [string, string, string], hop: ["Full point", "Empty point"] as [string, string] },
   },
   app: {
     kicker: "The app",
@@ -173,6 +174,7 @@ const ar: Copy = {
     ],
     hop: "+150 HopPoints",
     sim: "محاكاة في العرض",
+    scenes: { bikes: ["محطة المونوريل", "نقطة RAILHOP"] as [string, string], owners: ["المالك", "دراجة مفحوصة", "حصة المالك"] as [string, string, string], hop: ["نقطة ممتلئة", "نقطة فارغة"] as [string, string] },
   },
   app: {
     kicker: "التطبيق",
