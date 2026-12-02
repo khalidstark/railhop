@@ -117,6 +117,9 @@ export function Routes() {
         </div>
 
         <div className="mt-3 flex flex-col gap-2" data-coach="options">
+          <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-muted">
+            {t('routes.distNote')} <DataTag kind="DERIVED" note="Shortest paths on the OSM street graph" />
+          </div>
           {opts.map((x) => (
             <OptionCard key={x.id} o={x} selected={x.id === sel} onSelect={() => setSel(x.id)} />
           ))}

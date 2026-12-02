@@ -63,6 +63,7 @@ export const S = {
   'mode.bike': ['Bike', 'دراجة'],
   'mode.shuttle': ['Shuttle', 'حافلة مغذّية'],
   'routes.free': ['Free', 'مجاني'],
+  'routes.distNote': ['Distances on the real street network', 'المسافات على شبكة الشوارع الحقيقية'],
   'routes.fastest': ['Fastest', 'الأسرع'],
   'routes.unavailable': ['Unavailable', 'غير متاح'],
   'routes.rerouted': ['Re-routed', 'تم تغيير المسار'],
