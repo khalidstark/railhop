@@ -85,7 +85,7 @@ export function createBikeScene(canvas: HTMLCanvasElement): BikeScene {
   const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
   renderer.setPixelRatio(dpr);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
@@ -144,7 +144,7 @@ export function createBikeScene(canvas: HTMLCanvasElement): BikeScene {
     mover.position.copy(hopPos);
     (arc.material as THREE.MeshBasicMaterial).opacity = a2 * 0.6;
     // Camera: closer on the single bike, wider for two points.
-    const dist = lerp(lerp(5.2, 6.6, a1), 9.2, a2) * (camera.aspect < 0.9 ? 1.35 : 1);
+    const dist = lerp(lerp(5.2, 7.2, a1), 11.5, a2) * (camera.aspect < 0.9 ? 1.35 : 1);
     camera.position.set(dist * 0.55, dist * 0.42, dist * 0.78);
     camera.lookAt(0, lerp(0.9, 0.6, a1), 0);
     renderer.render(scene, camera);

@@ -243,7 +243,7 @@ export function createCityStage(container: HTMLElement): CityStage {
 
     map.addLayer({ id: "demand", type: "heatmap", source: "demand", paint: {
       "heatmap-weight": ["interpolate", ["linear"], ["get", "w"], 0, 0, 4, 0.35, 30, 1],
-      "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 9, 0.8, 13, 1.6],
+      "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 9, 0.45, 13, 0.9],
       "heatmap-radius": ["interpolate", ["exponential", 2], ["zoom"], 9, 5, 12, 20, 14, 60],
       "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(16,42,67,0)", 0.15, "rgba(76,133,232,0.55)", 0.4, "rgba(22,184,166,0.8)", 0.7, "rgba(243,172,77,0.92)", 1, "rgba(255,246,228,1)"],
       "heatmap-opacity": 0,
@@ -255,7 +255,7 @@ export function createCityStage(container: HTMLElement): CityStage {
     map.addLayer({ id: "links-walk", type: "line", source: "links", filter: ["==", ["get", "mode"], "walk"], layout: { "line-cap": "round" },
       paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1, 14, 2.5], "line-dasharray": [1, 1.6], "line-opacity": 0 } });
     map.addLayer({ id: "links-bike", type: "line", source: "links", filter: ["==", ["get", "mode"], "bike"], layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": TEAL, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.4, 14, 4], "line-opacity": 0 } });
+      paint: { "line-color": TEAL, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.6, 13, 4, 15, 6], "line-opacity": 0 } });
     map.addLayer({ id: "walk-all", type: "line", source: "walkAll", layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": "#ffffff", "line-width": 3, "line-dasharray": [0.6, 1.6], "line-opacity": 0 } });
     map.addLayer({ id: "walk-done", type: "line", source: "walkDone", layout: { "line-cap": "round", "line-join": "round" },
@@ -340,7 +340,7 @@ export function createCityStage(container: HTMLElement): CityStage {
     },
     () => ({ c: [31.6905, 30.0155], z: 13.55, pitch: 28, bearing: 0, op: op({ bld: 0.7, iso: 1, circle: 1, walk: 0.4, stations: 1 }) }),
     () => ({ c: corridor, z: 10.55, pitch: 32, bearing: -6, op: op({ demand: 1, stations: 1, bld: 0.5 }) }),
-    () => ({ c: [31.4925, 30.0262], z: 13.1, pitch: 50, bearing: 18, op: op({ links: 1, demand: 0.3, stations: 1, bld: 0.8 }) }),
+    () => ({ c: [31.6935, 30.0105], z: 13.2, pitch: 48, bearing: 20, op: op({ links: 1, demand: 0.15, stations: 1, bld: 0.8 }) }),
     () => ({ c: corridor, z: 10.65, pitch: 42, bearing: 4, op: op({ points: 1, links: 0.45, demand: 0.35, stations: 1, bld: 0.5 }) }),
   ];
 
@@ -412,7 +412,7 @@ export function createCityStage(container: HTMLElement): CityStage {
       const s = walk.total * f;
       const { heading } = walk.at(s, walker.position);
       walker.rotation.z = heading;
-      walker.visible = p > 0.3 && p < 2.6;
+      walker.visible = p > 0.3 && p < 1.75;
       const ds = Math.abs(p - prevP);
       if (mixer) mixer.update(Math.min(0.2, ds * 22));
       else {

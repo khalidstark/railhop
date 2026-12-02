@@ -12,6 +12,9 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Line2 } from "three/addons/lines/Line2.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { lerp, llToVec, smooth, sunVec } from "./geo3";
 import * as S from "./shaders";
 import { reducedMotion } from "../motion";
@@ -129,18 +132,16 @@ export function createGlobeScene(canvas: HTMLCanvasElement, labels: HTMLElement[
   // ---- The monorail on the globe -----------------------------------------------------------
   // The real OSM track (monorail_east.geojson) as a glowing tube with a pulse running along it,
   // its 22 stops as dots, and a beacon over Cairo for the zoom from orbit.
-  const lineU = { uOpacity: { value: 0 }, uTime: { value: 0 }, uColor: { value: TEAL.clone().multiplyScalar(2.2) } };
-  const lineMat = new THREE.ShaderMaterial({
-    uniforms: lineU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: /* glsl */ `uniform float uOpacity; uniform float uTime; uniform vec3 uColor; varying vec2 vUv;
-      void main() {
-        float pulse = exp(-pow((fract(vUv.x - uTime * 0.12) - 0.5) * 18.0, 2.0));
-        gl_FragColor = vec4(uColor * (0.55 + pulse * 2.2) * uOpacity, 1.0);
-      }`,
-  });
-  const stopMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffffff").multiplyScalar(1.6), transparent: true, opacity: 0, depthWrite: false });
-  let stops: THREE.InstancedMesh | null = null;
+  // Screen-space lines, so the 54 km track stays a crisp 3 px stroke from 2,500 km up to 400 km.
+  const lineMat = new LineMaterial({ color: TEAL.clone().multiplyScalar(1.15), linewidth: 3.5, transparent: true, opacity: 0, depthWrite: false });
+  const glowMat = new LineMaterial({ color: TEAL.clone().multiplyScalar(0.8), linewidth: 9, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  const dot = glowTexture();
+  const stopMat = new THREE.PointsMaterial({ size: 9, sizeAttenuation: false, map: dot, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false });
+  const trainMat = new THREE.PointsMaterial({ size: 16, sizeAttenuation: false, map: dot, color: AMBER.clone().multiplyScalar(1.4), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  let stops: THREE.Points | null = null, curve: THREE.CatmullRomCurve3 | null = null;
+  const trainGeo = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(3), 3));
+  const train = new THREE.Points(trainGeo, trainMat);
+  train.frustumCulled = false; train.renderOrder = 6; scene.add(train);
   const beaconMat = new THREE.ShaderMaterial({
     uniforms: { uOpacity: { value: 0 }, uColor: { value: TEAL.clone().multiplyScalar(1.6) } },
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
@@ -160,19 +161,20 @@ export function createGlobeScene(canvas: HTMLCanvasElement, labels: HTMLElement[
     if (disposed) return;
     const f = fc.features[0];
     const coords: [number, number][] = f.geometry.coordinates;
-    const step = Math.max(1, Math.floor(coords.length / 260));
-    const pts = coords.filter((_, i) => i % step === 0 || i === coords.length - 1).map(([lon, lat]) => llToVec(lat, lon, 1.0004));
-    const curve = new THREE.CatmullRomCurve3(pts);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.00005, 6, false), lineMat);
-    tube.renderOrder = 3;
-    scene.add(tube);
-    // Stops: positions along the track by their metre mark.
+    const pts = coords.map(([lon, lat]) => llToVec(lat, lon, 1.0003));
+    curve = new THREE.CatmullRomCurve3(pts);
+    const flat: number[] = [];
+    curve.getSpacedPoints(500).forEach((v) => flat.push(v.x, v.y, v.z));
+    const g = new LineGeometry(); g.setPositions(flat);
+    const glow = new Line2(g, glowMat), line = new Line2(g, lineMat);
+    glow.renderOrder = 3; line.renderOrder = 4;
+    scene.add(glow, line);
     const total = f.properties.length_m as number;
     const list = f.properties.stops as { m: number }[];
-    stops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.00011, 12, 8), stopMat, list.length);
-    const m = new THREE.Matrix4();
-    list.forEach((s, i) => { m.makeTranslation(curve.getPointAt(Math.min(1, s.m / total)).multiplyScalar(1.0002)); stops!.setMatrixAt(i, m); });
-    stops.renderOrder = 4;
+    const sp = new Float32Array(list.length * 3);
+    list.forEach((s, i) => { const v = curve!.getPointAt(Math.min(1, s.m / total)); sp.set([v.x, v.y, v.z], i * 3); });
+    stops = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(sp, 3)), stopMat);
+    stops.renderOrder = 5;
     scene.add(stops);
   }).catch(() => { /* the globe still works without the track */ });
 
@@ -294,10 +296,10 @@ export function createGlobeScene(canvas: HTMLCanvasElement, labels: HTMLElement[
     return { pos, target, up: target.clone().normalize(), offX: portrait ? 0 : offX, offY: portrait ? 0.16 : 0 };
   }
   const keys: ((p: number) => Look)[] = [
-    () => ({ ...globe(16, 18, 5.2, 0.2), satScale: 0.045, labels: 1, line: 0, beacon: 0, stars: 1 }),
-    () => ({ ...globe(26, 31, 3.2, 0.17, 0.02), satScale: 0.03, labels: 0, line: 0.6, beacon: 1, stars: 1 }),
-    () => ({ ...above(CAIRO.lat, CAIRO.lon, 0.34, 18, 0.16), satScale: 0.0, labels: 0, line: 1, beacon: 0.5, stars: 0.6 }),
-    () => ({ ...above(CAIRO.lat, CAIRO.lon, 0.034, 32, 0.17), satScale: 0.0, labels: 0, line: 1, beacon: 0, stars: 0.2 }),
+    () => ({ ...globe(16, 18, 5.2, 0.2), satScale: 0.1, labels: 1, line: 0, beacon: 0, stars: 1 }),
+    () => ({ ...globe(26, 31, 3.2, 0.17, 0.02), satScale: 0.045, labels: 0, line: 0.6, beacon: 1, stars: 1 }),
+    () => ({ ...above(CAIRO.lat, CAIRO.lon, 0.4, 14, 0.16), satScale: 0.0, labels: 0, line: 1, beacon: 0, stars: 0.6 }),
+    () => ({ ...above(CAIRO.lat, CAIRO.lon, 0.03, 38, 0.17), satScale: 0.0, labels: 0, line: 1, beacon: 0, stars: 0.2 }),
   ];
 
   // ---- Post --------------------------------------------------------------------------------
@@ -335,6 +337,7 @@ export function createGlobeScene(canvas: HTMLCanvasElement, labels: HTMLElement[
     bloom.resolution.set(w / 2, h / 2);
     camera.aspect = aspect;
     starU.uPx.value = dpr;
+    lineMat.resolution.set(w, h); glowMat.resolution.set(w, h);
   }
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
@@ -425,9 +428,13 @@ export function createGlobeScene(canvas: HTMLCanvasElement, labels: HTMLElement[
     earthU.uCloudShift.value = cloudU.uCloudShift.value = time * 0.0009;
     cloudU.uOpacity.value = lerp(0.85, 0.0, smooth(0.5, 0.06, alt));
     starU.uTime.value = time; starU.uOpacity.value = look.stars;
-    lineU.uOpacity.value = look.line; lineU.uTime.value = time;
+    lineMat.opacity = look.line; glowMat.opacity = look.line * 0.22;
     stopMat.opacity = smooth(0.4, 1, look.line);
-    stopMat.visible = !!stops && stopMat.opacity > 0.01;
+    if (curve) {
+      const tp = trainGeo.getAttribute("position") as THREE.BufferAttribute, v = curve.getPointAt((time * 0.05) % 1);
+      tp.setXYZ(0, v.x, v.y, v.z); tp.needsUpdate = true;
+    }
+    trainMat.opacity = smooth(0.5, 1, look.line);
     beaconMat.uniforms.uOpacity.value = look.beacon * (0.75 + 0.25 * Math.sin(time * 2.4));
     beacon.visible = look.beacon > 0.01;
     renderer.toneMappingExposure = lerp(0.0, 1.0, Math.min(1, intro * 1.6));
@@ -441,6 +448,7 @@ export function createGlobeScene(canvas: HTMLCanvasElement, labels: HTMLElement[
     if (slowFrames > 30 && dpr > 1) { dpr = 1; slowFrames = 0; resize(); }
   }
   raf = requestAnimationFrame(frame);
+  if (process.env.NODE_ENV !== "production") (window as unknown as Record<string, unknown>).__globe = { sats, camera, scene };
 
   return {
     setProgress: (x) => { target = x; if (still) p = x; },
@@ -469,4 +477,21 @@ export function createGlobeScene(canvas: HTMLCanvasElement, labels: HTMLElement[
       renderer.dispose();
     },
   };
+}
+
+/** A soft round dot (white core, fading edge) for the station and train sprites. */
+function glowTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d")!;
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, "rgba(255,255,255,1)");
+  grad.addColorStop(0.35, "rgba(255,255,255,0.9)");
+  grad.addColorStop(0.55, "rgba(255,255,255,0.25)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }

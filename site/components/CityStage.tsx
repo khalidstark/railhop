@@ -79,7 +79,7 @@ export default function CityStage() {
     <section className="city" id="analysis" ref={root} data-mode="loading">
       <div className="stage city-stage">
         <div className="city-stills" aria-hidden="true">
-          {Array.from({ length: STILLS }, (_, i) => <div key={i} className="city-still" data-i={i} style={{ backgroundImage: `url(/stills/city-${i}.webp)` }} />)}
+          {Array.from({ length: STILLS }, (_, i) => <div key={i} className="city-still" data-i={i} />)}
         </div>
         <div ref={mapEl} className="city-map" />
         <div className="city-shade" aria-hidden="true" />

@@ -40,7 +40,9 @@ export default function GlobeStory() {
 
   useChapters(root, (p, on) => {
     scene.current?.setActive(on);
-    scene.current?.setProgress(Math.max(0, Math.min(3, p + 0.15)));
+    // Slightly ahead of the text, and fully down at Cairo by the middle of its tall chapter.
+    const x = p + 0.15;
+    scene.current?.setProgress(Math.max(0, Math.min(3, x < 1.2 ? x : 1.2 + (x - 1.2) * 2)));
   });
 
   const L = BC.line, A = BC.access_gap;

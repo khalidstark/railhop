@@ -16,7 +16,9 @@ const targets = [
   ["11-solution-1", ".sol-step", 0], ["12-solution-3", ".sol-step", 2], ["13-app", ".appdemo", -2], ["14-business", ".business", -2],
   ["15-business-2", ".c-uni", -1], ["16-rollout", ".rollout", -1], ["17-cta", ".cta", -2],
 ];
+const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 for (const [name, sel, i] of targets) {
+  if (only && !only.test(name)) continue;
   await b.ev(`(() => { const els = document.querySelectorAll(${JSON.stringify(sel)}); const el = els[Math.max(0, ${i})];
     const r = el.getBoundingClientRect(); const top = r.top + scrollY;
     const y = ${i} === -2 ? top - 40 : ${i} === -1 ? top + r.height / 2 - innerHeight / 2 : top + r.height / 2 - innerHeight / 2;
