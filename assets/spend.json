@@ -1,0 +1,67 @@
+{
+ "start_credits": 106.42,
+ "ledger": [
+  {
+   "file": "raw/bike.json",
+   "job_type": "tripo_3d",
+   "prompt": "Urban shared city bicycle, step-through aluminium frame painted teal, front basket, fenders, chain guard, black tyres, side view, clean realistic",
+   "status": "completed"
+  },
+  {
+   "file": "raw/bike_point.json",
+   "job_type": "tripo_3d",
+   "prompt": "Bike sharing parking station: low metal rack with three teal city bicycles docked side by side, small navy totem sign with a white map pin icon, paved base, clean realistic",
+   "status": "completed"
+  },
+  {
+   "file": "raw/minibus.json",
+   "job_type": "tripo_3d",
+   "prompt": "White and teal modern electric minibus shuttle, 14 seats, large windows, sliding side door, clean realistic, centered",
+   "status": "completed"
+  },
+  {
+   "file": "raw/monorail.json",
+   "job_type": "tripo_3d",
+   "prompt": "Modern straddle-beam monorail train, one passenger car with rounded aerodynamic nose, white body with teal and navy stripes, large tinted side windows, sits on a concrete guideway beam segment, clean realistic, centered",
+   "status": "completed"
+  },
+  {
+   "file": "raw/pedestrian.json",
+   "job_type": "tripo_3d",
+   "prompt": "Young adult university student standing in T-pose, casual clothes: white t-shirt, jeans, sneakers, backpack, short dark hair, full body, neutral, game character",
+   "status": "completed"
+  },
+  {
+   "file": "raw/pedestrian2.json",
+   "job_type": "tripo_3d",
+   "prompt": "Young adult university student standing in A-pose, arms straight down at 30 degrees from the body, white t-shirt, blue jeans, white sneakers, short dark hair, no backpack, no bag, full body, game character",
+   "status": "completed"
+  },
+  {
+   "file": "raw/pedestrian2_walk.json",
+   "job_type": "3d_rigging",
+   "prompt": null,
+   "status": "completed"
+  },
+  {
+   "file": "raw/pedestrian_rig.json",
+   "job_type": "3d_rigging",
+   "prompt": null,
+   "status": "completed"
+  },
+  {
+   "file": "raw/pedestrian_walk.json",
+   "job_type": "3d_rigging",
+   "prompt": null,
+   "status": "completed"
+  },
+  {
+   "file": "raw/rider.json",
+   "job_type": "tripo_3d",
+   "prompt": "Young person riding a teal city bicycle, side view, casual clothes, backpack, full body on the bike, clean realistic",
+   "status": "completed"
+  }
+ ],
+ "credits_after_3d": 50.42,
+ "note": "rigging: 5 credits without animation, 8 with; two walk rigs came out broken (kept in raw/, not used)"
+}
