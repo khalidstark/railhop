@@ -96,6 +96,8 @@ export default function Story() {
     if (!v) return;
     const onEnd = () => {
       played.current = true;
+      // Only glide on if the reader is still watching (not if they already scrolled past).
+      if (Number(videoLayer.current?.style.opacity || 0) < 0.5) return;
       const ch = root.current?.querySelectorAll<HTMLElement>("[data-ch]")[CH_TRAIN];
       if (!ch) return;
       const r = ch.getBoundingClientRect(), y = r.top + window.scrollY + r.height / 2 - window.innerHeight / 2;

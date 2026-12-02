@@ -31,11 +31,10 @@ const save = async (name, sel) => {
   }
   execFileSync("cwebp", ["-quiet", "-q", "78", png, "-o", `${out}${name}.webp`]);
 };
-await go(".story [data-ch]", 0, 2500); await save("globe");
-await go(".city [data-ch]", 0, 1000);
-await b.waitFor("document.querySelector('.city').dataset.mode === 'live'", 40000);
-await b.wait(6000);
-for (let i = 0; i < 6; i++) { await go(".city [data-ch]", i, 6000); await save(`city-${i}`); }
+await go(".story [data-ch]", 0, 2500); await save("s-0");
+await go(".story [data-ch]", 1, 3000); await save("s-1");
+await b.waitFor("document.querySelector('.story').dataset.map === 'ready'", 40000);
+for (let i = 2; i < 10; i++) { await go(".story [data-ch]", i, i === 3 ? 2500 : 7000); await save(`s-${i}`); }
 await go(".sol-step", 1, 6000); await save("solution", ".sol-sticky");
 console.log(b.logs.join("\n"));
 b.close();
