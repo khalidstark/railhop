@@ -61,7 +61,7 @@ export default function CityStage() {
           });
         } catch { setMode("static"); }
       }).catch(() => { if (!gone) setMode("static"); });
-    }, { rootMargin: "150% 0px" });
+    }, { rootMargin: "300% 0px" });
     io.observe(section);
     return () => { gone = true; io.disconnect(); stage.current?.dispose(); stage.current = null; };
   }, []);
