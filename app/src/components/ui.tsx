@@ -25,13 +25,13 @@ export function Wordmark({ dark = false, size = 'md' }: { dark?: boolean; size?:
   );
 }
 
-export function DemoBanner() {
+export function DemoBanner({ wide = false }: { wide?: boolean }) {
   const { t } = useT();
   return (
     <div role="status" className="relative z-40 flex h-7 shrink-0 items-center justify-center gap-2 bg-amber px-3 text-[11px] font-bold tracking-wide text-navy" data-testid="demo-banner">
       <span className="relative inline-block h-2 w-2 rounded-full bg-navy" />
       <span>{t('demo.banner')}</span>
-      <span className="hidden font-medium opacity-80 sm:inline">· {t('demo.bannerSub')}</span>
+      {wide && <span className="hidden font-medium opacity-80 sm:inline">· {t('demo.bannerSub')}</span>}
     </div>
   );
 }

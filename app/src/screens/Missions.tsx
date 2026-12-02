@@ -87,7 +87,7 @@ export function Missions() {
               <li key={st} className="flex items-center gap-3">
                 <div className="flex flex-col items-center">
                   <span className={`grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold transition-colors ${i < idx || m.status === 'REWARD_POSTED' ? 'bg-teal text-white' : i === idx ? 'bg-navy text-white ring-4 ring-navy/15' : 'bg-cloud text-muted ring-1 ring-line'}`}>
-                    {i < idx || m.status === 'REWARD_POSTED' ? <Check className="h-4 w-4" /> : i === idx && st === 'DELIVERY_PENDING' ? <Loader2 className="h-4 w-4 animate-spin" /> : i + 1}
+                    {i < idx || m.status === 'REWARD_POSTED' ? <Check className="h-4 w-4" /> : i === idx && st === 'DELIVERY_PENDING' ? <Loader2 className="h-4 w-4 animate-spin" /> : fmtNum(lang, i + 1)}
                   </span>
                   {i < FLOW.length - 1 && <span className={`h-4 w-0.5 ${i < idx ? 'bg-teal' : 'bg-line'}`} />}
                 </div>

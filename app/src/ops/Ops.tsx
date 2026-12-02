@@ -126,7 +126,7 @@ export function Ops() {
 
   return (
     <div className="flex min-h-full flex-col bg-cloud" data-testid="ops">
-      <DemoBanner />
+      <DemoBanner wide />
       <header className="flex flex-wrap items-center gap-4 bg-navy px-6 py-3 text-white">
         <Wordmark dark />
         <span className="rounded-md bg-white/10 px-2 py-1 text-[12px] font-bold tracking-wider">OPS · CONTROL CENTER</span>

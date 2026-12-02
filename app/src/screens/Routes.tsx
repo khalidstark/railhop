@@ -56,10 +56,9 @@ function OptionCard({ o, selected, onSelect }: { o: TripOption; selected: boolea
         </span>
         <span className="tnum mt-0.5 flex flex-wrap items-center gap-1.5 text-[12.5px] text-muted">
           <span>{fmtDist(lang, o.distance.value ?? 0)}</span>
-          <DataTag kind={o.distance.kind} note={o.distance.note} />
           <span>·</span>
           <span className="font-semibold text-navy">{o.cost.value === null ? t('routes.fareUnknown') : o.cost.value === 0 ? t('routes.free') : fmtEgp(lang, o.cost.value)}</span>
-          <DataTag kind={o.cost.kind} note={o.cost.note} />
+          {o.cost.value !== 0 && <DataTag kind={o.cost.kind} note={o.cost.note} />}
         </span>
       </span>
       <span className="text-end">
