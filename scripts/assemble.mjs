@@ -26,7 +26,7 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
 copy(path.join(root, 'site', 'out'), dist);
-copy(path.join(root, 'app', 'dist'), path.join(dist, 'app'));
+copy(path.join(root, 'app', 'dist'), path.join(dist, 'app'), (src) => !path.relative(path.join(root, 'app', 'dist'), src).startsWith('tiles'));
 copy(path.join(root, 'assets'), path.join(dist, 'assets'), (src) => !src.includes(`${path.sep}raw`) && !src.endsWith('spend.json'));
 
 // map: everything except the local tiles symlink and screenshots; building tiles come from the corridor subset
@@ -35,12 +35,16 @@ copy(lastMile, mapOut, (src) => {
   const rel = path.relative(lastMile, src);
   return !rel.startsWith('tiles3d') && !rel.startsWith('screenshots') && !rel.endsWith('.DS_Store');
 });
-copy(path.join(root, 'shared', 'tiles', 'buildings'), path.join(mapOut, 'tiles3d'));
+// building tiles live once at /tiles/buildings (from the site export); app and map reach them through rewrites
 
 fs.writeFileSync(path.join(dist, 'vercel.json'), JSON.stringify({
   cleanUrls: false,
   trailingSlash: true,
-  rewrites: [{ source: '/app/:path((?!assets/|data/|icons/|.*\\.[a-z0-9]+$).*)', destination: '/app/index.html' }],
+  rewrites: [
+    { source: '/app/tiles/:path*', destination: '/tiles/:path*' },
+    { source: '/map/tiles3d/:path*', destination: '/tiles/buildings/:path*' },
+    { source: '/app/:path((?!assets/|data/|icons/|.*\\.[a-z0-9]+$).*)', destination: '/app/index.html' },
+  ],
   headers: [
     { source: '/(.*)\\.(glb|pbf|mp4|webp|jpg|png)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     { source: '/(.*)\\.pbf', headers: [{ key: 'Content-Type', value: 'application/x-protobuf' }] },
