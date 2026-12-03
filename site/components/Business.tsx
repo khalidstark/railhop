@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { useLang } from "./Lang";
 import { Label } from "./Label";
+import Optimiser from "./Optimiser";
 import { IBike, IChart, ICoin, IPeople, IShield, IStation, IRoute } from "./Icons";
 import { BC, fill, fmt } from "@/lib/content";
 
@@ -20,7 +21,7 @@ function Count({ v, dec = 0, sign = false }: { v: number; dec?: number; sign?: b
 export default function Business() {
   const { t, lang } = useLang();
   const b = t.biz;
-  const F = BC.fare, U = BC.unit_economics, D = BC.demand, M = BC.financials_monthly_egp, Uni = BC.university;
+  const F = BC.fare, U = BC.unit_economics, D = BC.demand, M = BC.financials_monthly_egp;
   const [km, setKm] = useState(2);
   const fare = F.first_km_egp + F.per_km_after_egp * Math.max(0, km - 1);
   const base = D.scenarios.find((s) => s.name === "Base")!;
@@ -36,9 +37,13 @@ export default function Business() {
     <section className="business light" id="business">
       <header className="sec-head" data-reveal>
         <p className="kicker">{b.kicker}</p>
-        <h2 className="sec-h">{b.h}</h2>
-        <p className="sec-p">{b.p}</p>
+        <h2 className="sec-h">{b.opt.h}</h2>
+        <p className="sec-p">{b.opt.p} {b.p}</p>
       </header>
+
+      <Optimiser />
+
+      <h3 className="blocks-h">{lang === "ar" ? "اللبنات الأساسية (دراسة جدوى الفريق)" : "The building blocks (team business case)"}</h3>
 
       <div className="biz-grid" data-reveal="stagger">
         {/* Fare */}
@@ -99,31 +104,6 @@ export default function Business() {
           <p className="muted small">{b.perMonth}</p>
         </article>
 
-        {/* Headlines */}
-        <article className="card c-head pos">
-          <header><h3><i className="kic"><IBike size={18} /></i>{b.bikesOnly}</h3><Label text={M.label} /></header>
-          <p className="huge teal"><Count v={M.bikes_only.Base} sign /></p>
-          <p>{b.perMonth} · {fill(b.payback, { m: M.payback.bikes_only_base_months })}</p>
-        </article>
-        <article className="card c-head neg">
-          <header><h3><i className="kic"><IStation size={18} /></i>{b.fullNet}</h3><Label text={M.label} /></header>
-          <p className="huge amber"><Count v={M.full_network.Base} sign /></p>
-          <p>{b.perMonth} · {lang === "ar" ? "نقطة التعادل" : "break-even at"} {fmt(M.breakeven.network_trips_day)} {lang === "ar" ? "رحلة يوميًا" : "trips a day"} ({M.breakeven.capture_pct}% capture)</p>
-        </article>
-
-        {/* University */}
-        <article className="card c-uni">
-          <header><h3><i className="kic"><IPeople size={18} /></i>{b.uni}</h3><Label text={Uni.label} /></header>
-          <p>{fill(b.uniP, { n: Uni.subscribers_to_close_gap, pass: Uni.pass_egp_month, rev: fmt(Uni.subscribers_revenue_egp_month), gap: fmt(Uni.gap_closed_egp_month) })}</p>
-          <div className="dots" aria-label={`${Uni.subscribers_to_close_gap} ${b.students}`}>
-            {Array.from({ length: Uni.subscribers_to_close_gap }, (_, i) => <i key={i} style={{ animationDelay: `${i * 6}ms` }} />)}
-          </div>
-          <div className="uni-sum">
-            <div><b><Count v={Uni.subscribers_to_close_gap} /></b><span>{b.students}</span></div>
-            <div><b>× {Uni.pass_egp_month}</b><span>{b.egp}</span></div>
-            <div><b className="teal"><Count v={Uni.subscribers_revenue_egp_month} /></b><span>{b.perMonth}</span></div>
-          </div>
-        </article>
       </div>
 
       {/* Rollout */}

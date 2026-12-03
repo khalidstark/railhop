@@ -53,6 +53,9 @@ export default function SmoothScroll() {
         gsap.to(o, { v: to, duration: 1.6, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true },
           onUpdate: () => { el.textContent = show(o.v); }, onStart: () => { el.textContent = show(0); } });
       });
+      gsap.utils.toArray<HTMLElement>("[data-bar-y]").forEach((el) => {
+        gsap.fromTo(el, { scaleY: 0 }, { scaleY: 1, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 95%", once: true } });
+      });
       gsap.utils.toArray<HTMLElement>("[data-bar]").forEach((el) => {
         gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
       });

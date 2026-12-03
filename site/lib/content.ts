@@ -3,8 +3,17 @@
 // and reach the text through {placeholders}.
 
 import bc from "@/generated/business_case.json";
+import opt from "@/generated/pilot_optimisation.json";
+import optStations from "@/generated/pilot_stations.json";
+import stationAr from "@/generated/station_names_ar.json";
 
 export const BC = bc;
+export const OPT = opt;
+export const OPT_STATIONS = optStations as { scenario: string; station: string; station_id: string; demand_share: number; ride_km: number; fare_egp: number; trips_day_station: number; open_in_pilot: number; bikes_A: number; bikes_B: number }[];
+export const STATION_AR = stationAr as Record<string, string>;
+// Ride-cap sensitivity of the optimised pilot (base case), from optimiser runs with the cap set
+// to 5.1 and 12 (scripts/19_pilot_optimiser.py, CAP_RIDES); the 8 rides run is in OPT itself.
+export const CAP_SENSITIVITY = [{ cap: 5.1, net: 3413 }, { cap: 8, net: opt.runs.Base.C_optimised_pilot.net_month }, { cap: 12, net: 34345 }];
 export type Lang = "en" | "ar";
 
 export const fmt = (n: number, d = 0) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -102,6 +111,19 @@ const en = {
     rollout: "Rollout", gate: "Gate", capex: "Capex",
     risks: "Risks we track", kpis: "What we measure",
     capexOwner: "owner-funded",
+    opt: {
+      h: "From averages to a pilot that pays.",
+      p: "We tested the business case against the real map, then let an optimiser choose where the first bikes go.",
+      s1: "The business case, on averages", s1p: "Bikes only, base case: demand split evenly over 44 points at a flat 14.5 EGP fare.",
+      s2: "The same 44 points on the real map", s2p: "Demand is concentrated: the top 7 stations hold {top7}% of it, El Musheer alone {musheer}%. Real point-to-point trips are short, so the average fare is about {fare} EGP, not 14.5.",
+      s3: "The optimised pilot", s3p: "An optimiser (a MILP solved by HiGHS, proven optimal) picks {points} points at {stations} stations with {bikes} bikes for {capex} EGP.",
+      perMonth: "EGP a month, base case", payback: "payback in about {m} months", capex: "capex", bikes: "bikes", points: "points",
+      scen: "By scenario", sens: "If one bike can carry more rides", sensP: "The pilot's result depends on how many rides one bike can carry a day. 8 is our assumption; NACTO's station-bike average is 5.1.", sensL: "rides per bike per day",
+      demandT: "Where the demand is", demandP: "Share of the line's modelled demand, by station. Gold: opened in the pilot.",
+      ncT: "New Capital opens with a university", ncP: "The New Capital stations hold {nc}% of the demand. They open when a university signs: {n} students × {pass} EGP a month.",
+      howT: "How the optimiser decides", howP: "It chooses which points open and how many bikes each gets, to make the most money a month: fares in, minus bike costs, minus {overhead} EGP overhead. The rules it must keep:",
+      rules: ["Open {pmin} to {pmax} points", "Spend at most {capex} EGP on bikes ({price} EGP each)", "Put {bmin} to {bmax} bikes at each open point", "One bike carries at most {cap} rides a day (assumed)", "Riders are served only at open points, and pay for their real ride distance"],
+    },
   },
   cta: {
     h: "Close the gap. Complete the journey.",
@@ -215,6 +237,19 @@ const ar: Copy = {
     rollout: "خطة الإطلاق", gate: "شرط الانتقال", capex: "الاستثمار",
     risks: "مخاطر نتابعها", kpis: "ما نقيسه",
     capexOwner: "بتمويل الملّاك",
+    opt: {
+      h: "من المتوسطات إلى تجربة تربح.",
+      p: "اختبرنا دراسة الجدوى على الخريطة الحقيقية، ثم تركنا أداة التحسين تختار أين تبدأ الدراجات.",
+      s1: "دراسة الجدوى، على المتوسطات", s1p: "دراجات فقط، الحالة الأساسية: الطلب موزع بالتساوي على 44 نقطة بأجرة ثابتة 14.5 جنيه.",
+      s2: "نفس الـ44 نقطة على الخريطة الحقيقية", s2p: "الطلب متركز: أعلى 7 محطات تحمل {top7}% منه، والمشير وحدها {musheer}%. والرحلات الحقيقية بين النقاط قصيرة، فمتوسط الأجرة نحو {fare} جنيه لا 14.5.",
+      s3: "التجربة المحسَّنة", s3p: "أداة تحسين (برمجة خطية صحيحة يحلها HiGHS، والحل مثبت أنه الأمثل) تختار {points} نقطة في {stations} محطات بـ{bikes} دراجة مقابل {capex} جنيه.",
+      perMonth: "جنيه شهريًا، الحالة الأساسية", payback: "استرداد في نحو {m} شهرًا", capex: "الاستثمار", bikes: "دراجة", points: "نقطة",
+      scen: "حسب السيناريو", sens: "لو حملت الدراجة رحلات أكثر", sensP: "نتيجة التجربة تعتمد على عدد الرحلات التي تحملها الدراجة يوميًا. افتراضنا 8؛ ومتوسط NACTO لدراجات المحطات 5.1.", sensL: "رحلة لكل دراجة يوميًا",
+      demandT: "أين الطلب", demandP: "حصة كل محطة من الطلب المقدَّر على الخط. الذهبي: يُفتتح في التجربة.",
+      ncT: "العاصمة الجديدة تبدأ مع جامعة", ncP: "محطات العاصمة الجديدة تحمل {nc}% من الطلب. تُفتتح حين توقّع جامعة: {n} طالبًا × {pass} جنيه شهريًا.",
+      howT: "كيف تقرر أداة التحسين", howP: "تختار أي النقاط تُفتح وكم دراجة في كل منها، لتحقيق أعلى صافٍ شهري: الأجرة ناقص تكاليف الدراجات ناقص {overhead} جنيه مصاريف عامة. القواعد التي تلتزم بها:",
+      rules: ["فتح {pmin} إلى {pmax} نقطة", "إنفاق {capex} جنيه كحد أقصى على الدراجات ({price} جنيه للواحدة)", "من {bmin} إلى {bmax} دراجات في كل نقطة مفتوحة", "الدراجة تحمل {cap} رحلات يوميًا كحد أقصى (افتراض)", "الخدمة فقط عند النقاط المفتوحة، والراكب يدفع مسافته الحقيقية"],
+    },
   },
   cta: {
     h: "نسدّ الفجوة. ونكمّل الرحلة.",
