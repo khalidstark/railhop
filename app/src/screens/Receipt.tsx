@@ -22,7 +22,7 @@ export function Receipt() {
   const to = s.points[trip.to];
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 z-10 flex flex-col bg-cloud" data-testid="receipt">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rh-panel absolute inset-0 z-10 flex flex-col bg-cloud" data-testid="receipt">
       <div className="scroll-y no-scrollbar flex-1 px-5 pb-8 pt-8">
         <div className="flex flex-col items-center text-center">
           <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 14 }} className="grid h-20 w-20 place-items-center rounded-full bg-teal shadow-[0_12px_30px_-8px_rgba(22,184,166,.7)]">

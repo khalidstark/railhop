@@ -172,10 +172,10 @@ export function Sheet({ children, className = '', maxH = '62%' }: { children: Re
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: 60, opacity: 0 }}
       transition={{ type: 'spring', stiffness: 420, damping: 38 }}
-      className={`absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-[28px] bg-white shadow-sheet ${className}`}
+      className={`rh-panel absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-[28px] bg-white shadow-sheet ${className}`}
       style={{ maxHeight: maxH }}
     >
-      <div className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-line" aria-hidden="true" />
+      <div className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-line md:hidden" aria-hidden="true" />
       <div className="scroll-y no-scrollbar min-h-0 flex-1 px-5 pb-5 pt-3">{children}</div>
     </motion.section>
   );
@@ -189,7 +189,7 @@ export function Page({ title, children, back, action, testid }: { title: string;
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
-      className="absolute inset-0 z-10 flex flex-col bg-cloud"
+      className="rh-panel absolute inset-0 z-10 flex flex-col bg-cloud"
       data-testid={testid}
     >
       <header className="flex items-center gap-3 px-5 pb-3 pt-4">
@@ -197,7 +197,7 @@ export function Page({ title, children, back, action, testid }: { title: string;
         <h1 className="flex-1 text-[22px] font-extrabold tracking-tight text-navy">{title}</h1>
         {action}
       </header>
-      <div className="scroll-y no-scrollbar min-h-0 flex-1 px-5 pb-28">{children}</div>
+      <div className="scroll-y no-scrollbar min-h-0 flex-1 px-5 pb-28 md:pb-8">{children}</div>
     </motion.div>
   );
 }

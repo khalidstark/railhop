@@ -26,6 +26,10 @@ export function fmtEgp(lang: Lang, n: number) {
   return `${fmtNum(lang, n, 2)} ${lang === 'ar' ? 'ج.م' : 'EGP'}`;
 }
 
+export function fmtEgpInt(lang: Lang, n: number) {
+  return `${fmtNum(lang, n, 0)} ${lang === 'ar' ? 'ج.م' : 'EGP'}`;
+}
+
 export function fmtDist(lang: Lang, m: number) {
   if (m >= 1000) return `${fmtNum(lang, m / 1000, 2)} ${lang === 'ar' ? 'كم' : 'km'}`;
   return `${fmtNum(lang, Math.round(m))} ${lang === 'ar' ? 'م' : 'm'}`;

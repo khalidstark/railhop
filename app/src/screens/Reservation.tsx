@@ -22,7 +22,7 @@ export function Reservation() {
 
   if (!b) {
     return (
-      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-navy p-8 text-center text-white" data-testid="reservation-none">
+      <div className="rh-panel absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-navy p-8 text-center text-white" data-testid="reservation-none">
         <p className="text-lg font-bold">{last?.status === 'EXPIRED' ? t('res.expired') : last?.status === 'CANCELLED' ? t('res.cancelled') : t('res.none')}</p>
         <Btn onClick={() => nav('/routes')}>{t('routes.book')}</Btn>
         <Btn variant="onDark" onClick={() => nav('/')}>
@@ -42,7 +42,7 @@ export function Reservation() {
   const urgent = left < 300;
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 z-10 flex flex-col bg-navy text-white" data-testid="reservation">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rh-panel absolute inset-0 z-10 flex flex-col bg-navy text-white" data-testid="reservation">
       <div className="flex items-center gap-3 px-4 pt-4">
         <BackButton to="/" dark />
         <h1 className="flex-1 text-[19px] font-extrabold">{t('res.title')}</h1>

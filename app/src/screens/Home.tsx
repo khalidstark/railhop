@@ -24,7 +24,7 @@ export function Home() {
 
   return (
     <>
-      <div className="absolute inset-x-3 top-3 z-20 flex flex-col gap-2" data-testid="home">
+      <div className="rh-col rh-col-top absolute inset-x-3 top-3 z-20 flex flex-col gap-2" data-testid="home">
         <button
           onClick={() => nav('/search')}
           data-coach="search"
@@ -54,7 +54,7 @@ export function Home() {
         initial={{ y: 40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 380, damping: 34 }}
-        className="absolute inset-x-3 bottom-[92px] z-20 flex flex-col gap-2"
+        className="rh-col rh-col-bottom absolute inset-x-3 bottom-[92px] z-20 flex flex-col gap-2"
       >
         <div className="rounded-3xl bg-white p-4 shadow-float ring-1 ring-line" data-coach="home-card">
           <div className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-muted">

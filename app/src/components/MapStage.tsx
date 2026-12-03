@@ -144,6 +144,15 @@ export function MapStage() {
     lastSceneKey.current = sceneKey;
     const dur = reduced() ? 0 : 1400;
     const H = map.getContainer().clientHeight || window.innerHeight;
+    const Wd = map.getContainer().clientWidth || window.innerWidth;
+    const desk = Wd >= 768;
+    const side = Wd >= 1280 ? 600 : 580;
+    const rtl = useUI.getState().lang === 'ar';
+    /** Phone: content sheet at the bottom. Desktop: content panel at the start side. */
+    const pad = (top: number, bottomFrac: number, sidePad: number) =>
+      desk
+        ? { top: 70, bottom: 60, left: rtl ? 60 : side + 20, right: rtl ? side + 20 : 60 }
+        : { top, bottom: Math.round(H * bottomFrac), left: sidePad, right: sidePad };
 
     if (scene.kind !== 'ride' && bikeMarker.current) {
       bikeMarker.current.remove();
@@ -154,7 +163,7 @@ export function MapStage() {
       routes.setData(empty);
       closure.setData(empty);
       progress.setData(empty);
-      if (first) map.fitBounds([[31.31, 29.99], [31.78, 30.075]], { padding: { top: 130, bottom: Math.round(H * 0.42), left: 20, right: 20 }, pitch: 0, bearing: 0, duration: dur });
+      if (first) map.fitBounds([[31.31, 29.99], [31.78, 30.075]], { padding: pad(130, 0.42, 20), pitch: 0, bearing: 0, duration: dur });
     } else if (scene.kind === 'routes') {
       const opts = planCbdToGiu(d, snap);
       const feats: GeoJSON.Feature[] = [];
@@ -170,14 +179,14 @@ export function MapStage() {
       progress.setData(empty);
       if (first) {
         const b = bbox([...d.routes['CBD-GIU-bike'].coords, ...d.routes['CBD-GIU-bike-detour'].coords]);
-        map.fitBounds(b, { padding: { top: 80, bottom: Math.round(H * 0.56) + 12, left: 36, right: 36 }, pitch: 35, bearing: 0, duration: dur, maxZoom: 15.5 });
+        map.fitBounds(b, { padding: pad(80, 0.575, 36), pitch: 35, bearing: 0, duration: dur, maxZoom: 15.5 });
       }
     } else if (scene.kind === 'point') {
       routes.setData(empty);
       closure.setData(empty);
       progress.setData(empty);
       const p = d.pointById[scene.id];
-      if (first && p) map.easeTo({ center: p.lngLat, zoom: 16, pitch: 55, bearing: 25, duration: dur, padding: { top: 60, bottom: Math.round(H * 0.6), left: 0, right: 0 } });
+      if (first && p) map.easeTo({ center: p.lngLat, zoom: 16, pitch: 55, bearing: 25, duration: dur, padding: pad(60, 0.6, 0) });
     } else if (scene.kind === 'mission') {
       const m = snap.missions.find((x) => x.id === scene.missionId);
       if (m) {
@@ -185,7 +194,7 @@ export function MapStage() {
         routes.setData({ type: 'FeatureCollection', features: [line(r.coords, { mode: 'bike', sel: true })] });
         closure.setData(empty);
         progress.setData(empty);
-        if (first) map.fitBounds(bbox(r.coords), { padding: { top: 80, bottom: Math.round(H * 0.56), left: 40, right: 40 }, pitch: 35, bearing: 0, duration: dur });
+        if (first) map.fitBounds(bbox(r.coords), { padding: pad(80, 0.56, 40), pitch: 35, bearing: 0, duration: dur });
       }
     } else if (scene.kind === 'ride') {
       const trip = snap.trips.find((t) => t.id === scene.tripId);
@@ -202,7 +211,7 @@ export function MapStage() {
         bikeMarker.current = new maplibregl.Marker({ element: el }).setLngLat(pos.p).addTo(map);
       } else bikeMarker.current.setLngLat(pos.p);
       if (first) {
-        map.easeTo({ center: pos.p, zoom: 16.2, pitch: 58, bearing: pos.bearing, duration: dur, padding: { top: 180, bottom: Math.round(H * 0.3), left: 0, right: 0 } });
+        map.easeTo({ center: pos.p, zoom: 16.2, pitch: 58, bearing: pos.bearing, duration: dur, padding: desk ? pad(0, 0, 0) : { top: 180, bottom: Math.round(H * 0.3), left: 0, right: 0 } });
       } else if (!map.isMoving()) {
         map.easeTo({ center: pos.p, bearing: pos.bearing, duration: reduced() ? 0 : 900, easing: (x) => x });
       }

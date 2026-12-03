@@ -25,7 +25,7 @@ export function PointDetail() {
 
   return (
     <>
-      <div className="absolute start-3 top-3 z-20">
+      <div className="rh-back absolute start-3 top-3 z-20">
         <BackButton />
       </div>
       <Sheet maxH="64%">

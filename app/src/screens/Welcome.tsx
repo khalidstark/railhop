@@ -123,7 +123,7 @@ export function Welcome() {
           </motion.div>
         )}
         {phase === 'lang' && (
-          <motion.div key="lang" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex flex-1 flex-col justify-between px-6 pb-8 pt-12">
+          <motion.div key="lang" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex flex-1 flex-col justify-between px-6 pb-8 pt-12 md:mx-auto md:w-full md:max-w-[480px] md:justify-center md:gap-12">
             <div>
               <LogoMark size={56} dark />
               <h1 className="mt-6 text-3xl font-extrabold leading-tight">{t('welcome.choose')}</h1>
@@ -148,7 +148,7 @@ export function Welcome() {
           </motion.div>
         )}
         {typeof phase === 'number' && (
-          <motion.div key={`ob${phase}`} initial={{ opacity: 0, x: rtl ? -30 : 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: rtl ? 30 : -30 }} className="flex flex-1 flex-col px-6 pb-6 pt-6">
+          <motion.div key={`ob${phase}`} initial={{ opacity: 0, x: rtl ? -30 : 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: rtl ? 30 : -30 }} className="flex min-h-0 flex-1 flex-col px-6 pb-6 pt-6 md:mx-auto md:w-full md:max-w-[560px]">
             <div className="flex justify-end">
               <button className="press min-h-[44px] rounded-xl px-3 text-sm font-semibold text-white/70" onClick={finish} data-testid="ob-skip">
                 {t('welcome.skip')}

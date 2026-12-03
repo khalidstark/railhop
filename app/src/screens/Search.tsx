@@ -26,7 +26,7 @@ export function Search() {
   );
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 z-30 flex flex-col bg-cloud" data-testid="search">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rh-panel absolute inset-0 z-30 flex flex-col bg-cloud" data-testid="search">
       <div className="flex items-center gap-2 px-4 pb-3 pt-4">
         <BackButton to="/" />
         <label className="flex min-h-[50px] flex-1 items-center gap-2 rounded-2xl bg-white px-3 shadow-card ring-1 ring-line focus-within:ring-2 focus-within:ring-teal">

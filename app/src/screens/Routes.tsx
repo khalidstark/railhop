@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Bike, Car, Footprints, ThermometerSun, Construction, AlertTriangle, Ban, Info, Navigation } from 'lucide-react';
 import { api } from '../api';
 import { CBD_ID } from '../lib/data';
-import { fmtDist, fmtEgp, fmtMin, fmtNum, fmtTime, useT } from '../i18n';
+import { fmtDist, fmtEgp, fmtEgpInt, fmtMin, fmtNum, fmtTime, useT } from '../i18n';
 import { useMapScene } from '../state/mapScene';
 import { haptic, useSim } from '../state/useSim';
 import { planCbdToGiu, type TripOption } from '../sim/planner';
@@ -58,7 +58,7 @@ function OptionCard({ o, selected, onSelect }: { o: TripOption; selected: boolea
         <span className="tnum mt-0.5 flex flex-wrap items-center gap-1.5 text-[12.5px] text-muted">
           <span>{fmtDist(lang, o.distance.value ?? 0)}</span>
           <span>·</span>
-          <span className="font-semibold text-navy">{o.cost.value === null ? t('routes.fareUnknown') : o.cost.value === 0 ? t('routes.free') : `${o.id === 'car' ? '~' : ''}${fmtEgp(lang, o.cost.value)}`}</span>
+          <span className="font-semibold text-navy">{o.cost.value === null ? t('routes.fareUnknown') : o.cost.value === 0 ? t('routes.free') : o.id === 'car' ? `~${fmtEgpInt(lang, o.cost.value)}` : fmtEgp(lang, o.cost.value)}</span>
           {o.cost.value !== 0 && <DataTag kind={o.cost.kind} note={o.cost.note} />}
         </span>
       </span>
@@ -86,7 +86,7 @@ export function Routes() {
 
   return (
     <>
-      <div className="absolute inset-x-3 top-3 z-20 flex items-center gap-2" data-testid="routes">
+      <div className="rh-mapbar absolute inset-x-3 top-3 z-20 flex items-center gap-2" data-testid="routes">
         <BackButton to="/" />
         <div className="flex min-h-[50px] flex-1 items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-float ring-1 ring-line">
           <div className="flex flex-col items-center gap-0.5" aria-hidden="true">
@@ -174,13 +174,13 @@ export function Routes() {
                     <li className="flex items-center gap-2 text-[13px]">
                       <span className="flex-1 text-navy">{t('routes.carRange')}</span>
                       <span className="tnum font-semibold text-navy">
-                        {fmtNum(lang, o.priceRange[0])}–{fmtEgp(lang, o.priceRange[1])}
+                        {fmtNum(lang, o.priceRange[0])}–{fmtEgpInt(lang, o.priceRange[1])}
                       </span>
                       <DataTag kind="ESTIMATED" note={o.cost.note} />
                     </li>
                     <li className="flex items-center gap-2 border-t border-line pt-1.5 text-[13px]">
                       <span className="flex-1 text-navy">{t('routes.fare')}</span>
-                      <span className="tnum font-bold text-navy">~{fmtEgp(lang, o.cost.value ?? 0)}</span>
+                      <span className="tnum font-bold text-navy">~{fmtEgpInt(lang, o.cost.value ?? 0)}</span>
                       <DataTag kind="ESTIMATED" note={o.cost.note} />
                     </li>
                   </>

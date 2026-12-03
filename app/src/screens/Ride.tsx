@@ -44,7 +44,7 @@ export function Ride() {
 
   if (!trip || !route) {
     return (
-      <div className="absolute inset-x-3 bottom-6 z-20 rounded-3xl bg-white p-5 text-center shadow-float" data-testid="ride-none">
+      <div className="rh-col rh-col-bottom absolute inset-x-3 bottom-6 z-20 rounded-3xl bg-white p-5 text-center shadow-float" data-testid="ride-none">
         <p className="font-bold text-navy">{t('ride.none')}</p>
         <Btn className="mt-3" onClick={() => nav('/')}>
           {t('nav.home')}
@@ -72,7 +72,7 @@ export function Ride() {
 
   return (
     <>
-      <motion.div initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="absolute inset-x-3 top-3 z-20 rounded-3xl bg-navy p-4 text-white shadow-float" data-testid="ride" data-coach="ride-stats">
+      <motion.div initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="rh-col rh-col-top absolute inset-x-3 top-3 z-20 rounded-3xl bg-navy p-4 text-white shadow-float" data-testid="ride" data-coach="ride-stats">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2 text-[13px] font-bold">
             <span className="relative inline-block h-2.5 w-2.5 rounded-full bg-teal text-teal pulse-ring" />
@@ -107,7 +107,7 @@ export function Ride() {
         </div>
       </motion.div>
 
-      <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="absolute inset-x-3 bottom-4 z-20 rounded-3xl bg-white p-4 shadow-float ring-1 ring-line">
+      <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="rh-col rh-col-bottom absolute inset-x-3 bottom-4 z-20 rounded-3xl bg-white p-4 shadow-float ring-1 ring-line">
         {!arrived ? (
           <>
             <div className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-muted">

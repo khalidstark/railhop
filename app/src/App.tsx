@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes as RRoutes } from 'react-router';
 import { api } from './api';
-import { AppShell, PhoneFrame } from './components/Shell';
+import { AppShell } from './components/Shell';
 import { Welcome } from './screens/Welcome';
 import { Home } from './screens/Home';
 import { Search } from './screens/Search';
@@ -60,8 +60,8 @@ export default function App() {
             <Route
               path="/welcome"
               element={
-                <div className="h-full">
-                  <WelcomeFrame />
+                <div className="relative h-full">
+                  <Welcome />
                 </div>
               }
             />
@@ -92,13 +92,5 @@ export default function App() {
         </Suspense>
       </Boot>
     </BrowserRouter>
-  );
-}
-
-function WelcomeFrame() {
-  return (
-    <PhoneFrame>
-      <Welcome />
-    </PhoneFrame>
   );
 }

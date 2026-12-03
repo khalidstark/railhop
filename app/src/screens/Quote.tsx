@@ -43,7 +43,7 @@ export function Quote() {
 
   return (
     <>
-      <div className="absolute start-3 top-3 z-20">
+      <div className="rh-back absolute start-3 top-3 z-20">
         <BackButton to="/routes" />
       </div>
       <Sheet maxH="78%">

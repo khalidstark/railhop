@@ -143,7 +143,7 @@ export function CoachMarks() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
-          className={`pointer-events-auto absolute inset-x-3 rounded-3xl bg-navy p-4 text-white shadow-float ${cardTop ? 'top-10' : 'bottom-24'}`}
+          className={`rh-coach-card pointer-events-auto absolute inset-x-3 rounded-3xl bg-navy p-4 text-white shadow-float ${cardTop ? 'top-10' : 'bottom-24'}`}
           role="dialog"
           aria-label="Guided demo"
           data-testid="coach"

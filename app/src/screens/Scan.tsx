@@ -99,7 +99,7 @@ export function Scan() {
   };
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 z-10 flex flex-col bg-[#07121d] text-white" data-testid="scan">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rh-panel absolute inset-0 z-10 flex flex-col bg-[#07121d] text-white" data-testid="scan">
       <div className="flex items-center gap-3 px-4 pt-4">
         <BackButton to={mission ? '/missions' : '/reservation'} dark />
         <h1 className="flex-1 text-[19px] font-extrabold">{t('scan.title')}</h1>
