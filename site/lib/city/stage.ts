@@ -228,10 +228,13 @@ export function createMapStage(container: HTMLElement): MapStage {
   const data = Promise.all([
     getJSON("/data/monorail_east.geojson"), getJSON("/data/stations_monorail_east.geojson"), getJSON("/data/isochrones_monorail_east.geojson"),
     getJSON<{ lon: number[]; lat: number[]; w: number[] }>("/data/demand_cells_corridor.json"), getJSON("/data/demo_routes.geojson"), getJSON("/data/railhop_points.geojson"),
+    getJSON<{ runs: { Base: { C_optimised_pilot: { stations: string[] } } }; stations: { station_id: string; name: string }[] }>("/data/pilot_optimisation.json").catch(() => null),
   ]);
 
   map.on("load", async () => {
-    const [mono, stations, iso, cells, routes, points] = await data;
+    const [mono, stations, iso, cells, routes, points, opt] = await data;
+    // The optimised pilot's stations (base case): their points rise gold, the rest stay dim.
+    const pilotIds = new Set(opt ? opt.stations.filter((s) => opt.runs.Base.C_optimised_pilot.stations.includes(s.name)).map((s) => s.station_id) : []);
     if (disposed) return;
     const trackF = mono.features[0] as GeoJSON.Feature<GeoJSON.LineString, { length_m: number; stops: { station_id: string; m: number }[] }>;
     track = new Path(trackF.geometry.coordinates as LngLat[], toLocal);
@@ -257,7 +260,7 @@ export function createMapStage(container: HTMLElement): MapStage {
     const order = [...points.features].sort((a, b) => (a.properties!.station_no - b.properties!.station_no) || (a.properties!.kind === "station" ? -1 : 1));
     const posts: FC = { type: "FeatureCollection", features: order.map((f, i) => {
       const [x, y] = (f.geometry as GeoJSON.Point).coordinates;
-      return { type: "Feature", properties: { order: i, kind: f.properties!.kind }, geometry: { type: "Polygon", coordinates: hexagon(x, y, 260) } };
+      return { type: "Feature", properties: { order: i, kind: f.properties!.kind, pilot: pilotIds.has(f.properties!.station_id) }, geometry: { type: "Polygon", coordinates: hexagon(x, y, 260) } };
     }) };
     const pillars: FC = { type: "FeatureCollection", features: cells.lon.map((x, i) => ({ type: "Feature", properties: { w: cells.w[i] }, geometry: { type: "Polygon", coordinates: hexagon(x, cells.lat[i], 42) } })) };
     const isoCbd = iso.features.filter((f) => f.properties?.station_id === "S132").map((f) => ({ ...f, geometry: smoothGeom(f.geometry) }))
@@ -283,6 +286,7 @@ export function createMapStage(container: HTMLElement): MapStage {
     }
     map.addSource("pillars", { type: "geojson", data: pillars });
     map.addSource("posts", { type: "geojson", data: posts });
+    map.addSource("pilotPts", { type: "geojson", data: { type: "FeatureCollection", features: order.filter((f) => pilotIds.has(f.properties!.station_id)) } });
     map.addSource("walkAll", { type: "geojson", data: walkF });
     map.addSource("walkDone", { type: "geojson", data: empty });
     map.addSource("abLine", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [A, B] } } });
@@ -320,12 +324,15 @@ export function createMapStage(container: HTMLElement): MapStage {
       "fill-extrusion-height": 0, "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.95,
     } });
     map.addLayer({ id: "posts", type: "fill-extrusion", source: "posts", paint: {
-      "fill-extrusion-color": ["match", ["get", "kind"], "station", TEAL, SKY], "fill-extrusion-height": 0, "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.95,
+      "fill-extrusion-color": ["case", ["get", "pilot"], AMBER, ["match", ["get", "kind"], "station", "#9fd9d1", "#a9bfe6"]], "fill-extrusion-height": 0, "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.95,
     } });
     map.addSource("trainDot", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: CBD } } });
     map.addLayer({ id: "train-halo", type: "circle", source: "trainDot", paint: { "circle-radius": 16, "circle-color": AMBER, "circle-blur": 0.8, "circle-opacity": 0 } });
     map.addLayer({ id: "train-core", type: "circle", source: "trainDot", paint: { "circle-radius": 6, "circle-color": "#ffffff", "circle-stroke-color": AMBER, "circle-stroke-width": 3, "circle-opacity": 0, "circle-stroke-opacity": 0 } });
     map.addLayer(layer);
+    map.addLayer({ id: "pilot-rings", type: "circle", source: "pilotPts", paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 9, 12, 16], "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": AMBER, "circle-stroke-width": 3, "circle-stroke-opacity": 0, "circle-pitch-alignment": "map",
+    } });
     map.addLayer({ id: "stations-pulse", type: "circle", source: "stations", paint: { "circle-radius": 8, "circle-color": TEAL, "circle-opacity": 0, "circle-pitch-alignment": "map" } });
     map.addLayer({ id: "stations", type: "circle", source: "stations", paint: {
       "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 2.5, 10, 5, 14, 7, 15.2, 6, 16, 0], "circle-color": "#ffffff",
@@ -501,7 +508,8 @@ export function createMapStage(container: HTMLElement): MapStage {
     paint("pillars", "fill-extrusion-opacity", q2(0.95 * Math.min(1, o.pillars * 2)));
     const n = 44 * smooth(CH.points - 0.6, CH.points + 0.05, p);
     const nr = Math.round(n * 4) / 4;
-    paint("posts", "fill-extrusion-height", ["*", ["match", ["get", "kind"], "station", 2600, 1800], ["min", 1, ["max", 0, ["-", nr, ["get", "order"]]]]]);
+    paint("posts", "fill-extrusion-height", ["*", ["case", ["get", "pilot"], ["match", ["get", "kind"], "station", 3200, 2600], ["match", ["get", "kind"], "station", 1100, 800]], ["min", 1, ["max", 0, ["-", nr, ["get", "order"]]]]]);
+    paint("pilot-rings", "circle-stroke-opacity", q2(o.posts * smooth(CH.points - 0.1, CH.points + 0.15, p)));
     paint("posts", "fill-extrusion-opacity", q2(Math.min(1, o.posts * 2) * 0.95));
 
     // Streets: straight line, then the walk, then the long bike route drawing itself.

@@ -279,7 +279,7 @@ export default function Story() {
             <h2 className="ch-h">{c.c5h}</h2>
             <p>{c.c5p}</p>
             <div className="pts-count"><b ref={setHud("count")}>44</b><span>/ 44</span></div>
-            <ul className="legend"><li><i className="lg-a" />{c.c5a}</li><li><i className="lg-b" />{c.c5b}</li></ul>
+            <ul className="legend"><li><i className="lg-gold" />{c.c5g}</li><li><i className="lg-dim" />{c.c5o}</li></ul>
             <a className="btn btn-primary" href="/map/"><span>{c.mapBtn}</span><i aria-hidden="true">→</i></a>
             <p className="src"><Label text="DERIVED" /> railhop_points.geojson</p>
           </div>

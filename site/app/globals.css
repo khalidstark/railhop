@@ -542,3 +542,5 @@ html[dir="rtl"] .dem li i { transform-origin: right; }
 .sens span { font: 700 14px/1 var(--display); color: #5A7088; }
 .sens-l { font-size: 12px !important; text-align: center; color: #5A7088 !important; }
 .blocks-h { font-size: 22px; color: var(--navy); margin: 0 0 20px; }
+.lg-gold { width: 14px !important; height: 14px !important; border-radius: 50% !important; background: var(--amber); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--amber); margin: 0 4px; }
+.lg-dim { width: 12px !important; height: 12px !important; border-radius: 3px !important; background: #a9bfe6; }
