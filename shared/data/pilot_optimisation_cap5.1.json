@@ -1,0 +1,414 @@
+{
+ "inputs": {
+  "boardings_day": 8000,
+  "capture": {
+   "Low": 0.02,
+   "Base": 0.05,
+   "High": 0.1
+  },
+  "bike_month_egp": 514,
+  "bike_price_egp": 7000,
+  "payment_fee": 0.03,
+  "overhead_month": 50000,
+  "days_per_month": 30.42,
+  "fare_rule": "10 EGP first km + 4.5 EGP/km after",
+  "cap_rides_per_bike_day": 5.1,
+  "bikes_per_point": [
+   3,
+   8
+  ],
+  "pilot_points": [
+   10,
+   15
+  ],
+  "pilot_capex": 315000,
+  "labels": {
+   "cap_rides": "ASSUMED",
+   "dock_max": "ASSUMED",
+   "demand_shares": "DERIVED (demand model)",
+   "ride_km": "DERIVED (OSM street graph)"
+  }
+ },
+ "runs": {
+  "Low": {
+   "A_business_case_flat": {
+    "trips_demand": 160.0,
+    "trips_served": 160.0,
+    "bikes": 132,
+    "rides_per_bike_day": 1.21,
+    "revenue_month": 68450,
+    "vehicle_cost_month": 67848,
+    "overhead_month": 50000,
+    "net_month": -49398,
+    "capex": 924000,
+    "note": "even split, flat 14.5 EGP, no ride cap: should match the business case bikes-only line"
+   },
+   "B_real_map_44_points": {
+    "trips_demand": 160.0,
+    "trips_served": 153.2,
+    "bikes": 132,
+    "rides_per_bike_day": 1.16,
+    "revenue_month": 49075,
+    "vehicle_cost_month": 67848,
+    "overhead_month": 50000,
+    "net_month": -68773,
+    "capex": 924000
+   },
+   "C_optimised_pilot": {
+    "trips_demand": 131.8,
+    "trips_served": 131.8,
+    "bikes": 44,
+    "rides_per_bike_day": 3.0,
+    "revenue_month": 42784,
+    "vehicle_cost_month": 22616,
+    "overhead_month": 50000,
+    "net_month": -29832,
+    "capex": 308000,
+    "stations": [
+     "El Musheer Ahmed Ismail",
+     "Al-Azhar University",
+     "Jehan Sadat",
+     "Airforce Hospital",
+     "7th District",
+     "Hesham Barakat",
+     "One Ninety (1 - 90)"
+    ],
+    "points": 14,
+    "solver": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective_check": -29832
+    }
+   },
+   "D_pilot_3_bikes": {
+    "trips_demand": 131.8,
+    "trips_served": 125.0,
+    "bikes": 42,
+    "rides_per_bike_day": 2.98,
+    "revenue_month": 40316,
+    "vehicle_cost_month": 21588,
+    "overhead_month": 50000,
+    "net_month": -31272,
+    "capex": 294000,
+    "stations": [
+     "El Musheer Ahmed Ismail",
+     "Al-Azhar University",
+     "Jehan Sadat",
+     "Airforce Hospital",
+     "7th District",
+     "Hesham Barakat",
+     "One Ninety (1 - 90)"
+    ]
+   }
+  },
+  "Base": {
+   "A_business_case_flat": {
+    "trips_demand": 400.0,
+    "trips_served": 400.0,
+    "bikes": 132,
+    "rides_per_bike_day": 3.03,
+    "revenue_month": 171124,
+    "vehicle_cost_month": 67848,
+    "overhead_month": 50000,
+    "net_month": 53276,
+    "capex": 924000,
+    "note": "even split, flat 14.5 EGP, no ride cap: should match the business case bikes-only line"
+   },
+   "B_real_map_44_points": {
+    "trips_demand": 400.0,
+    "trips_served": 281.6,
+    "bikes": 132,
+    "rides_per_bike_day": 2.13,
+    "revenue_month": 89489,
+    "vehicle_cost_month": 67848,
+    "overhead_month": 50000,
+    "net_month": -28359,
+    "capex": 924000
+   },
+   "C_optimised_pilot": {
+    "trips_demand": 264.2,
+    "trips_served": 229.5,
+    "bikes": 45,
+    "rides_per_bike_day": 5.1,
+    "revenue_month": 76543,
+    "vehicle_cost_month": 23130,
+    "overhead_month": 50000,
+    "net_month": 3413,
+    "capex": 315000,
+    "stations": [
+     "El Musheer Ahmed Ismail",
+     "Al-Azhar University",
+     "Jehan Sadat",
+     "Airforce Hospital",
+     "Hesham Barakat"
+    ],
+    "points": 10,
+    "solver": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective_check": 3413
+    }
+   },
+   "D_pilot_3_bikes": {
+    "trips_demand": 264.2,
+    "trips_served": 153.0,
+    "bikes": 30,
+    "rides_per_bike_day": 5.1,
+    "revenue_month": 50451,
+    "vehicle_cost_month": 15420,
+    "overhead_month": 50000,
+    "net_month": -14969,
+    "capex": 210000,
+    "stations": [
+     "El Musheer Ahmed Ismail",
+     "Al-Azhar University",
+     "Jehan Sadat",
+     "Airforce Hospital",
+     "Hesham Barakat"
+    ]
+   }
+  },
+  "High": {
+   "A_business_case_flat": {
+    "trips_demand": 800.0,
+    "trips_served": 673.2,
+    "bikes": 132,
+    "rides_per_bike_day": 5.1,
+    "revenue_month": 288002,
+    "vehicle_cost_month": 67848,
+    "overhead_month": 50000,
+    "net_month": 170154,
+    "capex": 924000,
+    "note": "even split, flat 14.5 EGP, no ride cap: should match the business case bikes-only line"
+   },
+   "B_real_map_44_points": {
+    "trips_demand": 800.0,
+    "trips_served": 353.0,
+    "bikes": 132,
+    "rides_per_bike_day": 2.67,
+    "revenue_month": 111562,
+    "vehicle_cost_month": 67848,
+    "overhead_month": 50000,
+    "net_month": -6286,
+    "capex": 924000
+   },
+   "C_optimised_pilot": {
+    "trips_demand": 450.6,
+    "trips_served": 229.5,
+    "bikes": 45,
+    "rides_per_bike_day": 5.1,
+    "revenue_month": 80014,
+    "vehicle_cost_month": 23130,
+    "overhead_month": 50000,
+    "net_month": 6884,
+    "capex": 315000,
+    "stations": [
+     "El Musheer Ahmed Ismail",
+     "Jehan Sadat",
+     "Airforce Hospital",
+     "Hesham Barakat",
+     "American University"
+    ],
+    "points": 10,
+    "solver": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective_check": 6884
+    }
+   },
+   "D_pilot_3_bikes": {
+    "trips_demand": 450.6,
+    "trips_served": 153.0,
+    "bikes": 30,
+    "rides_per_bike_day": 5.1,
+    "revenue_month": 51471,
+    "vehicle_cost_month": 15420,
+    "overhead_month": 50000,
+    "net_month": -13949,
+    "capex": 210000,
+    "stations": [
+     "El Musheer Ahmed Ismail",
+     "Jehan Sadat",
+     "Airforce Hospital",
+     "Hesham Barakat",
+     "American University"
+    ]
+   }
+  }
+ },
+ "stations": [
+  {
+   "station_id": "S115",
+   "name": "El Musheer Ahmed Ismail",
+   "demand": 19596.9385,
+   "share": 0.2336,
+   "ride_km": 1.52,
+   "fare": 12.34
+  },
+  {
+   "station_id": "S131",
+   "name": "Al-Azhar University",
+   "demand": 11598.8885,
+   "share": 0.1383,
+   "ride_km": 0.923,
+   "fare": 10.0
+  },
+  {
+   "station_id": "S116",
+   "name": "Jehan Sadat",
+   "demand": 9816.8732,
+   "share": 0.117,
+   "ride_km": 0.86,
+   "fare": 10.0
+  },
+  {
+   "station_id": "S118",
+   "name": "Airforce Hospital",
+   "demand": 7951.9055,
+   "share": 0.0948,
+   "ride_km": 1.097,
+   "fare": 10.4365
+  },
+  {
+   "station_id": "S114",
+   "name": "7th District",
+   "demand": 7930.2166,
+   "share": 0.0945,
+   "ride_km": 0.779,
+   "fare": 10.0
+  },
+  {
+   "station_id": "S130",
+   "name": "Hesham Barakat",
+   "demand": 6432.8119,
+   "share": 0.0767,
+   "ride_km": 1.69,
+   "fare": 13.105
+  },
+  {
+   "station_id": "S117",
+   "name": "One Ninety (1 - 90)",
+   "demand": 5763.9331,
+   "share": 0.0687,
+   "ride_km": 0.789,
+   "fare": 10.0
+  },
+  {
+   "station_id": "S126",
+   "name": "American University",
+   "demand": 3446.2056,
+   "share": 0.0411,
+   "ride_km": 1.251,
+   "fare": 11.1295
+  },
+  {
+   "station_id": "S119",
+   "name": "El Narges",
+   "demand": 2705.4414,
+   "share": 0.0323,
+   "ride_km": 0.59,
+   "fare": 10.0
+  },
+  {
+   "station_id": "S129",
+   "name": "Stadium",
+   "demand": 2320.2093,
+   "share": 0.0277,
+   "ride_km": 0.939,
+   "fare": 10.0
+  },
+  {
+   "station_id": "S127",
+   "name": "Moushir Tantawi",
+   "demand": 1222.6535,
+   "share": 0.0146,
+   "ride_km": 0.721,
+   "fare": 10.0
+  },
+  {
+   "station_id": "S134",
+   "name": "Governmental District",
+   "demand": 1087.3349,
+   "share": 0.013,
+   "ride_km": 1.046,
+   "fare": 10.207
+  },
+  {
+   "station_id": "S120",
+   "name": "Al-Andalus",
+   "demand": 1012.2349,
+   "share": 0.0121,
+   "ride_km": 1.342,
+   "fare": 11.539
+  },
+  {
+   "station_id": "S133",
+   "name": "Misr Mosque",
+   "demand": 650.2038,
+   "share": 0.0078,
+   "ride_km": 1.154,
+   "fare": 10.693
+  },
+  {
+   "station_id": "S113",
+   "name": "Al-Nafoura",
+   "demand": 594.6269,
+   "share": 0.0071,
+   "ride_km": 1.372,
+   "fare": 11.674
+  },
+  {
+   "station_id": "S121",
+   "name": "El Rabwa",
+   "demand": 496.5315,
+   "share": 0.0059,
+   "ride_km": 1.095,
+   "fare": 10.4275
+  },
+  {
+   "station_id": "S125",
+   "name": "Justice City",
+   "demand": 376.6986,
+   "share": 0.0045,
+   "ride_km": 1.141,
+   "fare": 10.6345
+  },
+  {
+   "station_id": "S132",
+   "name": "Central Business District",
+   "demand": 372.469,
+   "share": 0.0044,
+   "ride_km": 0.746,
+   "fare": 10.0
+  },
+  {
+   "station_id": "S128",
+   "name": "Arts and Culture City",
+   "demand": 201.0174,
+   "share": 0.0024,
+   "ride_km": 1.192,
+   "fare": 10.864
+  },
+  {
+   "station_id": "S122",
+   "name": "Al-Fattah Al-Aleem",
+   "demand": 156.1333,
+   "share": 0.0019,
+   "ride_km": 0.762,
+   "fare": 10.0
+  },
+  {
+   "station_id": "S124",
+   "name": "R2",
+   "demand": 130.282,
+   "share": 0.0016,
+   "ride_km": 0.991,
+   "fare": 10.0
+  },
+  {
+   "station_id": "S123",
+   "name": "R1",
+   "demand": 15.7423,
+   "share": 0.0002,
+   "ride_km": 1.363,
+   "fare": 11.6335
+  }
+ ]
+}
