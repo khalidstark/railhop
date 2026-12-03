@@ -255,6 +255,7 @@ export default function Story() {
             <p>{fill(c.c3p, { cells: F ? fmt(F.cells) : "…" })}</p>
             <div className="pillar-key" aria-hidden="true"><i style={{ height: 10 }} /><i style={{ height: 22 }} /><i style={{ height: 38 }} /><span>{c.c3l}</span></div>
             <p className="src"><Label text="DERIVED" /> WorldPop · census · TfC survey</p>
+            <a className="gis-link" href="/map/"><IMap size={16} />{c.mapBtn} <span aria-hidden="true">→</span></a>
           </div>
         </div>
 

@@ -15,7 +15,7 @@ export function fill(s: string, v: Record<string, string | number>) {
 
 const en = {
   dir: "ltr",
-  nav: { story: "Story", analysis: "Analysis", solution: "Solution", app: "App", business: "Business", try: "Try the app", lang: "عربي", langLabel: "Switch to Arabic" },
+  nav: { story: "Story", analysis: "Analysis", solution: "Solution", app: "App", business: "Business", gis: "GIS map", try: "Try the app", lang: "عربي", langLabel: "Switch to Arabic" },
   hero: {
     kicker: "GIW26 · Track 1: Urban Mobility · Team 10",
     h1a: "Close the gap.", h1b: "Complete the journey.",
@@ -69,12 +69,15 @@ const en = {
   app: {
     kicker: "The app",
     h: "Same student, same station, three options.",
-    p: "The RAILHOP web app compares walking, biking and the shuttle on the real network, books a bike with parking held at the other end, and shows operations the change at once.",
+    p: "A real web app, not a mock-up. It compares walking, biking and a ride-hail car on the real street network, books a bike with parking held at the other end, and shows operations the change at once.",
     demo: "DEMO MODE — NOT LIVE",
-    open: "Open the guided demo",
-    still: "The live app loads here once it is deployed next to this page.",
+    open: "Open the app",
+    ops: "Open the Ops dashboard",
+    install: "Works on any phone; add it to your home screen to install.",
+    car: "Ride-hail car about 50 EGP",
+    shotsNote: "Screens from the app's own test run (simulated bikes and bookings).",
     steps: [
-      ["Compare", "Search “GIU”: walk, bike or shuttle, on real paths."],
+      ["Compare", "Search “GIU”: walk, bike or a ride-hail car (about 50 EGP, estimate), on real paths."],
       ["Conditions", "Close a road: the bike route turns red and says why."],
       ["Book & scan", "A 30-minute ride, parking held at the destination, QR unlock (simulated lock)."],
       ["Return", "Drop the bike at the GIU point: the Ops count updates live."],
@@ -115,7 +118,7 @@ const en = {
       "Ridership 8,000/day and capacity: Metro and Monorail chairman, July 2026",
       "Money figures: GIW26 Business Case (Station Hopper), Team 10, 2 Dec 2026",
     ],
-    note: "Geography and analysis use real data. Bikes, bookings, shuttles and HopPoints in the app are simulated and labelled. The opening dive video is an AI illustration.",
+    note: "Geography and analysis use real data. Bikes, bookings and HopPoints in the app are simulated and labelled. The opening dive video is an AI illustration.",
   },
   labels: { DERIVED: "DERIVED", OBSERVED: "OBSERVED", SIMULATED: "SIMULATED" },
   source: "Source",
@@ -125,7 +128,7 @@ type Copy = typeof en;
 
 const ar: Copy = {
   dir: "rtl",
-  nav: { story: "الحكاية", analysis: "التحليل", solution: "الحل", app: "التطبيق", business: "نموذج العمل", try: "جرّب التطبيق", lang: "EN", langLabel: "Switch to English" },
+  nav: { story: "الحكاية", analysis: "التحليل", solution: "الحل", app: "التطبيق", business: "نموذج العمل", gis: "خريطة GIS", try: "جرّب التطبيق", lang: "EN", langLabel: "Switch to English" },
   hero: {
     kicker: "GIW26 · المسار 1: التنقل الحضري · الفريق 10",
     h1a: "نسدّ الفجوة.", h1b: "ونكمّل الرحلة.",
@@ -179,12 +182,15 @@ const ar: Copy = {
   app: {
     kicker: "التطبيق",
     h: "نفس الطالب، نفس المحطة، ثلاثة خيارات.",
-    p: "تطبيق RAILHOP يقارن المشي والدراجة والشاتل على الشبكة الحقيقية، ويحجز دراجة مع موقف محجوز في الطرف الآخر، ويُظهر التغيير للتشغيل فورًا.",
+    p: "تطبيق ويب حقيقي وليس نموذجًا. يقارن المشي والدراجة وسيارة الأجرة عبر التطبيقات على شبكة الشوارع الحقيقية، ويحجز دراجة مع موقف محجوز في الطرف الآخر، ويُظهر التغيير للتشغيل فورًا.",
     demo: "وضع العرض — ليس مباشرًا",
-    open: "افتح العرض الموجَّه",
-    still: "يظهر التطبيق المباشر هنا بعد نشره بجوار هذه الصفحة.",
+    open: "افتح التطبيق",
+    ops: "افتح لوحة التشغيل",
+    install: "يعمل على أي هاتف؛ أضفه إلى الشاشة الرئيسية لتثبيته.",
+    car: "سيارة أجرة نحو 50 جنيهًا",
+    shotsNote: "شاشات من اختبار التطبيق نفسه (دراجات وحجوزات محاكاة).",
     steps: [
-      ["قارن", "ابحث عن «GIU»: مشي أو دراجة أو شاتل، على مسارات حقيقية."],
+      ["قارن", "ابحث عن «GIU»: مشي أو دراجة أو سيارة أجرة (نحو 50 جنيهًا، تقدير)، على مسارات حقيقية."],
       ["الظروف", "أغلق طريقًا: يتحول مسار الدراجة للأحمر ويوضح السبب."],
       ["احجز وامسح", "رحلة 30 دقيقة، موقف محجوز عند الوصول، فتح بالـQR (قفل محاكى)."],
       ["أعد الدراجة", "اتركها عند نقطة الجامعة: يتحدث عدد التشغيل فورًا."],
@@ -217,7 +223,7 @@ const ar: Copy = {
     team: "الفريق 10 · GIW26 · المسار 1: التنقل الحضري",
     credits: "البيانات والمصادر",
     creditList: en_credits(),
-    note: "الجغرافيا والتحليل من بيانات حقيقية. الدراجات والحجوزات والشاتل وHopPoints في التطبيق محاكاة ومعلَّمة. فيديو النزول الافتتاحي رسم توضيحي بالذكاء الاصطناعي.",
+    note: "الجغرافيا والتحليل من بيانات حقيقية. الدراجات والحجوزات وHopPoints في التطبيق محاكاة ومعلَّمة. فيديو النزول الافتتاحي رسم توضيحي بالذكاء الاصطناعي.",
   },
   labels: { DERIVED: "مشتق", OBSERVED: "مرصود", SIMULATED: "محاكاة" },
   source: "المصدر",

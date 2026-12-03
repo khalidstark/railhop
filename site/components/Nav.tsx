@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useLang } from "./Lang";
 import { Mark } from "./Logo";
+import { IMap } from "./Icons";
 
 export default function Nav() {
   const { t, toggle } = useLang();
@@ -28,6 +29,7 @@ export default function Nav() {
       <nav className="nav-links" aria-label="Sections">
         <a href="#story">{t.nav.story}</a><a href="#analysis">{t.nav.analysis}</a><a href="#solution">{t.nav.solution}</a>
         <a href="#app">{t.nav.app}</a><a href="#business">{t.nav.business}</a>
+        <a className="nav-gis" href="/map/"><IMap size={16} />{t.nav.gis}</a>
       </nav>
       <div className="nav-end">
         <button className="lang-btn" onClick={toggle} aria-label={t.nav.langLabel}>{t.nav.lang}</button>

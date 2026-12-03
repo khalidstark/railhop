@@ -1,7 +1,7 @@
 // Runs before `dev` and `build`. Copies the shared RAILHOP data, the building tiles and the
 // generated assets into public/, writes public/assets/manifest.json (which optional assets
 // exist, so the page never requests a missing file), and serves MapLibre's worker from public/.
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync, copyFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, copyFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -13,6 +13,16 @@ mkdirSync(join(pub, "data"), { recursive: true });
 cpSync(join(repo, "shared/data"), join(pub, "data"), { recursive: true });
 mkdirSync(join(root, "generated"), { recursive: true });
 copyFileSync(join(repo, "shared/data/business_case.json"), join(root, "generated/business_case.json"));
+// The optimiser plan (team analysis): JSON as is, plus the station table as JSON for the page.
+copyFileSync(join(repo, "shared/data/pilot_optimisation.json"), join(root, "generated/pilot_optimisation.json"));
+{
+  const [head, ...rows] = readFileSync(join(repo, "shared/data/pilot_optimisation_stations.csv"), "utf8").trim().split(/\r?\n/).map((l) => l.split(","));
+  const table = rows.map((r) => Object.fromEntries(head.map((h, i) => [h, isNaN(+r[i]) || r[i] === "" ? r[i] : +r[i]])));
+  writeFileSync(join(root, "generated/pilot_stations.json"), JSON.stringify(table));
+  const pts = JSON.parse(readFileSync(join(repo, "shared/data/railhop_points.geojson"), "utf8"));
+  const ar = Object.fromEntries(pts.features.map((f) => [f.properties.station_id, f.properties.station_ar]));
+  writeFileSync(join(root, "generated/station_names_ar.json"), JSON.stringify(ar));
+}
 
 // 2. Building tiles (GlobalBuildingAtlas, East-monorail corridor)
 const tilesSrc = join(repo, "shared/tiles/buildings");
@@ -44,8 +54,20 @@ const walk = (dir) => {
 walk(assetsSrc);
 writeFileSync(join(assetsDst, "manifest.json"), JSON.stringify({ files }, null, 1));
 
-// 4. MapLibre worker
+// 4. App screenshots for the App chapter (from the app's own e2e run), when present
+const shotsSrc = join(repo, "app/docs/screenshots"), shotsDst = join(pub, "app-shots");
+rmSync(shotsDst, { recursive: true, force: true });
+mkdirSync(shotsDst, { recursive: true });
+const APP_SHOTS = ["06-home", "08-routes", "09-routes-closure", "12-quote", "14-scan", "16-ride", "18-receipt", "24-owner", "21-missions-verified"];
+let nShots = 0;
+for (const lang of ["en", "ar"]) for (const n of [...APP_SHOTS.map((s) => `phone-${lang}-${s}`), `desktop-${lang}-ops-final`]) {
+  const f = join(shotsSrc, `${n}.webp`);
+  if (existsSync(f)) { copyFileSync(f, join(shotsDst, `${n}.webp`)); nShots++; }
+}
+writeFileSync(join(shotsDst, "manifest.json"), JSON.stringify({ shots: APP_SHOTS, n: nShots }));
+
+// 5. MapLibre worker
 mkdirSync(join(pub, "maplibre"), { recursive: true });
 copyFileSync(join(root, "node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs"), join(pub, "maplibre/maplibre-gl-worker.mjs"));
 
-console.log(`prepare: data, tiles, ${files.length} asset(s), worker`);
+console.log(`prepare: data, tiles, ${files.length} asset(s), ${nShots} app screenshot(s), worker`);
