@@ -52,7 +52,7 @@ export function MapStage() {
       map.addSource('rh-progress', { type: 'geojson', data: empty });
       map.addLayer({ id: 'rh-route-casing', type: 'line', source: 'rh-routes', filter: ['==', ['get', 'sel'], true], paint: { 'line-color': '#ffffff', 'line-width': 10, 'line-opacity': 0.95 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
       const routePaint = {
-        'line-color': ['match', ['get', 'mode'], 'walk', '#102A43', 'bike', '#16B8A6', 'shuttle', '#4C85E8', 'old', '#9AA9B6', '#16B8A6'],
+        'line-color': ['match', ['get', 'mode'], 'walk', '#102A43', 'bike', '#16B8A6', 'car', '#4C85E8', 'old', '#9AA9B6', '#16B8A6'],
         'line-width': ['case', ['==', ['get', 'sel'], true], 6, 3],
         'line-opacity': ['case', ['==', ['get', 'sel'], true], 1, 0.55],
       } as const;

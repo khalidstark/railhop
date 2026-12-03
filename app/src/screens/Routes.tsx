@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import { Bike, Bus, Footprints, ThermometerSun, Construction, AlertTriangle, Ban, Info, Clock, Navigation } from 'lucide-react';
+import { Bike, Car, Footprints, ThermometerSun, Construction, AlertTriangle, Ban, Info, Navigation } from 'lucide-react';
 import { api } from '../api';
 import { CBD_ID } from '../lib/data';
 import { fmtDist, fmtEgp, fmtMin, fmtNum, fmtTime, useT } from '../i18n';
@@ -10,8 +10,8 @@ import { haptic, useSim } from '../state/useSim';
 import { planCbdToGiu, type TripOption } from '../sim/planner';
 import { BackButton, Btn, DataTag, Sheet } from '../components/ui';
 
-const ICON = { walk: Footprints, bike: Bike, shuttle: Bus } as const;
-const COLOR = { walk: 'text-navy bg-navy/8', bike: 'text-teal-d bg-teal/12', shuttle: 'text-sky bg-sky/12' } as const;
+const ICON = { walk: Footprints, bike: Bike, car: Car } as const;
+const COLOR = { walk: 'text-navy bg-navy/8', bike: 'text-teal-d bg-teal/12', car: 'text-sky bg-sky/12' } as const;
 
 function Toggle({ on, onChange, icon: Icon, label, testid }: { on: boolean; onChange: (v: boolean) => void; icon: typeof ThermometerSun; label: string; testid: string }) {
   return (
@@ -50,14 +50,15 @@ function OptionCard({ o, selected, onSelect }: { o: TripOption; selected: boolea
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5">
           <span className="text-[15px] font-bold text-navy">{t(`mode.${o.id}`)}</span>
-          {o.tags.includes('fastest') && !blocked && <span className="rounded-md bg-teal px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">{t('routes.fastest')}</span>}
+          {o.tags.includes('fastest') && !blocked && <span className="rounded-md bg-navy px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">{t('routes.fastest')}</span>}
+          {o.tags.includes('best') && !blocked && <span className="rounded-md bg-teal px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">{t('routes.best')}</span>}
           {o.replaced && !blocked && <span className="rounded-md bg-amber/25 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#8a5300]">{t('routes.rerouted')}</span>}
           {blocked && <span className="rounded-md bg-danger px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">{t('routes.unavailable')}</span>}
         </span>
         <span className="tnum mt-0.5 flex flex-wrap items-center gap-1.5 text-[12.5px] text-muted">
           <span>{fmtDist(lang, o.distance.value ?? 0)}</span>
           <span>·</span>
-          <span className="font-semibold text-navy">{o.cost.value === null ? t('routes.fareUnknown') : o.cost.value === 0 ? t('routes.free') : fmtEgp(lang, o.cost.value)}</span>
+          <span className="font-semibold text-navy">{o.cost.value === null ? t('routes.fareUnknown') : o.cost.value === 0 ? t('routes.free') : `${o.id === 'car' ? '~' : ''}${fmtEgp(lang, o.cost.value)}`}</span>
           {o.cost.value !== 0 && <DataTag kind={o.cost.kind} note={o.cost.note} />}
         </span>
       </span>
@@ -77,7 +78,7 @@ export function Routes() {
   const s = useSim();
   const setScene = useMapScene((st) => st.setScene);
   const opts = useMemo(() => planCbdToGiu(api.data, s), [s]);
-  const [sel, setSel] = useState<'walk' | 'bike' | 'shuttle'>('bike');
+  const [sel, setSel] = useState<'walk' | 'bike' | 'car'>('bike');
   const o = opts.find((x) => x.id === sel)!;
   useEffect(() => setScene({ kind: 'routes', selected: sel }), [sel, setScene]);
 
@@ -168,23 +169,19 @@ export function Routes() {
                     </li>
                   </>
                 )}
-                {o.id === 'shuttle' && o.nextDeparture && (
+                {o.id === 'car' && o.priceRange && (
                   <>
                     <li className="flex items-center gap-2 text-[13px]">
-                      <Clock className="h-3.5 w-3.5 text-muted" />
-                      <span className="flex-1 text-navy">{t('routes.nextDep')}</span>
-                      <span className="tnum font-semibold text-navy">{fmtTime(lang, o.nextDeparture)}</span>
-                      <DataTag kind="SIMULATED" note="SIMULATED timetable" />
-                    </li>
-                    <li className="flex items-center gap-2 text-[13px]">
-                      <span className="flex-1 text-navy">{t('routes.seats')}</span>
-                      <span className="tnum font-semibold text-navy">{fmtNum(lang, o.seatsLeft?.value ?? 0)}</span>
-                      <DataTag kind="SIMULATED" />
+                      <span className="flex-1 text-navy">{t('routes.carRange')}</span>
+                      <span className="tnum font-semibold text-navy">
+                        {fmtNum(lang, o.priceRange[0])}–{fmtEgp(lang, o.priceRange[1])}
+                      </span>
+                      <DataTag kind="ESTIMATED" note={o.cost.note} />
                     </li>
                     <li className="flex items-center gap-2 border-t border-line pt-1.5 text-[13px]">
                       <span className="flex-1 text-navy">{t('routes.fare')}</span>
-                      <span className="font-bold text-navy">{t('routes.fareUnknown')}</span>
-                      <DataTag kind="UNKNOWN" note={o.cost.note} />
+                      <span className="tnum font-bold text-navy">~{fmtEgp(lang, o.cost.value ?? 0)}</span>
+                      <DataTag kind="ESTIMATED" note={o.cost.note} />
                     </li>
                   </>
                 )}
@@ -204,7 +201,7 @@ export function Routes() {
               </Btn>
             </div>
           ) : (
-            <p className="rounded-2xl bg-cloud p-3 text-center text-[13px] font-medium text-muted">{sel === 'walk' ? t('routes.walkInfo') : t('routes.shuttleInfo')}</p>
+            <p className="rounded-2xl bg-cloud p-3 text-center text-[13px] font-medium text-muted">{sel === 'walk' ? t('routes.walkInfo') : t('routes.carInfo')}</p>
           )}
         </div>
       </Sheet>

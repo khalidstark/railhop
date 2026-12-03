@@ -33,7 +33,7 @@ function copyDir(src, dst, filter = () => true) {
 const nData = copyDir(path.join(repo, 'shared/data'), path.join(pub, 'data'));
 const nTiles = copyDir(path.join(repo, 'shared/tiles/buildings'), path.join(pub, 'tiles/buildings'));
 
-const APP_MODELS = ['bike.glb', 'bike_point.glb', 'minibus.glb'];
+const APP_MODELS = ['bike.glb', 'bike_point.glb'];
 const assetFiles = [];
 for (const sub of ['images', 'models']) {
   const src = path.join(repo, 'assets', sub);

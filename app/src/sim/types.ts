@@ -13,9 +13,11 @@ export const POLICY = {
   mission_reward_points: 150,
   walk_kmh: 4.8,
   bike_kmh: 15,
-  shuttle_kmh: 20,
-  shuttle_headway_min: 20,
-  shuttle_seats: 14,
+  /** Ride-hail car, shown for comparison only (never bookable). */
+  car_kmh: 30,
+  car_wait_min: 6,
+  car_price_egp: 50,
+  car_price_range_egp: [30, 80] as const,
   payment_fee_pct: 3,
 } as const;
 

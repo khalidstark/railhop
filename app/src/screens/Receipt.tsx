@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router';
 import { motion } from 'motion/react';
 import { Check, ExternalLink, Activity } from 'lucide-react';
 import { api } from '../api';
+import { fareKm } from '../lib/data';
 import { fmtClock, fmtDate, fmtDist, fmtEgp, fmtNum, pointName, useT } from '../i18n';
 import { useSim } from '../state/useSim';
 import { Btn, DataTag } from '../components/ui';
@@ -59,7 +60,7 @@ export function Receipt() {
             </dd>
             <dt className="text-muted">{t('quote.firstKm')}</dt>
             <dd className="text-end font-semibold text-navy">{fmtEgp(lang, b.fare.first_km_egp)}</dd>
-            <dt className="text-muted">{t('quote.perKm', { km: fmtNum(lang, Math.max(0, (trip.distanceM ?? 0) / 1000 - 1), 2), rate: fmtNum(lang, b.fare.per_km_after_egp, 1) })}</dt>
+            <dt className="text-muted">{t('quote.perKm', { km: fmtNum(lang, Math.max(0, fareKm(trip.distanceM ?? 0) - 1), 1), rate: fmtNum(lang, b.fare.per_km_after_egp, 1) })}</dt>
             <dd className="text-end font-semibold text-navy">{fmtEgp(lang, (trip.fareEgp ?? 0) - b.fare.first_km_egp)}</dd>
           </dl>
           <div className="mt-4 flex items-center justify-between rounded-2xl bg-navy px-4 py-3 text-white">

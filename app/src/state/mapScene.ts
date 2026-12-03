@@ -2,7 +2,7 @@ import { create } from 'zustand';
 
 export type MapScene =
   | { kind: 'home' }
-  | { kind: 'routes'; selected: 'walk' | 'bike' | 'shuttle' }
+  | { kind: 'routes'; selected: 'walk' | 'bike' | 'car' }
   | { kind: 'point'; id: string }
   | { kind: 'ride'; tripId: string; progressM: number }
   | { kind: 'mission'; missionId: string };

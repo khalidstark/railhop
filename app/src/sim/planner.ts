@@ -9,14 +9,14 @@ export interface Figure {
 }
 
 export interface Leg {
-  mode: 'walk' | 'bike' | 'shuttle' | 'wait';
+  mode: 'walk' | 'bike' | 'car' | 'wait';
   labelKey: string;
   minutes: Figure;
   distanceM?: Figure;
 }
 
 export interface TripOption {
-  id: 'walk' | 'bike' | 'shuttle';
+  id: 'walk' | 'bike' | 'car';
   available: boolean;
   bookable: boolean;
   route: RouteLine;
@@ -29,26 +29,12 @@ export interface TripOption {
   reasons: { key: string; severity: 'info' | 'warn' | 'block'; vars?: Record<string, string | number> }[];
   bikesAvailable?: Figure;
   parkingFree?: Figure;
-  nextDeparture?: number;
-  seatsLeft?: Figure;
+  priceRange?: [number, number];
   tags: string[];
 }
 
 const mins = (m: number, kmh: number) => (m / 1000 / kmh) * 60;
 const r1 = (x: number) => Math.round(x * 10) / 10;
-
-/** Shuttle timetable (SIMULATED): every 20 min from 06:00 to 18:00 Cairo (monorail hours, SOURCED). */
-export function nextShuttle(now: number): number | null {
-  const cairoOffset = 2 * 3600_000;
-  const local = now + cairoOffset;
-  const dayStart = Math.floor(local / 86400_000) * 86400_000;
-  const first = dayStart + 6 * 3600_000;
-  const last = dayStart + 18 * 3600_000;
-  const step = POLICY.shuttle_headway_min * 60_000;
-  let t = local < first ? first : first + Math.ceil((local - first) / step) * step;
-  if (t > last) return null;
-  return t - cairoOffset;
-}
 
 export function planCbdToGiu(data: AppData, s: Snapshot): TripOption[] {
   const { closure, heat } = s.conditions;
@@ -118,37 +104,34 @@ export function planCbdToGiu(data: AppData, s: Snapshot): TripOption[] {
   }
   bike.bookable = bike.available;
 
-  // SHUTTLE (SIMULATED schedule)
-  const next = nextShuttle(s.now);
-  const shuttleRoute = closure ? detour : bikeBase;
-  const inVeh = mins(shuttleRoute.lengthM, POLICY.shuttle_kmh);
-  const waitMin = next ? (next - s.now) / 60_000 : 0;
-  const seats = next ? Math.max(0, POLICY.shuttle_seats - 3 - (Math.floor(next / 60_000) % 9)) : 0;
-  const shuttle: TripOption = {
-    id: 'shuttle',
-    available: !!next,
+  // CAR (ride-hail): comparison only, never bookable
+  const carRoute = closure ? detour : bikeBase;
+  const drive = mins(carRoute.lengthM, POLICY.car_kmh);
+  const [lo, hi] = POLICY.car_price_range_egp;
+  const priceNote = `Range ${lo}–${hi} EGP, scaled from Uber's 2019 Cairo price list; no 2026 price list published`;
+  const car: TripOption = {
+    id: 'car',
+    available: true,
     bookable: false,
-    route: shuttleRoute,
+    route: carRoute,
     replaced: closure ? bikeBase : undefined,
-    minutes: { value: r1(waitMin + inVeh), unit: 'min', kind: 'SIMULATED', note: 'wait for the next SIMULATED departure + ride at 20 km/h (ASSUMED)' },
-    distance: { value: shuttleRoute.lengthM, unit: 'm', kind: 'DERIVED', note: 'Street path used as the shuttle path' },
-    cost: { value: null, unit: 'EGP', kind: 'UNKNOWN', note: 'No shuttle fare in the business case; no partner agreed' },
+    minutes: { value: r1(POLICY.car_wait_min + drive), unit: 'min', kind: 'ESTIMATED', note: `${POLICY.car_wait_min} min wait (ASSUMED) + drive at ${POLICY.car_kmh} km/h (ASSUMED city speed)` },
+    distance: { value: carRoute.lengthM, unit: 'm', kind: 'DERIVED', note: 'Same street path' },
+    cost: { value: POLICY.car_price_egp, unit: 'EGP', kind: 'ESTIMATED', note: priceNote },
+    priceRange: [lo, hi],
     legs: [
-      { mode: 'wait', labelKey: 'leg.wait', minutes: { value: r1(waitMin), unit: 'min', kind: 'SIMULATED', note: 'SIMULATED timetable, every 20 min' } },
-      { mode: 'shuttle', labelKey: 'leg.shuttle', minutes: { value: r1(inVeh), unit: 'min', kind: 'ESTIMATED', note: '20 km/h ASSUMED' }, distanceM: { value: shuttleRoute.lengthM, unit: 'm', kind: 'DERIVED', note: 'OSM' } },
+      { mode: 'wait', labelKey: 'leg.carWait', minutes: { value: POLICY.car_wait_min, unit: 'min', kind: 'ESTIMATED', note: 'ASSUMED pickup wait' } },
+      { mode: 'car', labelKey: 'leg.drive', minutes: { value: r1(drive), unit: 'min', kind: 'ESTIMATED', note: `${POLICY.car_kmh} km/h ASSUMED` }, distanceM: { value: carRoute.lengthM, unit: 'm', kind: 'DERIVED', note: 'OSM' } },
     ],
-    reasons: next ? [{ key: 'reason.shuttleSim', severity: 'info' }] : [{ key: 'reason.noShuttle', severity: 'block', vars: { hours: data.business.line.hours } }],
-    nextDeparture: next ?? undefined,
-    seatsLeft: { value: seats, unit: 'seats', kind: 'SIMULATED', note: 'Demo seat count' },
+    reasons: [{ key: 'reason.carCompare', severity: 'info' }],
     tags: [],
   };
 
-  const opts = [walk, bike, shuttle];
-  const avail = opts.filter((o) => o.available);
-  if (avail.length) {
-    const fastest = avail.reduce((a, b) => ((a.minutes.value ?? 1e9) <= (b.minutes.value ?? 1e9) ? a : b));
-    fastest.tags.push('fastest');
-  }
+  const opts = [walk, bike, car];
+  // "Fastest" only when it is at least 1 min ahead of the next option (estimates are not that precise)
+  const avail = opts.filter((o) => o.available).sort((a, b) => (a.minutes.value ?? 1e9) - (b.minutes.value ?? 1e9));
+  if (avail.length === 1 || (avail.length > 1 && (avail[1].minutes.value ?? 0) - (avail[0].minutes.value ?? 0) >= 1)) avail[0].tags.push('fastest');
   walk.tags.push('free');
+  if (bike.available) bike.tags.push('best');
   return opts;
 }

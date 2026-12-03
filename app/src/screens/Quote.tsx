@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Timer, ShieldCheck, Wallet, CalendarClock, Route as RouteIcon } from 'lucide-react';
 import { api } from '../api';
-import { CBD_ID, GIU_ID, fareEgp } from '../lib/data';
+import { CBD_ID, GIU_ID, fareEgp, fareKm } from '../lib/data';
 import { fmtDist, fmtEgp, fmtNum, fmtTime, pointName, useT } from '../i18n';
 import { useMapScene } from '../state/mapScene';
 import { useUI } from '../state/ui';
@@ -26,7 +26,7 @@ export function Quote() {
   const b = api.data.business;
   const routeId = s.conditions.closure ? 'CBD-GIU-bike-detour' : 'CBD-GIU-bike';
   const route = api.data.routes[routeId];
-  const km = route.lengthM / 1000;
+  const km = fareKm(route.lengthM);
   const fare = fareEgp(b, route.lengthM);
   const holdS = Math.min(POLICY.max_reservation_hold_seconds, pick * 60 + POLICY.pickup_grace_seconds);
   const expires = s.now + holdS * 1000;
@@ -125,7 +125,7 @@ export function Quote() {
                 <span className="font-semibold text-navy">{fmtEgp(lang, b.fare.first_km_egp)}</span>
               </li>
               <li className="flex justify-between py-0.5">
-                <span className="text-navy">{t('quote.perKm', { km: fmtNum(lang, Math.max(0, km - 1), 2), rate: fmtNum(lang, b.fare.per_km_after_egp, 1) })}</span>
+                <span className="text-navy">{t('quote.perKm', { km: fmtNum(lang, Math.max(0, km - 1), 1), rate: fmtNum(lang, b.fare.per_km_after_egp, 1) })}</span>
                 <span className="font-semibold text-navy">{fmtEgp(lang, fare - b.fare.first_km_egp)}</span>
               </li>
             </ul>

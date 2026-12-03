@@ -160,9 +160,15 @@ async function doLoad(): Promise<AppData> {
   };
 }
 
-/** Fare from the team business case: first km flat, then per km. Label: ASSUMPTION. */
+/** Billed distance: metres rounded to 0.1 km (so CBD→GIU 2,908 m bills as 2.9 km). */
+export function fareKm(distanceM: number): number {
+  return Math.round(distanceM / 100) / 10;
+}
+
+/** Fare from the team business case: first km flat, then per km. Label: ASSUMPTION.
+ *  CBD→GIU: 10 + 4.5 × 1.9 = 18.55 EGP. */
 export function fareEgp(b: BusinessCase, distanceM: number): number {
-  const km = distanceM / 1000;
+  const km = fareKm(distanceM);
   const f = b.fare.first_km_egp + b.fare.per_km_after_egp * Math.max(0, km - 1);
   return Math.round(f * 100) / 100;
 }
