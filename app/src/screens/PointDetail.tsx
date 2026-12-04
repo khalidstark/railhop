@@ -22,6 +22,22 @@ export function PointDetail() {
   const ps = s.points[id];
   const giu = api.data.pointById[GIU_ID];
   const isGiu = id === GIU_ID;
+  if (!p.pilot) {
+    return (
+      <>
+        <div className="rh-back absolute start-4 top-4 z-20">
+          <BackButton />
+        </div>
+        <Sheet maxH="40%">
+          <div data-testid="point-detail">
+            <span className="inline-flex rounded-full bg-cloud px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-muted">{t('pilot.soon')}</span>
+            <h1 className="mt-3 text-[26px] font-extrabold leading-tight tracking-tight text-navy">{pointName(lang, p)}</h1>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">{t('pilot.soonBody', { n: fmtNum(lang, api.data.pilot.stations.length) })}</p>
+          </div>
+        </Sheet>
+      </>
+    );
+  }
 
   return (
     <>

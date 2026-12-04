@@ -17,6 +17,8 @@ export interface RHPoint {
   dataKind: DataKind;
   /** physical docks (SIMULATED assumption, not surveyed) */
   capacity: number;
+  /** part of the optimised pilot (has bikes); other points are "coming soon" */
+  pilot: boolean;
   walkFromStationM?: number;
   snapM?: number;
 }
@@ -52,6 +54,7 @@ export interface AppData {
   monorail: { coords: LngLat[]; stops: MonorailStop[]; source: string };
   stations: { id: string; name: string; lngLat: LngLat; no: number }[];
   business: BusinessCase;
+  pilot: { stations: string[]; points: number; bikes: number };
 }
 
 /** The GIU destination is the reference end of the real CBD→GIU path (not a surveyed gate).
@@ -79,12 +82,13 @@ export function loadData(): Promise<AppData> {
 }
 
 async function doLoad(): Promise<AppData> {
-  const [pts, routes, mono, stations, business] = await Promise.all([
+  const [pts, routes, mono, stations, business, pilotRaw] = await Promise.all([
     j<FC>('railhop_points.geojson'),
     j<FC>('demo_routes.geojson'),
     j<FC>('monorail_east.geojson'),
     j<FC>('stations_monorail_east.geojson'),
     j<BusinessCase>('business_case.json'),
+    j<{ runs: { Base: { C_optimised_pilot: { stations: string[]; points: number; bikes: number } } } }>('pilot_optimisation_with_giu.json'),
   ]);
 
   const points: RHPoint[] = pts.features.map((f) => {
@@ -101,6 +105,7 @@ async function doLoad(): Promise<AppData> {
       source: p.source,
       dataKind: p.data_kind,
       capacity: DOCKS_PER_POINT,
+      pilot: false,
       walkFromStationM: p.walk_from_station_m,
       snapM: p.snap_m,
     };
@@ -140,7 +145,17 @@ async function doLoad(): Promise<AppData> {
     source: 'OSM street graph (demo_routes.geojson)',
     dataKind: 'DERIVED',
     capacity: GIU_DOCKS,
+    pilot: true,
   });
+
+  // Optimised pilot (Base scenario): stations by name → both points, except CBD where the pair is CBD Station ↔ GIU Campus
+  const run = pilotRaw.runs.Base.C_optimised_pilot;
+  const pilotNames = new Set(run.stations);
+  for (const p of points) {
+    if (p.kind === 'demo_destination') continue;
+    if (pilotNames.has(p.station)) p.pilot = p.stationId === 'S132' ? p.id === CBD_ID : true;
+  }
+  const pilotStationIds = [...new Set(points.filter((p) => p.pilot && p.kind !== 'demo_destination').map((p) => p.stationId))];
 
   const m = mono.features[0];
   const stationList = stations.features.map((f) => ({
@@ -157,6 +172,7 @@ async function doLoad(): Promise<AppData> {
     monorail: { coords: m.geometry.coordinates as LngLat[], stops: m.properties.stops, source: m.properties.source },
     stations: stationList,
     business,
+    pilot: { stations: pilotStationIds, points: run.points, bikes: run.bikes },
   };
 }
 

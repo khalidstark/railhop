@@ -200,7 +200,7 @@ export function project(data: AppData, seed: SeedState, seedTime: number, events
   const points: Record<string, PointState> = {};
   const target = data.business.network.bikes_per_point;
   for (const p of data.points) {
-    points[p.id] = { id: p.id, docked: 0, available: 0, reserved: 0, incoming: 0, capacity: p.capacity, freeDocks: 0, target, reservable: 0, status: 'ok' };
+    points[p.id] = { id: p.id, docked: 0, available: 0, reserved: 0, incoming: 0, capacity: p.pilot ? p.capacity : 0, freeDocks: 0, target: p.pilot ? target : 0, reservable: 0, status: 'ok' };
   }
   for (const b of Object.values(bikes)) {
     if (!b.at || !points[b.at]) continue;
@@ -220,7 +220,7 @@ export function project(data: AppData, seed: SeedState, seedTime: number, events
     const cap = Math.floor(POLICY.peak_reserved_fraction * eligible);
     const keepWalkup = eligible > 1 ? POLICY.min_walkup_bikes : eligible;
     ps.reservable = Math.max(0, Math.min(cap - ps.reserved, ps.available - keepWalkup));
-    ps.status = ps.available === 0 ? 'empty' : ps.docked >= ps.capacity ? 'full' : ps.available < ps.target ? 'low' : 'ok';
+    ps.status = ps.capacity === 0 ? 'soon' : ps.available === 0 ? 'empty' : ps.docked >= ps.capacity ? 'full' : ps.available < ps.target ? 'low' : 'ok';
   }
 
   const bookingList = Object.values(bookings).sort((a, b) => b.confirmedAt - a.confirmedAt);

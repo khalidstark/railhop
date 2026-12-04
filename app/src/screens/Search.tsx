@@ -20,6 +20,7 @@ export function Search() {
     () =>
       api.data.points
         .filter((p) => p.id !== GIU_ID)
+        .sort((a, b) => Number(b.pilot) - Number(a.pilot))
         .filter((p) => !ql || p.station.toLowerCase().includes(ql) || p.stationAr.includes(q.trim()) || p.id.toLowerCase().includes(ql))
         .slice(0, ql ? 12 : 6),
     [ql, q],
@@ -71,7 +72,7 @@ export function Search() {
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14.5px] font-semibold text-navy">{pointName(lang, p)}</span>
                 <span className="tnum text-[12px] text-muted">
-                  {t('home.bikesAt', { n: fmtNum(lang, s.points[p.id].available) })}
+                  {p.pilot ? t('home.bikesAt', { n: fmtNum(lang, s.points[p.id].available) }) : t('pilot.soon')}
                 </span>
               </span>
             </button>

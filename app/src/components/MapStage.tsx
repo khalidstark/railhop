@@ -16,6 +16,13 @@ const BIKE_SVG =
 
 const pinColor = (s: PointState) => (s.available === 0 ? '#9AA9B6' : '#16B8A6');
 
+/** The pilot corridor (Stadium → CBD) for the opening overview. */
+const CORRIDOR: [[number, number], [number, number]] = [
+  [31.31, 29.99],
+  [31.78, 30.075],
+];
+let introDone = false;
+
 const empty = { type: 'FeatureCollection' as const, features: [] as GeoJSON.Feature[] };
 const line = (coords: LngLat[], props: Record<string, unknown> = {}): GeoJSON.Feature => ({ type: 'Feature', properties: props, geometry: { type: 'LineString', coordinates: coords } });
 
@@ -39,6 +46,7 @@ export function MapStage() {
   const nav = useNavigate();
   const lastSceneKey = useRef('');
   const rideCam = useRef<{ padding: maplibregl.PaddingOptions } | null>(null);
+  const introTimer = useRef<number | null>(null);
 
   // init
   useEffect(() => {
@@ -109,6 +117,15 @@ export function MapStage() {
       }
       rec.el.style.display = '';
       if (rec.last !== key) {
+        if (!p.pilot) {
+          // not in the pilot yet: a small grey "coming soon" dot
+          rec.el.innerHTML = '<div class="rh-soon"></div>';
+          rec.el.setAttribute('aria-label', `${p.station}: coming soon`);
+          rec.el.title = 'Coming soon';
+          rec.el.style.zIndex = '0';
+          rec.last = key;
+          continue;
+        }
         const changed = rec.last && rec.last.split('|')[0] !== String(st.available);
         rec.el.innerHTML = `<div class="rh-pin ${small ? 'small' : ''} ${sel ? 'sel' : ''} ${changed ? 'rh-flash' : ''} ${p.id === CBD_ID ? 'rh-pulse' : ''}" style="--pin:${pinColor(st)}"><span class="dot">${BIKE_SVG}</span><span class="n tnum">${st.available}</span></div>`;
         rec.el.setAttribute('aria-label', `${p.station} ${p.kind}: ${st.available} bikes available (simulated)`);
@@ -155,6 +172,10 @@ export function MapStage() {
         ? { top: 70, bottom: 60, left: rtl ? 60 : side + 20, right: rtl ? side + 20 : 60 }
         : { top, bottom: Math.round(H * bottomFrac), left: sidePad, right: sidePad };
 
+    if (first && introTimer.current && scene.kind !== 'home') {
+      clearTimeout(introTimer.current);
+      introTimer.current = null;
+    }
     if (scene.kind !== 'ride' && bikeMarker.current) {
       bikeMarker.current.remove();
       bikeMarker.current = null;
@@ -166,7 +187,13 @@ export function MapStage() {
       progress.setData(empty);
       if (first) {
         const b = bbox([...d.routes['CBD-GIU-bike'].coords, d.pointById[CBD_ID].lngLat, d.pointById[GIU_ID].lngLat]);
-        map.fitBounds(b, { padding: pad(150, 0.46, 40), pitch: 50, bearing: -18, duration: dur, maxZoom: 15.4 });
+        const toTrip = (duration: number) => map.fitBounds(b, { padding: pad(190, 0.46, 40), pitch: 50, bearing: -18, duration, maxZoom: 15.4 });
+        if (!introDone && !reduced()) {
+          // first visit: show the whole pilot along the line, then glide to the demo trip
+          introDone = true;
+          map.fitBounds(CORRIDOR, { padding: pad(190, 0.46, 24), pitch: 20, bearing: 0, duration: 0 });
+          introTimer.current = window.setTimeout(() => toTrip(3200), 2600);
+        } else toTrip(dur);
       }
     } else if (scene.kind === 'routes') {
       const opts = planCbdToGiu(d, snap);

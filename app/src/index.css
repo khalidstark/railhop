@@ -281,3 +281,11 @@ html[lang='ar'] body {
     max-height: calc(100% - 32px) !important;
   }
 }
+.rh-soon {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #b8c4ce;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(16 42 67 / 0.25);
+}

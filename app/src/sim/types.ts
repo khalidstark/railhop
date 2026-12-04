@@ -119,7 +119,7 @@ export interface PointState {
   freeDocks: number;
   target: number;
   reservable: number;
-  status: 'empty' | 'low' | 'ok' | 'full';
+  status: 'empty' | 'low' | 'ok' | 'full' | 'soon';
 }
 
 export interface SimEvent {

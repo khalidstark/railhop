@@ -39,6 +39,11 @@ export function Home() {
           <Search className="h-5 w-5 text-teal-d" strokeWidth={2.4} />
           <span className="flex-1 text-[17px] font-semibold text-navy/55">{t('home.where')}</span>
         </button>
+        <span className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[12.5px] font-semibold text-navy shadow-card">
+          <span className="h-2 w-2 rounded-full bg-teal" />
+          {t('pilot.chip', { n: fmtNum(lang, api.data.pilot.points) })}
+          <span className="h-2 w-2 rounded-full bg-[#B8C4CE]" />
+        </span>
       </div>
 
       <motion.div

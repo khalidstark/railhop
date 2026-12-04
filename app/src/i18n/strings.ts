@@ -362,6 +362,9 @@ export const S = {
   'own.earnedTotal': ['earned by your bike', 'ربحتها دراجتك'],
   'own.shareShort': ['You get {pct}% of every ride', 'تحصل على {pct}٪ من كل رحلة'],
   'own.ridesCount': ['rides', 'رحلات'],
+  'pilot.chip': ['{n} pilot points · more coming soon', '{n} نقطة تجريبية · المزيد قريبًا'],
+  'pilot.soon': ['Coming soon', 'قريبًا'],
+  'pilot.soonBody': ['This point is planned for a later phase. The pilot starts at {n} stations.', 'هذه النقطة مخطّطة لمرحلة لاحقة. يبدأ التشغيل التجريبي في {n} محطات.'],
 } as const;
 
 export type StrKey = keyof typeof S;

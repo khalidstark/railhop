@@ -30,15 +30,15 @@ export interface SeedState {
  */
 export function makeSeed(data: AppData, seedTime: number): SeedState {
   const r = rng(SEED);
-  const fleet = data.business.network.bikes; // 132 (PLAN)
-  const fixed: Record<string, number> = { [GIU_ID]: 10, [CBD_ID]: 2, 'S132-B': 3 };
+  const fleet = data.pilot.bikes; // optimised pilot fleet (45)
+  const fixed: Record<string, number> = { [GIU_ID]: 10, [CBD_ID]: 2 };
   const onOwnerRide = 1;
   const maintenance = 2;
-  const others = data.points.filter((p) => !(p.id in fixed));
+  const others = data.points.filter((p) => p.pilot && !(p.id in fixed));
   let remaining = fleet - Object.values(fixed).reduce((a, b) => a + b, 0) - onOwnerRide - maintenance;
 
   const counts: Record<string, number> = { ...fixed };
-  for (const p of others) counts[p.id] = 0;
+  for (const p of data.points) if (!(p.id in counts)) counts[p.id] = 0;
   // fill evenly, then shuffle bikes around to create a realistic uneven picture
   let i = 0;
   while (remaining > 0) {
@@ -50,7 +50,7 @@ export function makeSeed(data: AppData, seedTime: number): SeedState {
     i++;
     if (i > 10000) break;
   }
-  for (let k = 0; k < 46; k++) {
+  for (let k = 0; k < 10; k++) {
     const a = others[Math.floor(r() * others.length)];
     const b = others[Math.floor(r() * others.length)];
     if (a.id !== b.id && counts[a.id] > 0 && counts[b.id] < a.capacity) {

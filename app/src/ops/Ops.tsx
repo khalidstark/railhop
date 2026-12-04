@@ -9,7 +9,7 @@ import { useSim } from '../state/useSim';
 import { DataTag, DemoBanner, Wordmark } from '../components/ui';
 import type { PointState, SimEvent } from '../sim/types';
 
-const color = (s: PointState) => (s.status === 'empty' ? '#D64545' : s.status === 'full' ? '#4C85E8' : s.status === 'low' ? '#E59A2F' : '#16B8A6');
+const color = (s: PointState) => (s.status === 'soon' ? '#B8C4CE' : s.status === 'empty' ? '#D64545' : s.status === 'full' ? '#4C85E8' : s.status === 'low' ? '#E59A2F' : '#16B8A6');
 const time = (ts: number) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(ts);
 const name = (id: string) => {
   const p = api.data.pointById[id];
@@ -72,7 +72,7 @@ function OpsMap({ points, moves }: { points: Record<string, PointState>; moves: 
       const key = `${st.docked}|${st.status}`;
       if (key !== rec.last) {
         const flash = rec.last !== '';
-        rec.el.innerHTML = `<div class="rh-pin ${flash ? 'rh-flash' : ''}" style="--pin:${color(st)}"><span class="dot"></span><span class="n tnum">${st.docked}</span></div>`;
+        rec.el.innerHTML = st.status === 'soon' ? '<div class="rh-soon"></div>' : `<div class="rh-pin ${flash ? 'rh-flash' : ''}" style="--pin:${color(st)}"><span class="dot"></span><span class="n tnum">${st.docked}</span></div>`;
         rec.el.title = `${name(p.id)}: ${st.available} available, ${st.docked}/${st.capacity} docked (SIMULATED)`;
         rec.last = key;
       }
@@ -108,15 +108,15 @@ export function Ops() {
   }, [s.points]);
 
   const rows = useMemo(() => {
-    const order = { empty: 0, full: 1, low: 2, ok: 3 };
-    const list = api.data.points.map((p) => ({ p, st: s.points[p.id] }));
+    const order = { empty: 0, full: 1, low: 2, ok: 3, soon: 4 };
+    const list = api.data.points.filter((p) => p.pilot).map((p) => ({ p, st: s.points[p.id] }));
     return sort === 'status' ? list.sort((a, b) => order[a.st.status] - order[b.st.status] || a.p.stationNo - b.p.stationNo) : list.sort((a, b) => a.p.id.localeCompare(b.p.id));
   }, [s.points, sort]);
 
   const alerts = rows.filter((r) => r.st.status === 'empty' || r.st.status === 'full');
   const k = s.totals;
   const kpis = [
-    { label: 'Fleet', v: k.fleet, icon: Bike, note: `${api.data.business.network.bikes} bikes (business case PLAN)` },
+    { label: 'Fleet', v: k.fleet, icon: Bike, note: `${api.data.pilot.bikes} bikes in the optimised pilot` },
     { label: 'Docked at points', v: k.atPoints, icon: ParkingSquare },
     { label: 'Reserved', v: k.reserved, icon: Navigation },
     { label: 'On a ride', v: k.riding, icon: Activity },
@@ -167,6 +167,7 @@ export function Ops() {
               ['#D64545', 'Empty'],
               ['#4C85E8', 'Full'],
               ['#F3AC4D', '- - community move'],
+              ['#B8C4CE', 'Coming soon'],
             ].map(([c, l]) => (
               <span key={l} className="flex items-center gap-1">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: c }} /> {l}
@@ -254,7 +255,7 @@ export function Ops() {
 
       <section className="mx-6 mb-6 overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-line">
         <div className="flex items-center gap-3 px-4 py-3">
-          <h2 className="text-[14px] font-bold text-navy">Inventory per point</h2>
+          <h2 className="text-[14px] font-bold text-navy">Pilot inventory · {api.data.pilot.points} points at {api.data.pilot.stations.length} stations</h2>
           <DataTag kind="SIMULATED" note="Each bike is counted exactly once: docked, reserved, riding, on a mission or in maintenance" />
           <div className="ms-auto flex gap-1 text-[12px]">
             {(['status', 'id'] as const).map((k2) => (
