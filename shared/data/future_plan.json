@@ -1,0 +1,4625 @@
+{
+ "inputs": {
+  "expansion_capex_per_year": 315000,
+  "new_capex_ceiling_per_year": 924000,
+  "passes": 32,
+  "pass_price": 300,
+  "spot_setup": 5000.0,
+  "cap_rides": 8.0,
+  "rule": "new bike capex(t) <= min(924k, 315k + 12 x max(net(t-1), 0))",
+  "labels": {
+   "population": "SCENARIO (21a)",
+   "boardings_per_resident": "ASSUMPTION",
+   "budget_rule": "ASSUMPTION (team choice)",
+   "passes": "ILLUSTRATIVE"
+  }
+ },
+ "timelines": {
+  "low": {
+   "rows": [
+    {
+     "year": 2026,
+     "stations": [
+      "El Musheer Ahmed Ismail",
+      "Al-Azhar University",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "7th District",
+      "Hesham Barakat",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 11,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 43,
+     "new_bike_capex": 301000,
+     "new_capex_allowed": 924000,
+     "ceiling_binds": false,
+     "capex_cum": 391000,
+     "trips_day": 20.5,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 0.48,
+     "revenue_month": 7936,
+     "pass_revenue_month": 0,
+     "net_month": -64166,
+     "cbd_giu_r3_contribution_fares": -5623,
+     "cbd_giu_r3_contribution_with_passes": -5623,
+     "r3_residents": 7508,
+     "boardings_day": 8000,
+     "by_station": {
+      "El Musheer Ahmed Ismail": {
+       "rev": 2003.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.4,
+       "pass_rides": 0.0,
+       "contribution_month": -567,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1403.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.8,
+       "pass_rides": 0.0,
+       "contribution_month": -1166,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 540.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.4,
+       "pass_rides": 0.0,
+       "contribution_month": -2029,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 325.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2245,
+       "capex": 45000
+      },
+      "7th District": {
+       "rev": 1477.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1093,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 1127.3,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1443,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 1058.5,
+       "bikes": 13,
+       "setup": 30000.0,
+       "served": 1.7,
+       "pass_rides": 0.0,
+       "contribution_month": -5623,
+       "capex": 121000
+      }
+     }
+    },
+    {
+     "year": 2027,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 11,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 43,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 391000,
+     "trips_day": 21.5,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 0.5,
+     "revenue_month": 8521,
+     "pass_revenue_month": 0,
+     "net_month": -63581,
+     "cbd_giu_r3_contribution_fares": -5100,
+     "cbd_giu_r3_contribution_with_passes": -5100,
+     "r3_residents": 13201,
+     "boardings_day": 8668,
+     "by_station": {
+      "7th District": {
+       "rev": 1486.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1084,
+       "capex": 45000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 2021.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.5,
+       "pass_rides": 0.0,
+       "contribution_month": -548,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 545.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.4,
+       "pass_rides": 0.0,
+       "contribution_month": -2024,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 328.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2241,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 1139.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1431,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1417.2,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.8,
+       "pass_rides": 0.0,
+       "contribution_month": -1153,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 1581.6,
+       "bikes": 13,
+       "setup": 30000.0,
+       "served": 2.5,
+       "pass_rides": 0.0,
+       "contribution_month": -5100,
+       "capex": 121000
+      }
+     }
+    },
+    {
+     "year": 2028,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 11,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 43,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 391000,
+     "trips_day": 22.8,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 0.53,
+     "revenue_month": 9408,
+     "pass_revenue_month": 0,
+     "net_month": -62694,
+     "cbd_giu_r3_contribution_fares": -4276,
+     "cbd_giu_r3_contribution_with_passes": -4276,
+     "r3_residents": 22174,
+     "boardings_day": 9656,
+     "by_station": {
+      "7th District": {
+       "rev": 1495.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1075,
+       "capex": 45000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 2040.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.5,
+       "pass_rides": 0.0,
+       "contribution_month": -529,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 551.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.4,
+       "pass_rides": 0.0,
+       "contribution_month": -2019,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 332.2,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2238,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 1151.6,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1418,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1430.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1139,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 2406.0,
+       "bikes": 13,
+       "setup": 30000.0,
+       "served": 3.6,
+       "pass_rides": 0.0,
+       "contribution_month": -4276,
+       "capex": 121000
+      }
+     }
+    },
+    {
+     "year": 2029,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 11,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 43,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 391000,
+     "trips_day": 24.7,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 0.57,
+     "revenue_month": 10631,
+     "pass_revenue_month": 0,
+     "net_month": -61471,
+     "cbd_giu_r3_contribution_fares": -3116,
+     "cbd_giu_r3_contribution_with_passes": -3116,
+     "r3_residents": 34801,
+     "boardings_day": 11001,
+     "by_station": {
+      "7th District": {
+       "rev": 1504.2,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1066,
+       "capex": 45000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 2060.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.6,
+       "pass_rides": 0.0,
+       "contribution_month": -510,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 556.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.4,
+       "pass_rides": 0.0,
+       "contribution_month": -2014,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 335.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2234,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 1163.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.0,
+       "pass_rides": 0.0,
+       "contribution_month": -1406,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1444.6,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1125,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 3566.1,
+       "bikes": 13,
+       "setup": 30000.0,
+       "served": 5.3,
+       "pass_rides": 0.0,
+       "contribution_month": -3116,
+       "capex": 121000
+      }
+     }
+    },
+    {
+     "year": 2030,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 11,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 43,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 391000,
+     "trips_day": 26.9,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 0.62,
+     "revenue_month": 12091,
+     "pass_revenue_month": 0,
+     "net_month": -60011,
+     "cbd_giu_r3_contribution_fares": -1720,
+     "cbd_giu_r3_contribution_with_passes": -1720,
+     "r3_residents": 50000,
+     "boardings_day": 12596,
+     "by_station": {
+      "7th District": {
+       "rev": 1513.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.4,
+       "pass_rides": 0.0,
+       "contribution_month": -1057,
+       "capex": 45000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 2079.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.6,
+       "pass_rides": 0.0,
+       "contribution_month": -491,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 561.6,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.5,
+       "pass_rides": 0.0,
+       "contribution_month": -2008,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 339.2,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2231,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 1176.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.0,
+       "pass_rides": 0.0,
+       "contribution_month": -1394,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1458.5,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.0,
+       "pass_rides": 0.0,
+       "contribution_month": -1112,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 4962.5,
+       "bikes": 13,
+       "setup": 30000.0,
+       "served": 7.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1720,
+       "capex": 121000
+      }
+     }
+    },
+    {
+     "year": 2031,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 8,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 15,
+     "r3_spots": 4,
+     "r2_open": true,
+     "bikes": 54,
+     "new_bike_capex": 77000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 493000,
+     "trips_day": 37.8,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 0.7,
+     "revenue_month": 19637,
+     "pass_revenue_month": 0,
+     "net_month": -58119,
+     "cbd_giu_r3_contribution_fares": -323,
+     "cbd_giu_r3_contribution_with_passes": -323,
+     "r3_residents": 65199,
+     "boardings_day": 14193,
+     "by_station": {
+      "7th District": {
+       "rev": 1522.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.4,
+       "pass_rides": 0.0,
+       "contribution_month": -1047,
+       "capex": 45000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 2099.0,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.7,
+       "pass_rides": 0.0,
+       "contribution_month": -471,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 567.0,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.5,
+       "pass_rides": 0.0,
+       "contribution_month": -2003,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 342.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2227,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 6085.6,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 8.8,
+       "pass_rides": 0.0,
+       "contribution_month": 432,
+       "capex": 102000
+      },
+      "Hesham Barakat": {
+       "rev": 1189.0,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.0,
+       "pass_rides": 0.0,
+       "contribution_month": -1381,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1472.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.0,
+       "pass_rides": 0.0,
+       "contribution_month": -1098,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 6358.9,
+       "bikes": 13,
+       "setup": 30000.0,
+       "served": 9.3,
+       "pass_rides": 0.0,
+       "contribution_month": -323,
+       "capex": 121000
+      }
+     }
+    }
+   ],
+   "first_year_network_net_positive": null,
+   "first_year_cbd_zone_positive_fares": null,
+   "first_year_cbd_zone_positive_with_passes": null
+  },
+  "low_with_passes": {
+   "rows": [
+    {
+     "year": 2026,
+     "stations": [
+      "El Musheer Ahmed Ismail",
+      "Al-Azhar University",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "7th District",
+      "Hesham Barakat",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 11,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 44,
+     "new_bike_capex": 308000,
+     "new_capex_allowed": 924000,
+     "ceiling_binds": false,
+     "capex_cum": 398000,
+     "trips_day": 20.5,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 1.52,
+     "revenue_month": 7936,
+     "pass_revenue_month": 9312,
+     "net_month": -55368,
+     "cbd_giu_r3_contribution_fares": -6137,
+     "cbd_giu_r3_contribution_with_passes": 3175,
+     "r3_residents": 7508,
+     "boardings_day": 8000,
+     "by_station": {
+      "El Musheer Ahmed Ismail": {
+       "rev": 2003.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.4,
+       "pass_rides": 0.0,
+       "contribution_month": -567,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1403.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.8,
+       "pass_rides": 0.0,
+       "contribution_month": -1166,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 540.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.4,
+       "pass_rides": 0.0,
+       "contribution_month": -2029,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 325.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2245,
+       "capex": 45000
+      },
+      "7th District": {
+       "rev": 1477.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1093,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 1127.3,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1443,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 1058.5,
+       "bikes": 14,
+       "setup": 30000.0,
+       "served": 1.7,
+       "pass_rides": 46.3,
+       "contribution_month": -6137,
+       "capex": 128000
+      }
+     }
+    },
+    {
+     "year": 2027,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 11,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 44,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 398000,
+     "trips_day": 21.1,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 1.53,
+     "revenue_month": 8325,
+     "pass_revenue_month": 9312,
+     "net_month": -54979,
+     "cbd_giu_r3_contribution_fares": -5810,
+     "cbd_giu_r3_contribution_with_passes": 3502,
+     "r3_residents": 13201,
+     "boardings_day": 8668,
+     "by_station": {
+      "7th District": {
+       "rev": 1486.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1084,
+       "capex": 45000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 2021.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.5,
+       "pass_rides": 0.0,
+       "contribution_month": -548,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 545.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.4,
+       "pass_rides": 0.0,
+       "contribution_month": -2024,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 328.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2241,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 1139.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1431,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1417.2,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.8,
+       "pass_rides": 0.0,
+       "contribution_month": -1153,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 1386.0,
+       "bikes": 14,
+       "setup": 30000.0,
+       "served": 2.1,
+       "pass_rides": 46.3,
+       "contribution_month": -5810,
+       "capex": 128000
+      }
+     }
+    },
+    {
+     "year": 2028,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 11,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 45,
+     "new_bike_capex": 7000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 405000,
+     "trips_day": 22.8,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 1.54,
+     "revenue_month": 9408,
+     "pass_revenue_month": 9312,
+     "net_month": -54410,
+     "cbd_giu_r3_contribution_fares": -5304,
+     "cbd_giu_r3_contribution_with_passes": 4008,
+     "r3_residents": 22174,
+     "boardings_day": 9656,
+     "by_station": {
+      "7th District": {
+       "rev": 1495.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1075,
+       "capex": 45000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 2040.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.5,
+       "pass_rides": 0.0,
+       "contribution_month": -529,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 551.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.4,
+       "pass_rides": 0.0,
+       "contribution_month": -2019,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 332.2,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2238,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 1151.6,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1418,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1430.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1139,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 2406.0,
+       "bikes": 15,
+       "setup": 30000.0,
+       "served": 3.6,
+       "pass_rides": 46.3,
+       "contribution_month": -5304,
+       "capex": 135000
+      }
+     }
+    },
+    {
+     "year": 2029,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 11,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 45,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 405000,
+     "trips_day": 24.7,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 1.58,
+     "revenue_month": 10631,
+     "pass_revenue_month": 9312,
+     "net_month": -53187,
+     "cbd_giu_r3_contribution_fares": -4144,
+     "cbd_giu_r3_contribution_with_passes": 5168,
+     "r3_residents": 34801,
+     "boardings_day": 11001,
+     "by_station": {
+      "7th District": {
+       "rev": 1504.2,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1066,
+       "capex": 45000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 2060.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.6,
+       "pass_rides": 0.0,
+       "contribution_month": -510,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 556.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.4,
+       "pass_rides": 0.0,
+       "contribution_month": -2014,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 335.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2234,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 1163.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.0,
+       "pass_rides": 0.0,
+       "contribution_month": -1406,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1444.6,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1125,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 3566.1,
+       "bikes": 15,
+       "setup": 30000.0,
+       "served": 5.3,
+       "pass_rides": 46.3,
+       "contribution_month": -4144,
+       "capex": 135000
+      }
+     }
+    },
+    {
+     "year": 2030,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 11,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 45,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 405000,
+     "trips_day": 26.9,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 1.63,
+     "revenue_month": 12091,
+     "pass_revenue_month": 9312,
+     "net_month": -51727,
+     "cbd_giu_r3_contribution_fares": -2748,
+     "cbd_giu_r3_contribution_with_passes": 6564,
+     "r3_residents": 50000,
+     "boardings_day": 12596,
+     "by_station": {
+      "7th District": {
+       "rev": 1513.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.4,
+       "pass_rides": 0.0,
+       "contribution_month": -1057,
+       "capex": 45000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 2079.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.6,
+       "pass_rides": 0.0,
+       "contribution_month": -491,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 561.6,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.5,
+       "pass_rides": 0.0,
+       "contribution_month": -2008,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 339.2,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2231,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 1176.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.0,
+       "pass_rides": 0.0,
+       "contribution_month": -1394,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1458.5,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.0,
+       "pass_rides": 0.0,
+       "contribution_month": -1112,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 4962.5,
+       "bikes": 15,
+       "setup": 30000.0,
+       "served": 7.3,
+       "pass_rides": 46.3,
+       "contribution_month": -2748,
+       "capex": 135000
+      }
+     }
+    },
+    {
+     "year": 2031,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 8,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 15,
+     "r3_spots": 4,
+     "r2_open": true,
+     "bikes": 56,
+     "new_bike_capex": 77000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 507000,
+     "trips_day": 37.8,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 1.5,
+     "revenue_month": 19637,
+     "pass_revenue_month": 9312,
+     "net_month": -49835,
+     "cbd_giu_r3_contribution_fares": -1351,
+     "cbd_giu_r3_contribution_with_passes": 7961,
+     "r3_residents": 65199,
+     "boardings_day": 14193,
+     "by_station": {
+      "7th District": {
+       "rev": 1522.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.4,
+       "pass_rides": 0.0,
+       "contribution_month": -1047,
+       "capex": 45000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 2099.0,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.7,
+       "pass_rides": 0.0,
+       "contribution_month": -471,
+       "capex": 45000
+      },
+      "Jehan Sadat": {
+       "rev": 567.0,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.5,
+       "pass_rides": 0.0,
+       "contribution_month": -2003,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 342.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 1.1,
+       "pass_rides": 0.0,
+       "contribution_month": -2227,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 6085.6,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 8.8,
+       "pass_rides": 0.0,
+       "contribution_month": 432,
+       "capex": 102000
+      },
+      "Hesham Barakat": {
+       "rev": 1189.0,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.0,
+       "pass_rides": 0.0,
+       "contribution_month": -1381,
+       "capex": 45000
+      },
+      "Al-Azhar University": {
+       "rev": 1472.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 4.0,
+       "pass_rides": 0.0,
+       "contribution_month": -1098,
+       "capex": 45000
+      },
+      "Central Business District": {
+       "rev": 6358.9,
+       "bikes": 15,
+       "setup": 30000.0,
+       "served": 9.3,
+       "pass_rides": 46.3,
+       "contribution_month": -1351,
+       "capex": 135000
+      }
+     }
+    }
+   ],
+   "first_year_network_net_positive": null,
+   "first_year_cbd_zone_positive_fares": null,
+   "first_year_cbd_zone_positive_with_passes": 2026
+  },
+  "base": {
+   "rows": [
+    {
+     "year": 2026,
+     "stations": [
+      "El Musheer Ahmed Ismail",
+      "Al-Azhar University",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "7th District",
+      "Hesham Barakat",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 17,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 55,
+     "new_bike_capex": 385000,
+     "new_capex_allowed": 924000,
+     "ceiling_binds": false,
+     "capex_cum": 505000,
+     "trips_day": 85.2,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 1.55,
+     "revenue_month": 30190,
+     "pass_revenue_month": 0,
+     "net_month": -48080,
+     "cbd_giu_r3_contribution_fares": -4032,
+     "cbd_giu_r3_contribution_with_passes": -4032,
+     "r3_residents": 7524,
+     "boardings_day": 8000,
+     "by_station": {
+      "El Musheer Ahmed Ismail": {
+       "rev": 9205.4,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 26.2,
+       "pass_rides": 0.0,
+       "contribution_month": 4579,
+       "capex": 83000
+      },
+      "Al-Azhar University": {
+       "rev": 6662.3,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 20.5,
+       "pass_rides": 0.0,
+       "contribution_month": 2036,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 1351.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.5,
+       "pass_rides": 0.0,
+       "contribution_month": -1218,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 813.5,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.7,
+       "pass_rides": 0.0,
+       "contribution_month": -1756,
+       "capex": 45000
+      },
+      "7th District": {
+       "rev": 5064.5,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 15.8,
+       "pass_rides": 0.0,
+       "contribution_month": 1467,
+       "capex": 64000
+      },
+      "Hesham Barakat": {
+       "rev": 4442.8,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.1,
+       "pass_rides": 0.0,
+       "contribution_month": 845,
+       "capex": 64000
+      },
+      "Central Business District": {
+       "rev": 2650.0,
+       "bikes": 13,
+       "setup": 30000.0,
+       "served": 4.3,
+       "pass_rides": 0.0,
+       "contribution_month": -4032,
+       "capex": 121000
+      }
+     }
+    },
+    {
+     "year": 2027,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 17,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 55,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 505000,
+     "trips_day": 89.1,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 1.62,
+     "revenue_month": 32481,
+     "pass_revenue_month": 0,
+     "net_month": -45789,
+     "cbd_giu_r3_contribution_fares": -2129,
+     "cbd_giu_r3_contribution_with_passes": -2129,
+     "r3_residents": 15808,
+     "boardings_day": 8920,
+     "by_station": {
+      "7th District": {
+       "rev": 5120.7,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 16.0,
+       "pass_rides": 0.0,
+       "contribution_month": 1523,
+       "capex": 64000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 9337.9,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 26.6,
+       "pass_rides": 0.0,
+       "contribution_month": 4712,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 1371.5,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.6,
+       "pass_rides": 0.0,
+       "contribution_month": -1198,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 826.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.8,
+       "pass_rides": 0.0,
+       "contribution_month": -1744,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 4512.5,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.3,
+       "pass_rides": 0.0,
+       "contribution_month": 915,
+       "capex": 64000
+      },
+      "Al-Azhar University": {
+       "rev": 6759.6,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 20.8,
+       "pass_rides": 0.0,
+       "contribution_month": 2134,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 4552.7,
+       "bikes": 13,
+       "setup": 30000.0,
+       "served": 7.0,
+       "pass_rides": 0.0,
+       "contribution_month": -2129,
+       "capex": 121000
+      }
+     }
+    },
+    {
+     "year": 2028,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 8,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 23,
+     "r3_spots": 6,
+     "r2_open": true,
+     "bikes": 70,
+     "new_bike_capex": 105000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 645000,
+     "trips_day": 108.1,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 1.54,
+     "revenue_month": 45602,
+     "pass_revenue_month": 0,
+     "net_month": -40378,
+     "cbd_giu_r3_contribution_fares": 1488,
+     "cbd_giu_r3_contribution_with_passes": 1488,
+     "r3_residents": 30232,
+     "boardings_day": 10436,
+     "by_station": {
+      "7th District": {
+       "rev": 5177.5,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 16.2,
+       "pass_rides": 0.0,
+       "contribution_month": 1579,
+       "capex": 64000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 9472.3,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 27.0,
+       "pass_rides": 0.0,
+       "contribution_month": 4846,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 1391.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.6,
+       "pass_rides": 0.0,
+       "contribution_month": -1179,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 838.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.8,
+       "pass_rides": 0.0,
+       "contribution_month": -1731,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 7054.5,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 10.2,
+       "pass_rides": 0.0,
+       "contribution_month": 1401,
+       "capex": 102000
+      },
+      "Hesham Barakat": {
+       "rev": 4583.1,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.5,
+       "pass_rides": 0.0,
+       "contribution_month": 985,
+       "capex": 64000
+      },
+      "Al-Azhar University": {
+       "rev": 6858.2,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 21.1,
+       "pass_rides": 0.0,
+       "contribution_month": 2232,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 10226.3,
+       "bikes": 17,
+       "setup": 40000.0,
+       "served": 14.6,
+       "pass_rides": 0.0,
+       "contribution_month": 1488,
+       "capex": 159000
+      }
+     }
+    },
+    {
+     "year": 2029,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque"
+     ],
+     "n_stations": 9,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z"
+     ],
+     "n_spots": 27,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 81,
+     "new_bike_capex": 77000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 747000,
+     "trips_day": 140.9,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 1.74,
+     "revenue_month": 63709,
+     "pass_revenue_month": 0,
+     "net_month": -27925,
+     "cbd_giu_r3_contribution_fares": 8456,
+     "cbd_giu_r3_contribution_with_passes": 8456,
+     "r3_residents": 50000,
+     "boardings_day": 12474,
+     "by_station": {
+      "7th District": {
+       "rev": 5235.2,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 16.4,
+       "pass_rides": 0.0,
+       "contribution_month": 1637,
+       "capex": 64000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 9608.6,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 27.4,
+       "pass_rides": 0.0,
+       "contribution_month": 4983,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 1411.6,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.7,
+       "pass_rides": 0.0,
+       "contribution_month": -1158,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 851.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.8,
+       "pass_rides": 0.0,
+       "contribution_month": -1718,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 11667.4,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 16.9,
+       "pass_rides": 0.0,
+       "contribution_month": 6013,
+       "capex": 102000
+      },
+      "Hesham Barakat": {
+       "rev": 4655.1,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.7,
+       "pass_rides": 0.0,
+       "contribution_month": 1057,
+       "capex": 64000
+      },
+      "Al-Azhar University": {
+       "rev": 6958.1,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 21.4,
+       "pass_rides": 0.0,
+       "contribution_month": 2332,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 19250.3,
+       "bikes": 21,
+       "setup": 50000.0,
+       "served": 27.1,
+       "pass_rides": 0.0,
+       "contribution_month": 8456,
+       "capex": 197000
+      },
+      "Misr Mosque": {
+       "rev": 4071.0,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.6,
+       "pass_rides": 0.0,
+       "contribution_month": 473,
+       "capex": 64000
+      }
+     }
+    },
+    {
+     "year": 2030,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque"
+     ],
+     "n_stations": 9,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z"
+     ],
+     "n_spots": 28,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 83,
+     "new_bike_capex": 14000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 766000,
+     "trips_day": 167.4,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 2.02,
+     "revenue_month": 78621,
+     "pass_revenue_month": 0,
+     "net_month": -14041,
+     "cbd_giu_r3_contribution_fares": 15703,
+     "cbd_giu_r3_contribution_with_passes": 15703,
+     "r3_residents": 69768,
+     "boardings_day": 14512,
+     "by_station": {
+      "7th District": {
+       "rev": 5292.9,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 16.6,
+       "pass_rides": 0.0,
+       "contribution_month": 1695,
+       "capex": 64000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 9747.6,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 27.8,
+       "pass_rides": 0.0,
+       "contribution_month": 5122,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 2469.6,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 7.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1128,
+       "capex": 64000
+      },
+      "Airforce Hospital": {
+       "rev": 864.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1705,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 16280.3,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 23.5,
+       "pass_rides": 0.0,
+       "contribution_month": 10626,
+       "capex": 102000
+      },
+      "Hesham Barakat": {
+       "rev": 4728.4,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.9,
+       "pass_rides": 0.0,
+       "contribution_month": 1130,
+       "capex": 64000
+      },
+      "Al-Azhar University": {
+       "rev": 7060.1,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 21.8,
+       "pass_rides": 0.0,
+       "contribution_month": 2434,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 26496.6,
+       "bikes": 21,
+       "setup": 50000.0,
+       "served": 37.1,
+       "pass_rides": 0.0,
+       "contribution_month": 15703,
+       "capex": 197000
+      },
+      "Misr Mosque": {
+       "rev": 5680.5,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 17.5,
+       "pass_rides": 0.0,
+       "contribution_month": 2083,
+       "capex": 64000
+      }
+     }
+    },
+    {
+     "year": 2031,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque"
+     ],
+     "n_stations": 9,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z"
+     ],
+     "n_spots": 28,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 83,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 766000,
+     "trips_day": 184.4,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 2.22,
+     "revenue_month": 88873,
+     "pass_revenue_month": 0,
+     "net_month": -3789,
+     "cbd_giu_r3_contribution_fares": 20990,
+     "cbd_giu_r3_contribution_with_passes": 20990,
+     "r3_residents": 84192,
+     "boardings_day": 16034,
+     "by_station": {
+      "7th District": {
+       "rev": 5351.7,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 16.7,
+       "pass_rides": 0.0,
+       "contribution_month": 1754,
+       "capex": 64000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 9887.5,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 28.2,
+       "pass_rides": 0.0,
+       "contribution_month": 5261,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 2505.2,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 7.4,
+       "pass_rides": 0.0,
+       "contribution_month": -1093,
+       "capex": 64000
+      },
+      "Airforce Hospital": {
+       "rev": 878.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1692,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 19646.0,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 28.4,
+       "pass_rides": 0.0,
+       "contribution_month": 13992,
+       "capex": 102000
+      },
+      "Hesham Barakat": {
+       "rev": 4802.6,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 13.1,
+       "pass_rides": 0.0,
+       "contribution_month": 1205,
+       "capex": 64000
+      },
+      "Al-Azhar University": {
+       "rev": 7163.3,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 22.1,
+       "pass_rides": 0.0,
+       "contribution_month": 2537,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 31784.0,
+       "bikes": 21,
+       "setup": 50000.0,
+       "served": 44.4,
+       "pass_rides": 0.0,
+       "contribution_month": 20990,
+       "capex": 197000
+      },
+      "Misr Mosque": {
+       "rev": 6854.9,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 21.2,
+       "pass_rides": 0.0,
+       "contribution_month": 3257,
+       "capex": 64000
+      }
+     }
+    }
+   ],
+   "first_year_network_net_positive": null,
+   "first_year_cbd_zone_positive_fares": 2028,
+   "first_year_cbd_zone_positive_with_passes": 2028
+  },
+  "base_with_passes": {
+   "rows": [
+    {
+     "year": 2026,
+     "stations": [
+      "El Musheer Ahmed Ismail",
+      "Al-Azhar University",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "7th District",
+      "Hesham Barakat",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 17,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 57,
+     "new_bike_capex": 399000,
+     "new_capex_allowed": 924000,
+     "ceiling_binds": false,
+     "capex_cum": 519000,
+     "trips_day": 85.2,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 2.31,
+     "revenue_month": 30173,
+     "pass_revenue_month": 9312,
+     "net_month": -39813,
+     "cbd_giu_r3_contribution_fares": -5077,
+     "cbd_giu_r3_contribution_with_passes": 4235,
+     "r3_residents": 7524,
+     "boardings_day": 8000,
+     "by_station": {
+      "El Musheer Ahmed Ismail": {
+       "rev": 9205.4,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 26.2,
+       "pass_rides": 0.0,
+       "contribution_month": 4579,
+       "capex": 83000
+      },
+      "Al-Azhar University": {
+       "rev": 6662.3,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 20.5,
+       "pass_rides": 0.0,
+       "contribution_month": 2036,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 1351.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.5,
+       "pass_rides": 0.0,
+       "contribution_month": -1218,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 813.5,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.7,
+       "pass_rides": 0.0,
+       "contribution_month": -1756,
+       "capex": 45000
+      },
+      "7th District": {
+       "rev": 5064.5,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 15.8,
+       "pass_rides": 0.0,
+       "contribution_month": 1467,
+       "capex": 64000
+      },
+      "Hesham Barakat": {
+       "rev": 4442.8,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.1,
+       "pass_rides": 0.0,
+       "contribution_month": 845,
+       "capex": 64000
+      },
+      "Central Business District": {
+       "rev": 2632.7,
+       "bikes": 15,
+       "setup": 30000.0,
+       "served": 4.2,
+       "pass_rides": 46.3,
+       "contribution_month": -5077,
+       "capex": 135000
+      }
+     }
+    },
+    {
+     "year": 2027,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 17,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 57,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 519000,
+     "trips_day": 89.1,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 2.37,
+     "revenue_month": 32464,
+     "pass_revenue_month": 9312,
+     "net_month": -37522,
+     "cbd_giu_r3_contribution_fares": -3175,
+     "cbd_giu_r3_contribution_with_passes": 6137,
+     "r3_residents": 15808,
+     "boardings_day": 8920,
+     "by_station": {
+      "7th District": {
+       "rev": 5120.7,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 16.0,
+       "pass_rides": 0.0,
+       "contribution_month": 1523,
+       "capex": 64000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 9337.9,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 26.6,
+       "pass_rides": 0.0,
+       "contribution_month": 4712,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 1371.5,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.6,
+       "pass_rides": 0.0,
+       "contribution_month": -1198,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 826.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.8,
+       "pass_rides": 0.0,
+       "contribution_month": -1744,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 4512.5,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.3,
+       "pass_rides": 0.0,
+       "contribution_month": 915,
+       "capex": 64000
+      },
+      "Al-Azhar University": {
+       "rev": 6759.6,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 20.8,
+       "pass_rides": 0.0,
+       "contribution_month": 2134,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 4535.4,
+       "bikes": 15,
+       "setup": 30000.0,
+       "served": 7.0,
+       "pass_rides": 46.3,
+       "contribution_month": -3175,
+       "capex": 135000
+      }
+     }
+    },
+    {
+     "year": 2028,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District"
+     ],
+     "n_stations": 8,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 23,
+     "r3_spots": 6,
+     "r2_open": true,
+     "bikes": 72,
+     "new_bike_capex": 105000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 659000,
+     "trips_day": 108.0,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 2.14,
+     "revenue_month": 45585,
+     "pass_revenue_month": 9312,
+     "net_month": -32111,
+     "cbd_giu_r3_contribution_fares": 443,
+     "cbd_giu_r3_contribution_with_passes": 9755,
+     "r3_residents": 30232,
+     "boardings_day": 10436,
+     "by_station": {
+      "7th District": {
+       "rev": 5177.5,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 16.2,
+       "pass_rides": 0.0,
+       "contribution_month": 1579,
+       "capex": 64000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 9472.3,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 27.0,
+       "pass_rides": 0.0,
+       "contribution_month": 4846,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 1391.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.6,
+       "pass_rides": 0.0,
+       "contribution_month": -1179,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 838.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.8,
+       "pass_rides": 0.0,
+       "contribution_month": -1731,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 7054.5,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 10.2,
+       "pass_rides": 0.0,
+       "contribution_month": 1401,
+       "capex": 102000
+      },
+      "Hesham Barakat": {
+       "rev": 4583.1,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.5,
+       "pass_rides": 0.0,
+       "contribution_month": 985,
+       "capex": 64000
+      },
+      "Al-Azhar University": {
+       "rev": 6858.2,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 21.1,
+       "pass_rides": 0.0,
+       "contribution_month": 2232,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 10209.0,
+       "bikes": 19,
+       "setup": 40000.0,
+       "served": 14.6,
+       "pass_rides": 46.3,
+       "contribution_month": 443,
+       "capex": 173000
+      }
+     }
+    },
+    {
+     "year": 2029,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque"
+     ],
+     "n_stations": 9,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z"
+     ],
+     "n_spots": 27,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 84,
+     "new_bike_capex": 84000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 768000,
+     "trips_day": 140.9,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 2.23,
+     "revenue_month": 63692,
+     "pass_revenue_month": 9312,
+     "net_month": -20172,
+     "cbd_giu_r3_contribution_fares": 6897,
+     "cbd_giu_r3_contribution_with_passes": 16209,
+     "r3_residents": 50000,
+     "boardings_day": 12474,
+     "by_station": {
+      "7th District": {
+       "rev": 5235.2,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 16.4,
+       "pass_rides": 0.0,
+       "contribution_month": 1637,
+       "capex": 64000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 9608.6,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 27.4,
+       "pass_rides": 0.0,
+       "contribution_month": 4983,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 1411.6,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 3.7,
+       "pass_rides": 0.0,
+       "contribution_month": -1158,
+       "capex": 45000
+      },
+      "Airforce Hospital": {
+       "rev": 851.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.8,
+       "pass_rides": 0.0,
+       "contribution_month": -1718,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 11667.4,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 16.9,
+       "pass_rides": 0.0,
+       "contribution_month": 6013,
+       "capex": 102000
+      },
+      "Hesham Barakat": {
+       "rev": 4655.1,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.7,
+       "pass_rides": 0.0,
+       "contribution_month": 1057,
+       "capex": 64000
+      },
+      "Al-Azhar University": {
+       "rev": 6958.1,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 21.4,
+       "pass_rides": 0.0,
+       "contribution_month": 2332,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 19233.0,
+       "bikes": 24,
+       "setup": 50000.0,
+       "served": 27.1,
+       "pass_rides": 46.3,
+       "contribution_month": 6897,
+       "capex": 218000
+      },
+      "Misr Mosque": {
+       "rev": 4071.0,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.6,
+       "pass_rides": 0.0,
+       "contribution_month": 473,
+       "capex": 64000
+      }
+     }
+    },
+    {
+     "year": 2030,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque"
+     ],
+     "n_stations": 9,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z"
+     ],
+     "n_spots": 28,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 87,
+     "new_bike_capex": 21000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 794000,
+     "trips_day": 167.3,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 2.46,
+     "revenue_month": 78604,
+     "pass_revenue_month": 9312,
+     "net_month": -6802,
+     "cbd_giu_r3_contribution_fares": 13629,
+     "cbd_giu_r3_contribution_with_passes": 22941,
+     "r3_residents": 69768,
+     "boardings_day": 14512,
+     "by_station": {
+      "7th District": {
+       "rev": 5292.9,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 16.6,
+       "pass_rides": 0.0,
+       "contribution_month": 1695,
+       "capex": 64000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 9747.6,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 27.8,
+       "pass_rides": 0.0,
+       "contribution_month": 5122,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 2469.6,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 7.3,
+       "pass_rides": 0.0,
+       "contribution_month": -1128,
+       "capex": 64000
+      },
+      "Airforce Hospital": {
+       "rev": 864.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1705,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 16280.3,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 23.5,
+       "pass_rides": 0.0,
+       "contribution_month": 10626,
+       "capex": 102000
+      },
+      "Hesham Barakat": {
+       "rev": 4728.4,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 12.9,
+       "pass_rides": 0.0,
+       "contribution_month": 1130,
+       "capex": 64000
+      },
+      "Al-Azhar University": {
+       "rev": 7060.1,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 21.8,
+       "pass_rides": 0.0,
+       "contribution_month": 2434,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 26479.4,
+       "bikes": 25,
+       "setup": 50000.0,
+       "served": 37.1,
+       "pass_rides": 46.3,
+       "contribution_month": 13629,
+       "capex": 225000
+      },
+      "Misr Mosque": {
+       "rev": 5680.5,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 17.5,
+       "pass_rides": 0.0,
+       "contribution_month": 2083,
+       "capex": 64000
+      }
+     }
+    },
+    {
+     "year": 2031,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque"
+     ],
+     "n_stations": 9,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z"
+     ],
+     "n_spots": 28,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 87,
+     "new_bike_capex": 0,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 794000,
+     "trips_day": 184.4,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 2.65,
+     "revenue_month": 88856,
+     "pass_revenue_month": 9312,
+     "net_month": 3450,
+     "cbd_giu_r3_contribution_fares": 18917,
+     "cbd_giu_r3_contribution_with_passes": 28229,
+     "r3_residents": 84192,
+     "boardings_day": 16034,
+     "by_station": {
+      "7th District": {
+       "rev": 5351.7,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 16.7,
+       "pass_rides": 0.0,
+       "contribution_month": 1754,
+       "capex": 64000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 9887.5,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 28.2,
+       "pass_rides": 0.0,
+       "contribution_month": 5261,
+       "capex": 83000
+      },
+      "Jehan Sadat": {
+       "rev": 2505.2,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 7.4,
+       "pass_rides": 0.0,
+       "contribution_month": -1093,
+       "capex": 64000
+      },
+      "Airforce Hospital": {
+       "rev": 878.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 2.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1692,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 19646.0,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 28.4,
+       "pass_rides": 0.0,
+       "contribution_month": 13992,
+       "capex": 102000
+      },
+      "Hesham Barakat": {
+       "rev": 4802.6,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 13.1,
+       "pass_rides": 0.0,
+       "contribution_month": 1205,
+       "capex": 64000
+      },
+      "Al-Azhar University": {
+       "rev": 7163.3,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 22.1,
+       "pass_rides": 0.0,
+       "contribution_month": 2537,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 31766.8,
+       "bikes": 25,
+       "setup": 50000.0,
+       "served": 44.4,
+       "pass_rides": 46.3,
+       "contribution_month": 18917,
+       "capex": 225000
+      },
+      "Misr Mosque": {
+       "rev": 6854.9,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 21.2,
+       "pass_rides": 0.0,
+       "contribution_month": 3257,
+       "capex": 64000
+      }
+     }
+    }
+   ],
+   "first_year_network_net_positive": 2031,
+   "first_year_cbd_zone_positive_fares": 2028,
+   "first_year_cbd_zone_positive_with_passes": 2026
+  },
+  "high": {
+   "rows": [
+    {
+     "year": 2026,
+     "stations": [
+      "El Musheer Ahmed Ismail",
+      "Al-Azhar University",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "7th District",
+      "Hesham Barakat",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 23,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 68,
+     "new_bike_capex": 476000,
+     "new_capex_allowed": 924000,
+     "ceiling_binds": false,
+     "capex_cum": 626000,
+     "trips_day": 202.2,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 2.97,
+     "revenue_month": 69840,
+     "pass_revenue_month": 0,
+     "net_month": -15112,
+     "cbd_giu_r3_contribution_fares": -1825,
+     "cbd_giu_r3_contribution_with_passes": -1825,
+     "r3_residents": 6559,
+     "boardings_day": 8000,
+     "by_station": {
+      "El Musheer Ahmed Ismail": {
+       "rev": 20003.6,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 58.1,
+       "pass_rides": 0.0,
+       "contribution_month": 13836,
+       "capex": 109000
+      },
+      "Al-Azhar University": {
+       "rev": 14850.7,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 46.2,
+       "pass_rides": 0.0,
+       "contribution_month": 9197,
+       "capex": 102000
+      },
+      "Jehan Sadat": {
+       "rev": 6281.5,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 18.1,
+       "pass_rides": 0.0,
+       "contribution_month": 1656,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1627.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.4,
+       "pass_rides": 0.0,
+       "contribution_month": -943,
+       "capex": 45000
+      },
+      "7th District": {
+       "rev": 11955.7,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 38.1,
+       "pass_rides": 0.0,
+       "contribution_month": 7330,
+       "capex": 83000
+      },
+      "Hesham Barakat": {
+       "rev": 10264.5,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 28.3,
+       "pass_rides": 0.0,
+       "contribution_month": 5638,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 4856.7,
+       "bikes": 13,
+       "setup": 30000.0,
+       "served": 7.9,
+       "pass_rides": 0.0,
+       "contribution_month": -1825,
+       "capex": 121000
+      }
+     }
+    },
+    {
+     "year": 2027,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Stadium",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque"
+     ],
+     "n_stations": 10,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S129-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z"
+     ],
+     "n_spots": 33,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 97,
+     "new_bike_capex": 203000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 894000,
+     "trips_day": 257.3,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 2.65,
+     "revenue_month": 99620,
+     "pass_revenue_month": 0,
+     "net_month": -238,
+     "cbd_giu_r3_contribution_fares": 6497,
+     "cbd_giu_r3_contribution_with_passes": 6497,
+     "r3_residents": 20944,
+     "boardings_day": 9512,
+     "by_station": {
+      "7th District": {
+       "rev": 12148.2,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 38.7,
+       "pass_rides": 0.0,
+       "contribution_month": 7522,
+       "capex": 83000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 20391.7,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 59.3,
+       "pass_rides": 0.0,
+       "contribution_month": 14224,
+       "capex": 109000
+      },
+      "Jehan Sadat": {
+       "rev": 6404.0,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 18.4,
+       "pass_rides": 0.0,
+       "contribution_month": 1778,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1660.3,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.5,
+       "pass_rides": 0.0,
+       "contribution_month": -910,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 9774.4,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 14.1,
+       "pass_rides": 0.0,
+       "contribution_month": 4120,
+       "capex": 102000
+      },
+      "Stadium": {
+       "rev": 3444.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 11.7,
+       "pass_rides": 0.0,
+       "contribution_month": 875,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 10477.0,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 28.9,
+       "pass_rides": 0.0,
+       "contribution_month": 5851,
+       "capex": 83000
+      },
+      "Al-Azhar University": {
+       "rev": 15141.8,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 47.1,
+       "pass_rides": 0.0,
+       "contribution_month": 9488,
+       "capex": 102000
+      },
+      "Central Business District": {
+       "rev": 17290.7,
+       "bikes": 21,
+       "setup": 50000.0,
+       "served": 24.9,
+       "pass_rides": 0.0,
+       "contribution_month": 6497,
+       "capex": 197000
+      },
+      "Misr Mosque": {
+       "rev": 2887.5,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 8.6,
+       "pass_rides": 0.0,
+       "contribution_month": 318,
+       "capex": 45000
+      }
+     }
+    },
+    {
+     "year": 2028,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Justice City",
+      "Stadium",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque",
+      "Governmental District"
+     ],
+     "n_stations": 12,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S125-Z",
+      "S129-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z",
+      "S134-Z"
+     ],
+     "n_spots": 36,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 110,
+     "new_bike_capex": 91000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 1010000,
+     "trips_day": 350.8,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 3.19,
+     "revenue_month": 148567,
+     "pass_revenue_month": 0,
+     "net_month": 42027,
+     "cbd_giu_r3_contribution_fares": 27382,
+     "cbd_giu_r3_contribution_with_passes": 27382,
+     "r3_residents": 50000,
+     "boardings_day": 12448,
+     "by_station": {
+      "7th District": {
+       "rev": 12344.2,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 39.3,
+       "pass_rides": 0.0,
+       "contribution_month": 7718,
+       "capex": 83000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 20787.8,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 60.4,
+       "pass_rides": 0.0,
+       "contribution_month": 14620,
+       "capex": 109000
+      },
+      "Jehan Sadat": {
+       "rev": 6529.0,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 18.8,
+       "pass_rides": 0.0,
+       "contribution_month": 1903,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1694.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.7,
+       "pass_rides": 0.0,
+       "contribution_month": -876,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 23334.8,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 33.7,
+       "pass_rides": 0.0,
+       "contribution_month": 17681,
+       "capex": 102000
+      },
+      "Justice City": {
+       "rev": 3063.2,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 9.4,
+       "pass_rides": 0.0,
+       "contribution_month": 493,
+       "capex": 45000
+      },
+      "Stadium": {
+       "rev": 3516.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 11.9,
+       "pass_rides": 0.0,
+       "contribution_month": 947,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 10693.5,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 29.5,
+       "pass_rides": 0.0,
+       "contribution_month": 6068,
+       "capex": 83000
+      },
+      "Al-Azhar University": {
+       "rev": 15429.3,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 48.0,
+       "pass_rides": 0.0,
+       "contribution_month": 9775,
+       "capex": 102000
+      },
+      "Central Business District": {
+       "rev": 38689.6,
+       "bikes": 22,
+       "setup": 50000.0,
+       "served": 54.6,
+       "pass_rides": 0.0,
+       "contribution_month": 27382,
+       "capex": 204000
+      },
+      "Misr Mosque": {
+       "rev": 9340.2,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 28.8,
+       "pass_rides": 0.0,
+       "contribution_month": 5742,
+       "capex": 64000
+      },
+      "Governmental District": {
+       "rev": 3144.3,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 10.7,
+       "pass_rides": 0.0,
+       "contribution_month": 574,
+       "capex": 45000
+      }
+     }
+    },
+    {
+     "year": 2029,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Al-Fattah Al-Aleem",
+      "R2",
+      "Justice City",
+      "Stadium",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque",
+      "Governmental District"
+     ],
+     "n_stations": 13,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S122-Z",
+      "S125-Z",
+      "S129-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z",
+      "S134-Z"
+     ],
+     "n_spots": 38,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 120,
+     "new_bike_capex": 70000,
+     "new_capex_allowed": 819324,
+     "ceiling_binds": false,
+     "capex_cum": 1095000,
+     "trips_day": 445.4,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 3.71,
+     "revenue_month": 197765,
+     "pass_revenue_month": 0,
+     "net_month": 86085,
+     "cbd_giu_r3_contribution_fares": 47757,
+     "cbd_giu_r3_contribution_with_passes": 47757,
+     "r3_residents": 79056,
+     "boardings_day": 15386,
+     "by_station": {
+      "7th District": {
+       "rev": 12542.7,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 39.9,
+       "pass_rides": 0.0,
+       "contribution_month": 7917,
+       "capex": 83000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 21189.9,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 61.6,
+       "pass_rides": 0.0,
+       "contribution_month": 15022,
+       "capex": 109000
+      },
+      "Jehan Sadat": {
+       "rev": 6655.9,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 19.1,
+       "pass_rides": 0.0,
+       "contribution_month": 2030,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1728.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.8,
+       "pass_rides": 0.0,
+       "contribution_month": -841,
+       "capex": 45000
+      },
+      "Al-Fattah Al-Aleem": {
+       "rev": 3029.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 10.3,
+       "pass_rides": 0.0,
+       "contribution_month": 459,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 36895.2,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 53.3,
+       "pass_rides": 0.0,
+       "contribution_month": 30727,
+       "capex": 109000
+      },
+      "Justice City": {
+       "rev": 4843.3,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 14.9,
+       "pass_rides": 0.0,
+       "contribution_month": 2273,
+       "capex": 45000
+      },
+      "Stadium": {
+       "rev": 3590.3,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 12.2,
+       "pass_rides": 0.0,
+       "contribution_month": 1020,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 11945.7,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 33.5,
+       "pass_rides": 0.0,
+       "contribution_month": 6292,
+       "capex": 102000
+      },
+      "Al-Azhar University": {
+       "rev": 15593.1,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 48.5,
+       "pass_rides": 0.0,
+       "contribution_month": 9939,
+       "capex": 102000
+      },
+      "Central Business District": {
+       "rev": 60093.2,
+       "bikes": 24,
+       "setup": 50000.0,
+       "served": 84.2,
+       "pass_rides": 0.0,
+       "contribution_month": 47757,
+       "capex": 218000
+      },
+      "Misr Mosque": {
+       "rev": 14685.8,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 45.4,
+       "pass_rides": 0.0,
+       "contribution_month": 11088,
+       "capex": 64000
+      },
+      "Governmental District": {
+       "rev": 4971.5,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 16.9,
+       "pass_rides": 0.0,
+       "contribution_month": 2401,
+       "capex": 45000
+      }
+     }
+    },
+    {
+     "year": 2030,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Al-Fattah Al-Aleem",
+      "R2",
+      "Justice City",
+      "Stadium",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque",
+      "Governmental District"
+     ],
+     "n_stations": 13,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S122-Z",
+      "S125-Z",
+      "S129-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z",
+      "S134-Z"
+     ],
+     "n_spots": 39,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 125,
+     "new_bike_capex": 35000,
+     "new_capex_allowed": 924000,
+     "ceiling_binds": false,
+     "capex_cum": 1135000,
+     "trips_day": 493.1,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 3.95,
+     "revenue_month": 222640,
+     "pass_revenue_month": 0,
+     "net_month": 108390,
+     "cbd_giu_r3_contribution_fares": 57896,
+     "cbd_giu_r3_contribution_with_passes": 57896,
+     "r3_residents": 93441,
+     "boardings_day": 16902,
+     "by_station": {
+      "7th District": {
+       "rev": 12744.8,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 40.6,
+       "pass_rides": 0.0,
+       "contribution_month": 8119,
+       "capex": 83000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 21601.9,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 62.8,
+       "pass_rides": 0.0,
+       "contribution_month": 15434,
+       "capex": 109000
+      },
+      "Jehan Sadat": {
+       "rev": 6785.9,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 19.5,
+       "pass_rides": 0.0,
+       "contribution_month": 2160,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1763.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.9,
+       "pass_rides": 0.0,
+       "contribution_month": -806,
+       "capex": 45000
+      },
+      "Al-Fattah Al-Aleem": {
+       "rev": 3580.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 12.1,
+       "pass_rides": 0.0,
+       "contribution_month": 1011,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 43608.6,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 63.0,
+       "pass_rides": 0.0,
+       "contribution_month": 37441,
+       "capex": 109000
+      },
+      "Justice City": {
+       "rev": 6859.3,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 20.9,
+       "pass_rides": 0.0,
+       "contribution_month": 3261,
+       "capex": 64000
+      },
+      "Stadium": {
+       "rev": 3665.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 12.4,
+       "pass_rides": 0.0,
+       "contribution_month": 1095,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 12192.8,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 34.2,
+       "pass_rides": 0.0,
+       "contribution_month": 6539,
+       "capex": 102000
+      },
+      "Al-Azhar University": {
+       "rev": 15759.4,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 49.0,
+       "pass_rides": 0.0,
+       "contribution_month": 10105,
+       "capex": 102000
+      },
+      "Central Business District": {
+       "rev": 70746.2,
+       "bikes": 25,
+       "setup": 50000.0,
+       "served": 98.9,
+       "pass_rides": 0.0,
+       "contribution_month": 57896,
+       "capex": 225000
+      },
+      "Misr Mosque": {
+       "rev": 17455.3,
+       "bikes": 9,
+       "setup": 15000.0,
+       "served": 53.9,
+       "pass_rides": 0.0,
+       "contribution_month": 12829,
+       "capex": 78000
+      },
+      "Governmental District": {
+       "rev": 5876.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 19.9,
+       "pass_rides": 0.0,
+       "contribution_month": 3306,
+       "capex": 45000
+      }
+     }
+    },
+    {
+     "year": 2031,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Al-Fattah Al-Aleem",
+      "R2",
+      "Justice City",
+      "Stadium",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque",
+      "Governmental District"
+     ],
+     "n_stations": 13,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S122-Z",
+      "S125-Z",
+      "S129-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z",
+      "S134-Z"
+     ],
+     "n_spots": 39,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 126,
+     "new_bike_capex": 7000,
+     "new_capex_allowed": 924000,
+     "ceiling_binds": false,
+     "capex_cum": 1142000,
+     "trips_day": 510.6,
+     "pass_rides_day": 0.0,
+     "rides_per_bike_day": 4.05,
+     "revenue_month": 231431,
+     "pass_revenue_month": 0,
+     "net_month": 116667,
+     "cbd_giu_r3_contribution_fares": 61478,
+     "cbd_giu_r3_contribution_with_passes": 61478,
+     "r3_residents": 98174,
+     "boardings_day": 17484,
+     "by_station": {
+      "7th District": {
+       "rev": 12949.2,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 41.2,
+       "pass_rides": 0.0,
+       "contribution_month": 8323,
+       "capex": 83000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 22019.0,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 64.0,
+       "pass_rides": 0.0,
+       "contribution_month": 15851,
+       "capex": 109000
+      },
+      "Jehan Sadat": {
+       "rev": 6918.4,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 19.9,
+       "pass_rides": 0.0,
+       "contribution_month": 2292,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1799.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 6.0,
+       "pass_rides": 0.0,
+       "contribution_month": -770,
+       "capex": 45000
+      },
+      "Al-Fattah Al-Aleem": {
+       "rev": 3762.0,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 12.8,
+       "pass_rides": 0.0,
+       "contribution_month": 1192,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 45817.3,
+       "bikes": 13,
+       "setup": 25000.0,
+       "served": 66.2,
+       "pass_rides": 0.0,
+       "contribution_month": 39135,
+       "capex": 116000
+      },
+      "Justice City": {
+       "rev": 7206.7,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 22.0,
+       "pass_rides": 0.0,
+       "contribution_month": 3609,
+       "capex": 64000
+      },
+      "Stadium": {
+       "rev": 3742.0,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 12.7,
+       "pass_rides": 0.0,
+       "contribution_month": 1172,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 12445.6,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 34.9,
+       "pass_rides": 0.0,
+       "contribution_month": 6792,
+       "capex": 102000
+      },
+      "Al-Azhar University": {
+       "rev": 15929.6,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 49.5,
+       "pass_rides": 0.0,
+       "contribution_month": 10276,
+       "capex": 102000
+      },
+      "Central Business District": {
+       "rev": 74328.2,
+       "bikes": 25,
+       "setup": 50000.0,
+       "served": 104.0,
+       "pass_rides": 0.0,
+       "contribution_month": 61478,
+       "capex": 225000
+      },
+      "Misr Mosque": {
+       "rev": 18339.4,
+       "bikes": 9,
+       "setup": 15000.0,
+       "served": 56.6,
+       "pass_rides": 0.0,
+       "contribution_month": 13713,
+       "capex": 78000
+      },
+      "Governmental District": {
+       "rev": 6173.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 20.9,
+       "pass_rides": 0.0,
+       "contribution_month": 3604,
+       "capex": 45000
+      }
+     }
+    }
+   ],
+   "first_year_network_net_positive": 2028,
+   "first_year_cbd_zone_positive_fares": 2027,
+   "first_year_cbd_zone_positive_with_passes": 2027
+  },
+  "high_with_passes": {
+   "rows": [
+    {
+     "year": 2026,
+     "stations": [
+      "El Musheer Ahmed Ismail",
+      "Al-Azhar University",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "7th District",
+      "Hesham Barakat",
+      "Central Business District"
+     ],
+     "n_stations": 7,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S130-Z",
+      "S131-Z"
+     ],
+     "n_spots": 23,
+     "r3_spots": 4,
+     "r2_open": false,
+     "bikes": 70,
+     "new_bike_capex": 490000,
+     "new_capex_allowed": 924000,
+     "ceiling_binds": false,
+     "capex_cum": 640000,
+     "trips_day": 201.2,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 3.54,
+     "revenue_month": 69362,
+     "pass_revenue_month": 9312,
+     "net_month": -7306,
+     "cbd_giu_r3_contribution_fares": -3332,
+     "cbd_giu_r3_contribution_with_passes": 5980,
+     "r3_residents": 6559,
+     "boardings_day": 8000,
+     "by_station": {
+      "El Musheer Ahmed Ismail": {
+       "rev": 20003.6,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 58.1,
+       "pass_rides": 0.0,
+       "contribution_month": 13836,
+       "capex": 109000
+      },
+      "Al-Azhar University": {
+       "rev": 14850.7,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 46.2,
+       "pass_rides": 0.0,
+       "contribution_month": 9197,
+       "capex": 102000
+      },
+      "Jehan Sadat": {
+       "rev": 6281.5,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 18.1,
+       "pass_rides": 0.0,
+       "contribution_month": 1656,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1627.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.4,
+       "pass_rides": 0.0,
+       "contribution_month": -943,
+       "capex": 45000
+      },
+      "7th District": {
+       "rev": 11955.7,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 38.1,
+       "pass_rides": 0.0,
+       "contribution_month": 7330,
+       "capex": 83000
+      },
+      "Hesham Barakat": {
+       "rev": 10264.5,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 28.3,
+       "pass_rides": 0.0,
+       "contribution_month": 5638,
+       "capex": 83000
+      },
+      "Central Business District": {
+       "rev": 4378.5,
+       "bikes": 15,
+       "setup": 30000.0,
+       "served": 7.0,
+       "pass_rides": 46.3,
+       "contribution_month": -3332,
+       "capex": 135000
+      }
+     }
+    },
+    {
+     "year": 2027,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Stadium",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque"
+     ],
+     "n_stations": 10,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S129-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z"
+     ],
+     "n_spots": 33,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 101,
+     "new_bike_capex": 217000,
+     "new_capex_allowed": 315000,
+     "ceiling_binds": false,
+     "capex_cum": 922000,
+     "trips_day": 257.3,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 3.01,
+     "revenue_month": 99620,
+     "pass_revenue_month": 9312,
+     "net_month": 7018,
+     "cbd_giu_r3_contribution_fares": 4441,
+     "cbd_giu_r3_contribution_with_passes": 13753,
+     "r3_residents": 20944,
+     "boardings_day": 9512,
+     "by_station": {
+      "7th District": {
+       "rev": 12148.2,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 38.7,
+       "pass_rides": 0.0,
+       "contribution_month": 7522,
+       "capex": 83000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 20391.7,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 59.3,
+       "pass_rides": 0.0,
+       "contribution_month": 14224,
+       "capex": 109000
+      },
+      "Jehan Sadat": {
+       "rev": 6404.0,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 18.4,
+       "pass_rides": 0.0,
+       "contribution_month": 1778,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1660.3,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.5,
+       "pass_rides": 0.0,
+       "contribution_month": -910,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 9774.4,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 14.1,
+       "pass_rides": 0.0,
+       "contribution_month": 4120,
+       "capex": 102000
+      },
+      "Stadium": {
+       "rev": 3444.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 11.7,
+       "pass_rides": 0.0,
+       "contribution_month": 875,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 10477.0,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 28.9,
+       "pass_rides": 0.0,
+       "contribution_month": 5851,
+       "capex": 83000
+      },
+      "Al-Azhar University": {
+       "rev": 15141.8,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 47.1,
+       "pass_rides": 0.0,
+       "contribution_month": 9488,
+       "capex": 102000
+      },
+      "Central Business District": {
+       "rev": 17290.7,
+       "bikes": 25,
+       "setup": 50000.0,
+       "served": 24.9,
+       "pass_rides": 46.3,
+       "contribution_month": 4441,
+       "capex": 225000
+      },
+      "Misr Mosque": {
+       "rev": 2887.5,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 8.6,
+       "pass_rides": 0.0,
+       "contribution_month": 318,
+       "capex": 45000
+      }
+     }
+    },
+    {
+     "year": 2028,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "R2",
+      "Justice City",
+      "Stadium",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque",
+      "Governmental District"
+     ],
+     "n_stations": 12,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S125-Z",
+      "S129-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z",
+      "S134-Z"
+     ],
+     "n_spots": 36,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 115,
+     "new_bike_capex": 98000,
+     "new_capex_allowed": 399216,
+     "ceiling_binds": false,
+     "capex_cum": 1045000,
+     "trips_day": 350.8,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 3.45,
+     "revenue_month": 148567,
+     "pass_revenue_month": 9312,
+     "net_month": 48769,
+     "cbd_giu_r3_contribution_fares": 24812,
+     "cbd_giu_r3_contribution_with_passes": 34124,
+     "r3_residents": 50000,
+     "boardings_day": 12448,
+     "by_station": {
+      "7th District": {
+       "rev": 12344.2,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 39.3,
+       "pass_rides": 0.0,
+       "contribution_month": 7718,
+       "capex": 83000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 20787.8,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 60.4,
+       "pass_rides": 0.0,
+       "contribution_month": 14620,
+       "capex": 109000
+      },
+      "Jehan Sadat": {
+       "rev": 6529.0,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 18.8,
+       "pass_rides": 0.0,
+       "contribution_month": 1903,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1694.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.7,
+       "pass_rides": 0.0,
+       "contribution_month": -876,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 23334.8,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 33.7,
+       "pass_rides": 0.0,
+       "contribution_month": 17681,
+       "capex": 102000
+      },
+      "Justice City": {
+       "rev": 3063.2,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 9.4,
+       "pass_rides": 0.0,
+       "contribution_month": 493,
+       "capex": 45000
+      },
+      "Stadium": {
+       "rev": 3516.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 11.9,
+       "pass_rides": 0.0,
+       "contribution_month": 947,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 10693.5,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 29.5,
+       "pass_rides": 0.0,
+       "contribution_month": 6068,
+       "capex": 83000
+      },
+      "Al-Azhar University": {
+       "rev": 15429.3,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 48.0,
+       "pass_rides": 0.0,
+       "contribution_month": 9775,
+       "capex": 102000
+      },
+      "Central Business District": {
+       "rev": 38689.6,
+       "bikes": 27,
+       "setup": 50000.0,
+       "served": 54.6,
+       "pass_rides": 46.3,
+       "contribution_month": 24812,
+       "capex": 239000
+      },
+      "Misr Mosque": {
+       "rev": 9340.2,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 28.8,
+       "pass_rides": 0.0,
+       "contribution_month": 5742,
+       "capex": 64000
+      },
+      "Governmental District": {
+       "rev": 3144.3,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 10.7,
+       "pass_rides": 0.0,
+       "contribution_month": 574,
+       "capex": 45000
+      }
+     }
+    },
+    {
+     "year": 2029,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Al-Fattah Al-Aleem",
+      "R2",
+      "Justice City",
+      "Stadium",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque",
+      "Governmental District"
+     ],
+     "n_stations": 13,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S122-Z",
+      "S125-Z",
+      "S129-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z",
+      "S134-Z"
+     ],
+     "n_spots": 38,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 125,
+     "new_bike_capex": 70000,
+     "new_capex_allowed": 900228,
+     "ceiling_binds": false,
+     "capex_cum": 1130000,
+     "trips_day": 445.4,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 3.93,
+     "revenue_month": 197765,
+     "pass_revenue_month": 9312,
+     "net_month": 92827,
+     "cbd_giu_r3_contribution_fares": 45187,
+     "cbd_giu_r3_contribution_with_passes": 54499,
+     "r3_residents": 79056,
+     "boardings_day": 15386,
+     "by_station": {
+      "7th District": {
+       "rev": 12542.7,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 39.9,
+       "pass_rides": 0.0,
+       "contribution_month": 7917,
+       "capex": 83000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 21189.9,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 61.6,
+       "pass_rides": 0.0,
+       "contribution_month": 15022,
+       "capex": 109000
+      },
+      "Jehan Sadat": {
+       "rev": 6655.9,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 19.1,
+       "pass_rides": 0.0,
+       "contribution_month": 2030,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1728.8,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.8,
+       "pass_rides": 0.0,
+       "contribution_month": -841,
+       "capex": 45000
+      },
+      "Al-Fattah Al-Aleem": {
+       "rev": 3029.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 10.3,
+       "pass_rides": 0.0,
+       "contribution_month": 459,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 36895.2,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 53.3,
+       "pass_rides": 0.0,
+       "contribution_month": 30727,
+       "capex": 109000
+      },
+      "Justice City": {
+       "rev": 4843.3,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 14.9,
+       "pass_rides": 0.0,
+       "contribution_month": 2273,
+       "capex": 45000
+      },
+      "Stadium": {
+       "rev": 3590.3,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 12.2,
+       "pass_rides": 0.0,
+       "contribution_month": 1020,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 11945.7,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 33.5,
+       "pass_rides": 0.0,
+       "contribution_month": 6292,
+       "capex": 102000
+      },
+      "Al-Azhar University": {
+       "rev": 15593.1,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 48.5,
+       "pass_rides": 0.0,
+       "contribution_month": 9939,
+       "capex": 102000
+      },
+      "Central Business District": {
+       "rev": 60093.2,
+       "bikes": 29,
+       "setup": 50000.0,
+       "served": 84.2,
+       "pass_rides": 46.3,
+       "contribution_month": 45187,
+       "capex": 253000
+      },
+      "Misr Mosque": {
+       "rev": 14685.8,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 45.4,
+       "pass_rides": 0.0,
+       "contribution_month": 11088,
+       "capex": 64000
+      },
+      "Governmental District": {
+       "rev": 4971.5,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 16.9,
+       "pass_rides": 0.0,
+       "contribution_month": 2401,
+       "capex": 45000
+      }
+     }
+    },
+    {
+     "year": 2030,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Al-Fattah Al-Aleem",
+      "R2",
+      "Justice City",
+      "Stadium",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque",
+      "Governmental District"
+     ],
+     "n_stations": 13,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S122-Z",
+      "S125-Z",
+      "S129-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z",
+      "S134-Z"
+     ],
+     "n_spots": 39,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 129,
+     "new_bike_capex": 28000,
+     "new_capex_allowed": 924000,
+     "ceiling_binds": false,
+     "capex_cum": 1163000,
+     "trips_day": 492.5,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 4.18,
+     "revenue_month": 222338,
+     "pass_revenue_month": 9312,
+     "net_month": 115344,
+     "cbd_giu_r3_contribution_fares": 55538,
+     "cbd_giu_r3_contribution_with_passes": 64850,
+     "r3_residents": 93441,
+     "boardings_day": 16902,
+     "by_station": {
+      "7th District": {
+       "rev": 12744.8,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 40.6,
+       "pass_rides": 0.0,
+       "contribution_month": 8119,
+       "capex": 83000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 21601.9,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 62.8,
+       "pass_rides": 0.0,
+       "contribution_month": 15434,
+       "capex": 109000
+      },
+      "Jehan Sadat": {
+       "rev": 6785.9,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 19.5,
+       "pass_rides": 0.0,
+       "contribution_month": 2160,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1763.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 5.9,
+       "pass_rides": 0.0,
+       "contribution_month": -806,
+       "capex": 45000
+      },
+      "Al-Fattah Al-Aleem": {
+       "rev": 3580.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 12.1,
+       "pass_rides": 0.0,
+       "contribution_month": 1011,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 43608.6,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 63.0,
+       "pass_rides": 0.0,
+       "contribution_month": 37441,
+       "capex": 109000
+      },
+      "Justice City": {
+       "rev": 6859.3,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 20.9,
+       "pass_rides": 0.0,
+       "contribution_month": 3261,
+       "capex": 64000
+      },
+      "Stadium": {
+       "rev": 3665.4,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 12.4,
+       "pass_rides": 0.0,
+       "contribution_month": 1095,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 12192.8,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 34.2,
+       "pass_rides": 0.0,
+       "contribution_month": 6539,
+       "capex": 102000
+      },
+      "Al-Azhar University": {
+       "rev": 15759.4,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 49.0,
+       "pass_rides": 0.0,
+       "contribution_month": 10105,
+       "capex": 102000
+      },
+      "Central Business District": {
+       "rev": 70443.8,
+       "bikes": 29,
+       "setup": 50000.0,
+       "served": 98.3,
+       "pass_rides": 46.3,
+       "contribution_month": 55538,
+       "capex": 253000
+      },
+      "Misr Mosque": {
+       "rev": 17455.3,
+       "bikes": 9,
+       "setup": 15000.0,
+       "served": 53.9,
+       "pass_rides": 0.0,
+       "contribution_month": 12829,
+       "capex": 78000
+      },
+      "Governmental District": {
+       "rev": 5876.1,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 19.9,
+       "pass_rides": 0.0,
+       "contribution_month": 3306,
+       "capex": 45000
+      }
+     }
+    },
+    {
+     "year": 2031,
+     "stations": [
+      "7th District",
+      "El Musheer Ahmed Ismail",
+      "Jehan Sadat",
+      "Airforce Hospital",
+      "Al-Fattah Al-Aleem",
+      "R2",
+      "Justice City",
+      "Stadium",
+      "Hesham Barakat",
+      "Al-Azhar University",
+      "Central Business District",
+      "Misr Mosque",
+      "Governmental District"
+     ],
+     "n_stations": 13,
+     "zones": [
+      "NAC-GIU",
+      "NAC-R2",
+      "NAC-R3",
+      "S114-Z",
+      "S115-Z",
+      "S116-Z",
+      "S118-Z",
+      "S122-Z",
+      "S125-Z",
+      "S129-Z",
+      "S130-Z",
+      "S131-Z",
+      "S133-Z",
+      "S134-Z"
+     ],
+     "n_spots": 39,
+     "r3_spots": 8,
+     "r2_open": true,
+     "bikes": 131,
+     "new_bike_capex": 14000,
+     "new_capex_allowed": 924000,
+     "ceiling_binds": false,
+     "capex_cum": 1177000,
+     "trips_day": 510.6,
+     "pass_rides_day": 46.3,
+     "rides_per_bike_day": 4.25,
+     "revenue_month": 231431,
+     "pass_revenue_month": 9312,
+     "net_month": 123409,
+     "cbd_giu_r3_contribution_fares": 58908,
+     "cbd_giu_r3_contribution_with_passes": 68220,
+     "r3_residents": 98174,
+     "boardings_day": 17484,
+     "by_station": {
+      "7th District": {
+       "rev": 12949.2,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 41.2,
+       "pass_rides": 0.0,
+       "contribution_month": 8323,
+       "capex": 83000
+      },
+      "El Musheer Ahmed Ismail": {
+       "rev": 22019.0,
+       "bikes": 12,
+       "setup": 25000.0,
+       "served": 64.0,
+       "pass_rides": 0.0,
+       "contribution_month": 15851,
+       "capex": 109000
+      },
+      "Jehan Sadat": {
+       "rev": 6918.4,
+       "bikes": 9,
+       "setup": 20000.0,
+       "served": 19.9,
+       "pass_rides": 0.0,
+       "contribution_month": 2292,
+       "capex": 83000
+      },
+      "Airforce Hospital": {
+       "rev": 1799.9,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 6.0,
+       "pass_rides": 0.0,
+       "contribution_month": -770,
+       "capex": 45000
+      },
+      "Al-Fattah Al-Aleem": {
+       "rev": 3762.0,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 12.8,
+       "pass_rides": 0.0,
+       "contribution_month": 1192,
+       "capex": 45000
+      },
+      "R2": {
+       "rev": 45817.3,
+       "bikes": 13,
+       "setup": 25000.0,
+       "served": 66.2,
+       "pass_rides": 0.0,
+       "contribution_month": 39135,
+       "capex": 116000
+      },
+      "Justice City": {
+       "rev": 7206.7,
+       "bikes": 7,
+       "setup": 15000.0,
+       "served": 22.0,
+       "pass_rides": 0.0,
+       "contribution_month": 3609,
+       "capex": 64000
+      },
+      "Stadium": {
+       "rev": 3742.0,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 12.7,
+       "pass_rides": 0.0,
+       "contribution_month": 1172,
+       "capex": 45000
+      },
+      "Hesham Barakat": {
+       "rev": 12445.6,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 34.9,
+       "pass_rides": 0.0,
+       "contribution_month": 6792,
+       "capex": 102000
+      },
+      "Al-Azhar University": {
+       "rev": 15929.6,
+       "bikes": 11,
+       "setup": 25000.0,
+       "served": 49.5,
+       "pass_rides": 0.0,
+       "contribution_month": 10276,
+       "capex": 102000
+      },
+      "Central Business District": {
+       "rev": 74328.2,
+       "bikes": 30,
+       "setup": 50000.0,
+       "served": 104.0,
+       "pass_rides": 46.3,
+       "contribution_month": 58908,
+       "capex": 260000
+      },
+      "Misr Mosque": {
+       "rev": 18339.4,
+       "bikes": 9,
+       "setup": 15000.0,
+       "served": 56.6,
+       "pass_rides": 0.0,
+       "contribution_month": 13713,
+       "capex": 78000
+      },
+      "Governmental District": {
+       "rev": 6173.7,
+       "bikes": 5,
+       "setup": 10000.0,
+       "served": 20.9,
+       "pass_rides": 0.0,
+       "contribution_month": 3604,
+       "capex": 45000
+      }
+     }
+    }
+   ],
+   "first_year_network_net_positive": 2027,
+   "first_year_cbd_zone_positive_fares": 2027,
+   "first_year_cbd_zone_positive_with_passes": 2026
+  }
+ }
+}
