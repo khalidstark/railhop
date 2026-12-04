@@ -5,6 +5,8 @@ import { QrCode, Bike, ShieldCheck, FastForward } from 'lucide-react';
 import { api } from '../api';
 import { fmtClock, fmtTime, pointName, useT } from '../i18n';
 import { useUI } from '../state/ui';
+import { useMapScene } from '../state/mapScene';
+import { CBD_ID } from '../lib/data';
 import { useSim } from '../state/useSim';
 import { DEBUG } from '../state/modes';
 import { BackButton, Btn } from '../components/ui';
@@ -16,6 +18,8 @@ export function Reservation() {
   const toast = useUI((st) => st.showToast);
   const b = s.activeBooking;
   const last = s.bookings[0];
+  const setScene = useMapScene((st) => st.setScene);
+  useEffect(() => setScene({ kind: 'point', id: CBD_ID }), [setScene]);
 
   useEffect(() => {
     if (s.activeTrip) nav('/ride', { replace: true });

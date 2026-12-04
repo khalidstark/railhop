@@ -34,7 +34,6 @@ export function Wallet() {
         >
           {t('wallet.topup')}
         </Btn>
-        <p className="relative mt-2 text-[11.5px] text-white/55">{t('wallet.topupNote')}</p>
       </motion.div>
 
       <Card className="mt-4" >
@@ -58,7 +57,6 @@ export function Wallet() {
               <div className="tnum text-[28px] font-extrabold text-muted">{fmtNum(lang, s.hopPending)}</div>
             </div>
           </div>
-          <p className="mt-2 text-[12px] text-muted">{t('wallet.hopNote')}</p>
           {s.ledger.map((l) => (
             <div key={l.id} className="mt-2 flex items-center gap-2 border-t border-line pt-2 text-[13px]">
               <Sparkles className="h-4 w-4 text-amber" />

@@ -53,12 +53,12 @@ export function MapStage() {
       map.addSource('rh-progress', { type: 'geojson', data: empty });
       map.addLayer({ id: 'rh-route-casing', type: 'line', source: 'rh-routes', filter: ['==', ['get', 'sel'], true], paint: { 'line-color': '#ffffff', 'line-width': 10, 'line-opacity': 0.95 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
       const routePaint = {
-        'line-color': ['match', ['get', 'mode'], 'walk', '#102A43', 'bike', '#16B8A6', 'car', '#4C85E8', 'old', '#9AA9B6', '#16B8A6'],
+        'line-color': ['match', ['get', 'mode'], 'walk', '#102A43', 'bike', '#16B8A6', 'car', '#4C85E8', 'old', '#9AA9B6', 'preview', '#16B8A6', '#16B8A6'],
         'line-width': ['case', ['==', ['get', 'sel'], true], 6, 3],
         'line-opacity': ['case', ['==', ['get', 'sel'], true], 1, 0.55],
       } as const;
-      map.addLayer({ id: 'rh-route', type: 'line', source: 'rh-routes', filter: ['!', ['in', ['get', 'mode'], ['literal', ['walk', 'old']]]], paint: routePaint as never, layout: { 'line-cap': 'round', 'line-join': 'round' } });
-      map.addLayer({ id: 'rh-route-dashed', type: 'line', source: 'rh-routes', filter: ['in', ['get', 'mode'], ['literal', ['walk', 'old']]], paint: { ...(routePaint as object), 'line-dasharray': [0.8, 1.6] } as never, layout: { 'line-join': 'round' } });
+      map.addLayer({ id: 'rh-route', type: 'line', source: 'rh-routes', filter: ['!', ['in', ['get', 'mode'], ['literal', ['walk', 'old', 'preview']]]], paint: routePaint as never, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+      map.addLayer({ id: 'rh-route-dashed', type: 'line', source: 'rh-routes', filter: ['in', ['get', 'mode'], ['literal', ['walk', 'old', 'preview']]], paint: { ...(routePaint as object), 'line-dasharray': [0.8, 1.6] } as never, layout: { 'line-join': 'round' } });
       map.addLayer({ id: 'rh-closure', type: 'line', source: 'rh-closure', paint: { 'line-color': '#D64545', 'line-width': 7, 'line-opacity': 0.9 }, layout: { 'line-cap': 'round' } });
       map.addLayer({ id: 'rh-closure-x', type: 'line', source: 'rh-closure', paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-dasharray': [1, 2] } });
       map.addLayer({ id: 'rh-progress', type: 'line', source: 'rh-progress', paint: { 'line-color': '#0E8F81', 'line-width': 7 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
@@ -161,7 +161,7 @@ export function MapStage() {
     }
 
     if (scene.kind === 'home') {
-      routes.setData(empty);
+      routes.setData({ type: 'FeatureCollection', features: [line(d.routes['CBD-GIU-bike'].coords, { mode: 'preview', sel: false })] });
       closure.setData(empty);
       progress.setData(empty);
       if (first) {

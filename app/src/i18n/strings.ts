@@ -207,7 +207,7 @@ export const S = {
 
   // wallet
   'wallet.title': ['Wallet & HopPoints', 'المحفظة ونقاط HopPoints'],
-  'wallet.balance': ['Demo wallet balance', 'رصيد محفظة العرض'],
+  'wallet.balance': ['Wallet balance', 'رصيد المحفظة'],
   'wallet.topup': ['Top up 100 EGP', 'اشحن ١٠٠ ج.م'],
   'wallet.topupNote': ['Simulated payment — no card, no money moves', 'دفع محاكى — لا بطاقة ولا أموال حقيقية'],
   'wallet.hop': ['HopPoints', 'نقاط HopPoints'],

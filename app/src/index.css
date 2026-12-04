@@ -275,3 +275,9 @@ html[lang='ar'] body {
   place-items: center;
   box-shadow: 0 0 0 8px rgb(22 184 166 / 0.22), 0 8px 18px rgb(16 42 67 / 0.35);
 }
+@media (min-width: 768px) {
+  .rh-sheet {
+    bottom: auto !important;
+    max-height: calc(100% - 32px) !important;
+  }
+}

@@ -144,7 +144,7 @@ export function Sheet({ children, className = '', maxH = '62%' }: { children: Re
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: 60, opacity: 0 }}
       transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-      className={`rh-panel absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-[24px] bg-white shadow-sheet ${className}`}
+      className={`rh-panel rh-sheet absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-[24px] bg-white shadow-sheet ${className}`}
       style={{ maxHeight: maxH }}
     >
       <div className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-line md:hidden" aria-hidden="true" />

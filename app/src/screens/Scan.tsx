@@ -6,6 +6,8 @@ import QRCode from 'qrcode';
 import { api } from '../api';
 import { useT } from '../i18n';
 import { useUI } from '../state/ui';
+import { useMapScene } from '../state/mapScene';
+import { CBD_ID } from '../lib/data';
 import { haptic, useSim } from '../state/useSim';
 import { DEBUG } from '../state/modes';
 import { BackButton, Btn } from '../components/ui';
@@ -25,6 +27,8 @@ export function Scan() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const stopRef = useRef<() => void>(() => {});
   const handled = useRef(false);
+  const setScene = useMapScene((st) => st.setScene);
+  useEffect(() => setScene({ kind: 'point', id: CBD_ID }), [setScene]);
 
   const mission = missionId ? s.missions.find((m) => m.id === missionId) : undefined;
   const bikeId = mission?.bikeId ?? s.activeBooking?.bikeId;

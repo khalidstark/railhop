@@ -78,7 +78,6 @@ export function Search() {
           ))}
           {!giuMatch && pts.length === 0 && <p className="rounded-2xl bg-white p-4 text-sm text-muted">{t('search.none')}</p>}
         </div>
-        <p className="mt-5 text-[12px] text-muted">{t('search.onlyGiu')}</p>
       </div>
     </motion.div>
   );
