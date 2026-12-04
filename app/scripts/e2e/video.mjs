@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+const [, , BASE = 'http://localhost:5174/app', W = '390', H = '844', OUT = 'video-home.png'] = process.argv;
+const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+const ctx = await browser.createBrowserContext();
+const page = await ctx.newPage();
+const errors = [];
+page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+page.on('pageerror', (e) => errors.push(e.message));
+await page.setViewport({ width: +W, height: +H, deviceScaleFactor: +W < 800 ? 2 : 1, isMobile: +W < 800 });
+await page.goto(`${BASE}/?video=1`, { waitUntil: 'networkidle2' });
+await page.waitForSelector('[data-testid="home"]', { timeout: 20000 });
+await new Promise((r) => setTimeout(r, 7000));
+const coach = !!(await page.$('[data-testid="coach"]'));
+const path = await page.evaluate(() => location.pathname + location.search);
+await page.screenshot({ path: OUT });
+console.log(JSON.stringify({ path, coach, errors }));
+await browser.close();
