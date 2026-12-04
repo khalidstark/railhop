@@ -1,0 +1,3021 @@
+{
+ "rule": "Rides allowed only hub <-> spot of the same station, both directions. No zone-to-zone rides; no ride may end outside the geofence.",
+ "fare_rule": "10 EGP first km + 4.5 EGP per km after (business case)",
+ "bike_kmh": 15.0,
+ "walk_kmh": 4.8,
+ "bike_detour_max": 1.6,
+ "labels": {
+  "distances": "DERIVED (OSM street graph, Geofabrik 29 Nov 2026)",
+  "speed": "ASSUMED",
+  "fare": "ASSUMPTION (business case)",
+  "R3_R2_boundaries": "DERIVED, APPROXIMATE (building footprints)"
+ },
+ "zones": [
+  {
+   "zone_id": "S113-Z",
+   "zone_name": "Al-Nafoura neighbourhood",
+   "station_id": "S113",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 83,
+     "n_demand_points": 62
+    }
+   },
+   "weight_total": 91.26537359602807,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 10,
+    "demand": 91.3,
+    "cells": 62
+   },
+   "mean_walk_m": 232.21889854435327,
+   "access_share": 0.9170308686115873,
+   "area_km2": 0.62,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S114-Z",
+   "zone_name": "7th District neighbourhood",
+   "station_id": "S114",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 268,
+     "n_demand_points": 132
+    }
+   },
+   "weight_total": 5049.792635404237,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 20630,
+    "demand": 5049.8,
+    "cells": 132
+   },
+   "mean_walk_m": 314.9258217351472,
+   "access_share": 0.8523064191372008,
+   "area_km2": 1.32,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S115-Z",
+   "zone_name": "El Musheer Ahmed Ismail neighbourhood",
+   "station_id": "S115",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 270,
+     "n_demand_points": 150
+    }
+   },
+   "weight_total": 7908.45895267143,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 36041,
+    "demand": 7908.5,
+    "cells": 150
+   },
+   "mean_walk_m": 378.1086870039325,
+   "access_share": 0.7708904949814168,
+   "area_km2": 1.5,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S116-Z",
+   "zone_name": "Jehan Sadat neighbourhood",
+   "station_id": "S116",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 224,
+     "n_demand_points": 110
+    }
+   },
+   "weight_total": 2450.8130833912433,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 10540,
+    "demand": 2450.8,
+    "cells": 110
+   },
+   "mean_walk_m": 301.59258437737674,
+   "access_share": 0.8799081838769108,
+   "area_km2": 1.1,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S117-Z",
+   "zone_name": "One Ninety (1 - 90) neighbourhood",
+   "station_id": "S117",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 255,
+     "n_demand_points": 135
+    }
+   },
+   "weight_total": 1883.0759711223282,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 3633,
+    "demand": 1883.1,
+    "cells": 135
+   },
+   "mean_walk_m": 459.49742790587896,
+   "access_share": 0.653717914998834,
+   "area_km2": 1.35,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S118-Z",
+   "zone_name": "Airforce Hospital neighbourhood",
+   "station_id": "S118",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 296,
+     "n_demand_points": 86
+    }
+   },
+   "weight_total": 1193.6820523040371,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 2469,
+    "demand": 1193.7,
+    "cells": 86
+   },
+   "mean_walk_m": 277.11117359323686,
+   "access_share": 0.9059420621334457,
+   "area_km2": 0.86,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S119-Z",
+   "zone_name": "El Narges neighbourhood",
+   "station_id": "S119",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 275,
+     "n_demand_points": 110
+    }
+   },
+   "weight_total": 983.8006259264924,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 2612,
+    "demand": 983.8,
+    "cells": 110
+   },
+   "mean_walk_m": 308.5576101500383,
+   "access_share": 0.8654011003590032,
+   "area_km2": 1.1,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S120-Z",
+   "zone_name": "Al-Andalus neighbourhood",
+   "station_id": "S120",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 185,
+     "n_demand_points": 76
+    }
+   },
+   "weight_total": 209.28899580730985,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 287,
+    "demand": 209.3,
+    "cells": 76
+   },
+   "mean_walk_m": 215.7327476935497,
+   "access_share": 0.910566268165642,
+   "area_km2": 0.76,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S121-Z",
+   "zone_name": "El Rabwa neighbourhood",
+   "station_id": "S121",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 222,
+     "n_demand_points": 85
+    }
+   },
+   "weight_total": 99.22207180399019,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 314,
+    "demand": 99.2,
+    "cells": 85
+   },
+   "mean_walk_m": 271.0951451546318,
+   "access_share": 0.9159019570964867,
+   "area_km2": 0.85,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S122-Z",
+   "zone_name": "Al-Fattah Al-Aleem neighbourhood",
+   "station_id": "S122",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 51,
+     "n_demand_points": 16
+    }
+   },
+   "weight_total": 103.00602377543461,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 149,
+    "demand": 103.0,
+    "cells": 16
+   },
+   "mean_walk_m": 100.65567199835283,
+   "access_share": 0.9938297632870715,
+   "area_km2": 0.16,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "NAC-R2",
+   "zone_name": "R2 (New Capital residential district 2, APPROXIMATE)",
+   "station_id": "S124",
+   "kind": "residential_district",
+   "data_kind": "DERIVED, APPROXIMATE boundary",
+   "method": "boundary from Google v3 + MS footprint cover, west lobe next to R2 station; identity inferred from the station name; spots: p-median on floor area",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 293,
+     "n_demand_points": 478
+    }
+   },
+   "weight_total": 4025429.2937517166,
+   "reach_share": 1.0,
+   "extra": {
+    "buildings": 4537,
+    "footprint_km2": 0.848,
+    "floor_area_km2": 4.025,
+    "height_known_share": 0.81,
+    "median_height_m": 9.6,
+    "median_floors": 3.0,
+    "area_km2": 4.79,
+    "status": "future candidate, not in the pilot"
+   },
+   "mean_walk_m": 636.7795225513688,
+   "access_share": 0.3931184299468266,
+   "area_km2": 4.79,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S125-Z",
+   "zone_name": "Justice City neighbourhood",
+   "station_id": "S125",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 46,
+     "n_demand_points": 31
+    }
+   },
+   "weight_total": 179.43678375903886,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 206,
+    "demand": 179.4,
+    "cells": 31
+   },
+   "mean_walk_m": 151.13961306739148,
+   "access_share": 0.9858466582714727,
+   "area_km2": 0.31,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S126-Z",
+   "zone_name": "American University neighbourhood",
+   "station_id": "S126",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 285,
+     "n_demand_points": 107
+    }
+   },
+   "weight_total": 907.5786159493973,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 1046,
+    "demand": 907.6,
+    "cells": 107
+   },
+   "mean_walk_m": 291.9138569481207,
+   "access_share": 0.8976531072758002,
+   "area_km2": 1.07,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S127-Z",
+   "zone_name": "Moushir Tantawi neighbourhood",
+   "station_id": "S127",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 259,
+     "n_demand_points": 77
+    }
+   },
+   "weight_total": 669.036198823942,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 1661,
+    "demand": 669.0,
+    "cells": 77
+   },
+   "mean_walk_m": 257.7198189851666,
+   "access_share": 0.9246264107351608,
+   "area_km2": 0.77,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S128-Z",
+   "zone_name": "Arts and Culture City neighbourhood",
+   "station_id": "S128",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 84,
+     "n_demand_points": 44
+    }
+   },
+   "weight_total": 90.75432097195701,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 55,
+    "demand": 90.8,
+    "cells": 44
+   },
+   "mean_walk_m": 197.83347469661769,
+   "access_share": 0.9697883933586551,
+   "area_km2": 0.44,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S129-Z",
+   "zone_name": "Stadium neighbourhood",
+   "station_id": "S129",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 168,
+     "n_demand_points": 58
+    }
+   },
+   "weight_total": 1856.6036359614257,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 6655,
+    "demand": 1856.6,
+    "cells": 58
+   },
+   "mean_walk_m": 266.6052319626232,
+   "access_share": 0.8943057319933914,
+   "area_km2": 0.58,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S130-Z",
+   "zone_name": "Hesham Barakat neighbourhood",
+   "station_id": "S130",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 143,
+     "n_demand_points": 68
+    }
+   },
+   "weight_total": 3424.007732138024,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 10100,
+    "demand": 3424.0,
+    "cells": 68
+   },
+   "mean_walk_m": 244.75084801039546,
+   "access_share": 0.9649200473887746,
+   "area_km2": 0.68,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S131-Z",
+   "zone_name": "Al-Azhar University neighbourhood",
+   "station_id": "S131",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 264,
+     "n_demand_points": 148
+    }
+   },
+   "weight_total": 6131.914153671258,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 18257,
+    "demand": 6131.9,
+    "cells": 148
+   },
+   "mean_walk_m": 373.97763755398813,
+   "access_share": 0.7905451837306975,
+   "area_km2": 1.48,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "NAC-R3",
+   "zone_name": "R3 (New Capital residential district 3)",
+   "station_id": "S132",
+   "kind": "residential_district",
+   "data_kind": "DERIVED, APPROXIMATE boundary",
+   "method": "boundary from Google v3 + MS footprint cover (50 m grid, closing/opening, R2/R3 split); spots: p-median on floor area (footprint x 2023 Google 2.5D height / 3.2 m)",
+   "ks": [
+    4,
+    6,
+    8
+   ],
+   "layouts": {
+    "4": 4,
+    "6": 6,
+    "8": 8
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 291,
+     "n_demand_points": 525
+    },
+    "6": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 291,
+     "n_demand_points": 525
+    },
+    "8": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 291,
+     "n_demand_points": 525
+    }
+   },
+   "weight_total": 4553656.7349152565,
+   "reach_share": 0.9956646993152732,
+   "extra": {
+    "buildings": 3552,
+    "footprint_km2": 0.949,
+    "floor_area_km2": 4.554,
+    "height_known_share": 0.622,
+    "median_height_m": 10.0,
+    "median_floors": 2.0,
+    "area_km2": 5.56,
+    "n_buildings_both_sources": {
+     "buildings_google_v3": 3552,
+     "buildings_ms": 1420
+    },
+    "official": {
+     "area": "~1,000 acres (~4.0-4.3 km2)",
+     "units": 24000,
+     "residents": 100000,
+     "source": "business case (cabinet.gov.eg); elwatannews.com/news/details/7130029; almalnews.com/1805037"
+    }
+   },
+   "mean_walk_m": 775.856655691091,
+   "access_share": 0.3414256937013906,
+   "area_km2": 5.56,
+   "n_spots": 8
+  },
+  {
+   "zone_id": "S133-Z",
+   "zone_name": "Misr Mosque neighbourhood",
+   "station_id": "S133",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 46,
+     "n_demand_points": 25
+    }
+   },
+   "weight_total": 417.3032862235433,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 290,
+    "demand": 417.3,
+    "cells": 25
+   },
+   "mean_walk_m": 133.45162781625658,
+   "access_share": 0.9815477181993018,
+   "area_km2": 0.25,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "S134-Z",
+   "zone_name": "Governmental District neighbourhood",
+   "station_id": "S134",
+   "kind": "neighbourhood",
+   "data_kind": "DERIVED",
+   "method": "band cells (5-25 min walk from the station) within 1200 m walk of point B; spots: p-median on modelled demand",
+   "ks": [
+    4
+   ],
+   "layouts": {
+    "4": 4
+   },
+   "solver": {
+    "4": {
+     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "gap": 0.0,
+     "n_candidates": 91,
+     "n_demand_points": 33
+    }
+   },
+   "weight_total": 168.950034028827,
+   "reach_share": 1.0,
+   "extra": {
+    "pop_u": 104,
+    "demand": 169.0,
+    "cells": 33
+   },
+   "mean_walk_m": 189.57749924538587,
+   "access_share": 0.9948949905876876,
+   "area_km2": 0.33,
+   "n_spots": 4
+  },
+  {
+   "zone_id": "NAC-GIU",
+   "zone_name": "GIU campus (German International University)",
+   "station_id": "S132",
+   "kind": "campus",
+   "data_kind": "OBSERVED boundary (OSM way 859433995); gates OSM barrier=gate",
+   "method": "spots at the OSM campus gates: the gate nearest the station by bike, plus one gate >= 150 m away on another side",
+   "ks": [
+    2
+   ],
+   "layouts": {
+    "2": 2
+   },
+   "solver": {},
+   "weight_total": null,
+   "reach_share": 1.0,
+   "extra": {
+    "gate_osm_ids": [
+     11336059106,
+     14162603262
+    ],
+    "students": ">3,000 (business case, htw-berlin.de)"
+   },
+   "area_km2": 0.038,
+   "n_spots": 2
+  }
+ ],
+ "trips": [
+  {
+   "station_id": "S113",
+   "station": "Al-Nafoura",
+   "pilot": false,
+   "hub_id": "S113-H",
+   "spot_id": "S113-Z-S1",
+   "zone_id": "S113-Z",
+   "zone_name": "Al-Nafoura neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.539205,
+   "spot_lat": 30.016756,
+   "hub_lon": 31.533401,
+   "hub_lat": 30.026663,
+   "bike_m": 1644,
+   "walk_m": 1644,
+   "ride_m": 1644,
+   "graph": "bike graph",
+   "ride_min": 6.6,
+   "walk_min": 20.5,
+   "fare_egp": 12.9,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S113",
+   "station": "Al-Nafoura",
+   "pilot": false,
+   "hub_id": "S113-H",
+   "spot_id": "S113-Z-S2",
+   "zone_id": "S113-Z",
+   "zone_name": "Al-Nafoura neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.529868,
+   "spot_lat": 30.019251,
+   "hub_lon": 31.533401,
+   "hub_lat": 30.026663,
+   "bike_m": 1309,
+   "walk_m": 1309,
+   "ride_m": 1309,
+   "graph": "bike graph",
+   "ride_min": 5.2,
+   "walk_min": 16.4,
+   "fare_egp": 11.39,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S113",
+   "station": "Al-Nafoura",
+   "pilot": false,
+   "hub_id": "S113-H",
+   "spot_id": "S113-Z-S3",
+   "zone_id": "S113-Z",
+   "zone_name": "Al-Nafoura neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.531968,
+   "spot_lat": 30.015496,
+   "hub_lon": 31.533401,
+   "hub_lat": 30.026663,
+   "bike_m": 1372,
+   "walk_m": 1372,
+   "ride_m": 1372,
+   "graph": "bike graph",
+   "ride_min": 5.5,
+   "walk_min": 17.2,
+   "fare_egp": 11.68,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S113",
+   "station": "Al-Nafoura",
+   "pilot": false,
+   "hub_id": "S113-H",
+   "spot_id": "S113-Z-S4",
+   "zone_id": "S113-Z",
+   "zone_name": "Al-Nafoura neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.532855,
+   "spot_lat": 30.017596,
+   "hub_lon": 31.533401,
+   "hub_lat": 30.026663,
+   "bike_m": 1125,
+   "walk_m": 1125,
+   "ride_m": 1125,
+   "graph": "bike graph",
+   "ride_min": 4.5,
+   "walk_min": 14.1,
+   "fare_egp": 10.56,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S114",
+   "station": "7th District",
+   "pilot": true,
+   "hub_id": "S114-H",
+   "spot_id": "S114-Z-S1",
+   "zone_id": "S114-Z",
+   "zone_name": "7th District neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.331601,
+   "spot_lat": 30.039736,
+   "hub_lon": 31.330999,
+   "hub_lat": 30.043955,
+   "bike_m": 753,
+   "walk_m": 753,
+   "ride_m": 753,
+   "graph": "bike graph",
+   "ride_min": 3.0,
+   "walk_min": 9.4,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S114",
+   "station": "7th District",
+   "pilot": true,
+   "hub_id": "S114-H",
+   "spot_id": "S114-Z-S2",
+   "zone_id": "S114-Z",
+   "zone_name": "7th District neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.337189,
+   "spot_lat": 30.038803,
+   "hub_lon": 31.330999,
+   "hub_lat": 30.043955,
+   "bike_m": 1392,
+   "walk_m": 1191,
+   "ride_m": 1392,
+   "graph": "bike graph",
+   "ride_min": 5.6,
+   "walk_min": 14.9,
+   "fare_egp": 11.76,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S114",
+   "station": "7th District",
+   "pilot": true,
+   "hub_id": "S114-H",
+   "spot_id": "S114-Z-S3",
+   "zone_id": "S114-Z",
+   "zone_name": "7th District neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.336013,
+   "spot_lat": 30.041987,
+   "hub_lon": 31.330999,
+   "hub_lat": 30.043955,
+   "bike_m": 1084,
+   "walk_m": 762,
+   "ride_m": 1084,
+   "graph": "bike graph",
+   "ride_min": 4.3,
+   "walk_min": 9.5,
+   "fare_egp": 10.38,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S114",
+   "station": "7th District",
+   "pilot": true,
+   "hub_id": "S114-H",
+   "spot_id": "S114-Z-S4",
+   "zone_id": "S114-Z",
+   "zone_name": "7th District neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.33639,
+   "spot_lat": 30.045161,
+   "hub_lon": 31.330999,
+   "hub_lat": 30.043955,
+   "bike_m": 599,
+   "walk_m": 599,
+   "ride_m": 599,
+   "graph": "bike graph",
+   "ride_min": 2.4,
+   "walk_min": 7.5,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S115",
+   "station": "El Musheer Ahmed Ismail",
+   "pilot": true,
+   "hub_id": "S115-H",
+   "spot_id": "S115-Z-S1",
+   "zone_id": "S115-Z",
+   "zone_name": "El Musheer Ahmed Ismail neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.356249,
+   "spot_lat": 30.054201,
+   "hub_lon": 31.346444,
+   "hub_lat": 30.045385,
+   "bike_m": 1754,
+   "walk_m": 1754,
+   "ride_m": 1754,
+   "graph": "bike graph",
+   "ride_min": 7.0,
+   "walk_min": 21.9,
+   "fare_egp": 13.39,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S115",
+   "station": "El Musheer Ahmed Ismail",
+   "pilot": true,
+   "hub_id": "S115-H",
+   "spot_id": "S115-Z-S2",
+   "zone_id": "S115-Z",
+   "zone_name": "El Musheer Ahmed Ismail neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.345781,
+   "spot_lat": 30.050612,
+   "hub_lon": 31.346444,
+   "hub_lat": 30.045385,
+   "bike_m": 1107,
+   "walk_m": 961,
+   "ride_m": 1107,
+   "graph": "bike graph",
+   "ride_min": 4.4,
+   "walk_min": 12.0,
+   "fare_egp": 10.48,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S115",
+   "station": "El Musheer Ahmed Ismail",
+   "pilot": true,
+   "hub_id": "S115-H",
+   "spot_id": "S115-Z-S3",
+   "zone_id": "S115-Z",
+   "zone_name": "El Musheer Ahmed Ismail neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.351,
+   "spot_lat": 30.050362,
+   "hub_lon": 31.346444,
+   "hub_lat": 30.045385,
+   "bike_m": 987,
+   "walk_m": 987,
+   "ride_m": 987,
+   "graph": "bike graph",
+   "ride_min": 3.9,
+   "walk_min": 12.3,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S115",
+   "station": "El Musheer Ahmed Ismail",
+   "pilot": true,
+   "hub_id": "S115-H",
+   "spot_id": "S115-Z-S4",
+   "zone_id": "S115-Z",
+   "zone_name": "El Musheer Ahmed Ismail neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.346179,
+   "spot_lat": 30.055359,
+   "hub_lon": 31.346444,
+   "hub_lat": 30.045385,
+   "bike_m": 1560,
+   "walk_m": 1415,
+   "ride_m": 1560,
+   "graph": "bike graph",
+   "ride_min": 6.2,
+   "walk_min": 17.7,
+   "fare_egp": 12.52,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S116",
+   "station": "Jehan Sadat",
+   "pilot": true,
+   "hub_id": "S116-H",
+   "spot_id": "S116-Z-S1",
+   "zone_id": "S116-Z",
+   "zone_name": "Jehan Sadat neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.358157,
+   "spot_lat": 30.053482,
+   "hub_lon": 31.355734,
+   "hub_lat": 30.039256,
+   "bike_m": 1671,
+   "walk_m": 1671,
+   "ride_m": 1671,
+   "graph": "bike graph",
+   "ride_min": 6.7,
+   "walk_min": 20.9,
+   "fare_egp": 13.02,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S116",
+   "station": "Jehan Sadat",
+   "pilot": true,
+   "hub_id": "S116-H",
+   "spot_id": "S116-Z-S2",
+   "zone_id": "S116-Z",
+   "zone_name": "Jehan Sadat neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.363494,
+   "spot_lat": 30.048199,
+   "hub_lon": 31.355734,
+   "hub_lat": 30.039256,
+   "bike_m": 1608,
+   "walk_m": 1608,
+   "ride_m": 1608,
+   "graph": "bike graph",
+   "ride_min": 6.4,
+   "walk_min": 20.1,
+   "fare_egp": 12.74,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S116",
+   "station": "Jehan Sadat",
+   "pilot": true,
+   "hub_id": "S116-H",
+   "spot_id": "S116-Z-S3",
+   "zone_id": "S116-Z",
+   "zone_name": "Jehan Sadat neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.361281,
+   "spot_lat": 30.043626,
+   "hub_lon": 31.355734,
+   "hub_lat": 30.039256,
+   "bike_m": 851,
+   "walk_m": 851,
+   "ride_m": 851,
+   "graph": "bike graph",
+   "ride_min": 3.4,
+   "walk_min": 10.6,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S116",
+   "station": "Jehan Sadat",
+   "pilot": true,
+   "hub_id": "S116-H",
+   "spot_id": "S116-Z-S4",
+   "zone_id": "S116-Z",
+   "zone_name": "Jehan Sadat neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.356452,
+   "spot_lat": 30.046846,
+   "hub_lon": 31.355734,
+   "hub_lat": 30.039256,
+   "bike_m": 842,
+   "walk_m": 842,
+   "ride_m": 842,
+   "graph": "bike graph",
+   "ride_min": 3.4,
+   "walk_min": 10.5,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S117",
+   "station": "One Ninety (1 - 90)",
+   "pilot": false,
+   "hub_id": "S117-H",
+   "spot_id": "S117-Z-S1",
+   "zone_id": "S117-Z",
+   "zone_name": "One Ninety (1 - 90) neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.417702,
+   "spot_lat": 30.017865,
+   "hub_lon": 31.408865,
+   "hub_lat": 30.016074,
+   "bike_m": 6817,
+   "walk_m": 1274,
+   "ride_m": 1274,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 5.1,
+   "walk_min": 15.9,
+   "fare_egp": 11.23,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S117",
+   "station": "One Ninety (1 - 90)",
+   "pilot": false,
+   "hub_id": "S117-H",
+   "spot_id": "S117-Z-S2",
+   "zone_id": "S117-Z",
+   "zone_name": "One Ninety (1 - 90) neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.414808,
+   "spot_lat": 30.015062,
+   "hub_lon": 31.408865,
+   "hub_lat": 30.016074,
+   "bike_m": 645,
+   "walk_m": 659,
+   "ride_m": 645,
+   "graph": "bike graph",
+   "ride_min": 2.6,
+   "walk_min": 8.2,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S117",
+   "station": "One Ninety (1 - 90)",
+   "pilot": false,
+   "hub_id": "S117-H",
+   "spot_id": "S117-Z-S3",
+   "zone_id": "S117-Z",
+   "zone_name": "One Ninety (1 - 90) neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.413221,
+   "spot_lat": 30.021148,
+   "hub_lon": 31.408865,
+   "hub_lat": 30.016074,
+   "bike_m": 7597,
+   "walk_m": 1118,
+   "ride_m": 1118,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 4.5,
+   "walk_min": 14.0,
+   "fare_egp": 10.53,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S117",
+   "station": "One Ninety (1 - 90)",
+   "pilot": false,
+   "hub_id": "S117-H",
+   "spot_id": "S117-Z-S4",
+   "zone_id": "S117-Z",
+   "zone_name": "One Ninety (1 - 90) neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.41261,
+   "spot_lat": 30.016431,
+   "hub_lon": 31.408865,
+   "hub_lat": 30.016074,
+   "bike_m": 7202,
+   "walk_m": 608,
+   "ride_m": 608,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 2.4,
+   "walk_min": 7.6,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S118",
+   "station": "Airforce Hospital",
+   "pilot": true,
+   "hub_id": "S118-H",
+   "spot_id": "S118-Z-S1",
+   "zone_id": "S118-Z",
+   "zone_name": "Airforce Hospital neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.428652,
+   "spot_lat": 30.015206,
+   "hub_lon": 31.433715,
+   "hub_lat": 30.016031,
+   "bike_m": 796,
+   "walk_m": 653,
+   "ride_m": 796,
+   "graph": "bike graph",
+   "ride_min": 3.2,
+   "walk_min": 8.2,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S118",
+   "station": "Airforce Hospital",
+   "pilot": true,
+   "hub_id": "S118-H",
+   "spot_id": "S118-Z-S2",
+   "zone_id": "S118-Z",
+   "zone_name": "Airforce Hospital neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.426068,
+   "spot_lat": 30.017764,
+   "hub_lon": 31.433715,
+   "hub_lat": 30.016031,
+   "bike_m": 3609,
+   "walk_m": 1035,
+   "ride_m": 1035,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 4.1,
+   "walk_min": 12.9,
+   "fare_egp": 10.16,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S118",
+   "station": "Airforce Hospital",
+   "pilot": true,
+   "hub_id": "S118-H",
+   "spot_id": "S118-Z-S3",
+   "zone_id": "S118-Z",
+   "zone_name": "Airforce Hospital neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.430643,
+   "spot_lat": 30.021212,
+   "hub_lon": 31.433715,
+   "hub_lat": 30.016031,
+   "bike_m": 3548,
+   "walk_m": 1017,
+   "ride_m": 1017,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 4.1,
+   "walk_min": 12.7,
+   "fare_egp": 10.07,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S118",
+   "station": "Airforce Hospital",
+   "pilot": true,
+   "hub_id": "S118-H",
+   "spot_id": "S118-Z-S4",
+   "zone_id": "S118-Z",
+   "zone_name": "Airforce Hospital neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.423409,
+   "spot_lat": 30.019106,
+   "hub_lon": 31.433715,
+   "hub_lat": 30.016031,
+   "bike_m": 3968,
+   "walk_m": 1380,
+   "ride_m": 1380,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 5.5,
+   "walk_min": 17.2,
+   "fare_egp": 11.71,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S119",
+   "station": "El Narges",
+   "pilot": false,
+   "hub_id": "S119-H",
+   "spot_id": "S119-Z-S1",
+   "zone_id": "S119-Z",
+   "zone_name": "El Narges neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.462053,
+   "spot_lat": 30.019178,
+   "hub_lon": 31.460131,
+   "hub_lat": 30.025309,
+   "bike_m": 1062,
+   "walk_m": 1062,
+   "ride_m": 1062,
+   "graph": "bike graph",
+   "ride_min": 4.2,
+   "walk_min": 13.3,
+   "fare_egp": 10.28,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S119",
+   "station": "El Narges",
+   "pilot": false,
+   "hub_id": "S119-H",
+   "spot_id": "S119-Z-S2",
+   "zone_id": "S119-Z",
+   "zone_name": "El Narges neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.464801,
+   "spot_lat": 30.024181,
+   "hub_lon": 31.460131,
+   "hub_lat": 30.025309,
+   "bike_m": 496,
+   "walk_m": 496,
+   "ride_m": 496,
+   "graph": "bike graph",
+   "ride_min": 2.0,
+   "walk_min": 6.2,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S119",
+   "station": "El Narges",
+   "pilot": false,
+   "hub_id": "S119-H",
+   "spot_id": "S119-Z-S3",
+   "zone_id": "S119-Z",
+   "zone_name": "El Narges neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.467923,
+   "spot_lat": 30.025881,
+   "hub_lon": 31.460131,
+   "hub_lat": 30.025309,
+   "bike_m": 1173,
+   "walk_m": 1173,
+   "ride_m": 1173,
+   "graph": "bike graph",
+   "ride_min": 4.7,
+   "walk_min": 14.7,
+   "fare_egp": 10.78,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S119",
+   "station": "El Narges",
+   "pilot": false,
+   "hub_id": "S119-H",
+   "spot_id": "S119-Z-S4",
+   "zone_id": "S119-Z",
+   "zone_name": "El Narges neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.472949,
+   "spot_lat": 30.023803,
+   "hub_lon": 31.460131,
+   "hub_lat": 30.025309,
+   "bike_m": 1457,
+   "walk_m": 1457,
+   "ride_m": 1457,
+   "graph": "bike graph",
+   "ride_min": 5.8,
+   "walk_min": 18.2,
+   "fare_egp": 12.05,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S120",
+   "station": "Al-Andalus",
+   "pilot": false,
+   "hub_id": "S120-H",
+   "spot_id": "S120-Z-S1",
+   "zone_id": "S120-Z",
+   "zone_name": "Al-Andalus neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.528361,
+   "spot_lat": 30.00909,
+   "hub_lon": 31.519776,
+   "hub_lat": 30.013413,
+   "bike_m": 1243,
+   "walk_m": 1243,
+   "ride_m": 1243,
+   "graph": "bike graph",
+   "ride_min": 5.0,
+   "walk_min": 15.5,
+   "fare_egp": 11.09,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S120",
+   "station": "Al-Andalus",
+   "pilot": false,
+   "hub_id": "S120-H",
+   "spot_id": "S120-Z-S2",
+   "zone_id": "S120-Z",
+   "zone_name": "Al-Andalus neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.529001,
+   "spot_lat": 30.003581,
+   "hub_lon": 31.519776,
+   "hub_lat": 30.013413,
+   "bike_m": 1472,
+   "walk_m": 1472,
+   "ride_m": 1472,
+   "graph": "bike graph",
+   "ride_min": 5.9,
+   "walk_min": 18.4,
+   "fare_egp": 12.13,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S120",
+   "station": "Al-Andalus",
+   "pilot": false,
+   "hub_id": "S120-H",
+   "spot_id": "S120-Z-S3",
+   "zone_id": "S120-Z",
+   "zone_name": "Al-Andalus neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.530269,
+   "spot_lat": 30.010803,
+   "hub_lon": 31.519776,
+   "hub_lat": 30.013413,
+   "bike_m": 1540,
+   "walk_m": 1540,
+   "ride_m": 1540,
+   "graph": "bike graph",
+   "ride_min": 6.2,
+   "walk_min": 19.3,
+   "fare_egp": 12.43,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S120",
+   "station": "Al-Andalus",
+   "pilot": false,
+   "hub_id": "S120-H",
+   "spot_id": "S120-Z-S4",
+   "zone_id": "S120-Z",
+   "zone_name": "Al-Andalus neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.52569,
+   "spot_lat": 30.010539,
+   "hub_lon": 31.519776,
+   "hub_lat": 30.013413,
+   "bike_m": 1158,
+   "walk_m": 948,
+   "ride_m": 1158,
+   "graph": "bike graph",
+   "ride_min": 4.6,
+   "walk_min": 11.9,
+   "fare_egp": 10.71,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S121",
+   "station": "El Rabwa",
+   "pilot": false,
+   "hub_id": "S121-H",
+   "spot_id": "S121-Z-S1",
+   "zone_id": "S121-Z",
+   "zone_name": "El Rabwa neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.564454,
+   "spot_lat": 30.031032,
+   "hub_lon": 31.560613,
+   "hub_lat": 30.027169,
+   "bike_m": 732,
+   "walk_m": 732,
+   "ride_m": 732,
+   "graph": "bike graph",
+   "ride_min": 2.9,
+   "walk_min": 9.1,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S121",
+   "station": "El Rabwa",
+   "pilot": false,
+   "hub_id": "S121-H",
+   "spot_id": "S121-Z-S2",
+   "zone_id": "S121-Z",
+   "zone_name": "El Rabwa neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.570383,
+   "spot_lat": 30.027771,
+   "hub_lon": 31.560613,
+   "hub_lat": 30.027169,
+   "bike_m": 1028,
+   "walk_m": 1028,
+   "ride_m": 1028,
+   "graph": "bike graph",
+   "ride_min": 4.1,
+   "walk_min": 12.8,
+   "fare_egp": 10.13,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S121",
+   "station": "El Rabwa",
+   "pilot": false,
+   "hub_id": "S121-H",
+   "spot_id": "S121-Z-S3",
+   "zone_id": "S121-Z",
+   "zone_name": "El Rabwa neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.574412,
+   "spot_lat": 30.030624,
+   "hub_lon": 31.560613,
+   "hub_lat": 30.027169,
+   "bike_m": 1657,
+   "walk_m": 1657,
+   "ride_m": 1657,
+   "graph": "bike graph",
+   "ride_min": 6.6,
+   "walk_min": 20.7,
+   "fare_egp": 12.95,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S121",
+   "station": "El Rabwa",
+   "pilot": false,
+   "hub_id": "S121-H",
+   "spot_id": "S121-Z-S4",
+   "zone_id": "S121-Z",
+   "zone_name": "El Rabwa neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.569637,
+   "spot_lat": 30.03326,
+   "hub_lon": 31.560613,
+   "hub_lat": 30.027169,
+   "bike_m": 1499,
+   "walk_m": 1499,
+   "ride_m": 1499,
+   "graph": "bike graph",
+   "ride_min": 6.0,
+   "walk_min": 18.7,
+   "fare_egp": 12.25,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S122",
+   "station": "Al-Fattah Al-Aleem",
+   "pilot": false,
+   "hub_id": "S122-H",
+   "spot_id": "S122-Z-S1",
+   "zone_id": "S122-Z",
+   "zone_name": "Al-Fattah Al-Aleem neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.604095,
+   "spot_lat": 30.020557,
+   "hub_lon": 31.599121,
+   "hub_lat": 30.024536,
+   "bike_m": 784,
+   "walk_m": 784,
+   "ride_m": 784,
+   "graph": "bike graph",
+   "ride_min": 3.1,
+   "walk_min": 9.8,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S122",
+   "station": "Al-Fattah Al-Aleem",
+   "pilot": false,
+   "hub_id": "S122-H",
+   "spot_id": "S122-Z-S2",
+   "zone_id": "S122-Z",
+   "zone_name": "Al-Fattah Al-Aleem neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.602659,
+   "spot_lat": 30.020363,
+   "hub_lon": 31.599121,
+   "hub_lat": 30.024536,
+   "bike_m": 735,
+   "walk_m": 735,
+   "ride_m": 735,
+   "graph": "bike graph",
+   "ride_min": 2.9,
+   "walk_min": 9.2,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S122",
+   "station": "Al-Fattah Al-Aleem",
+   "pilot": false,
+   "hub_id": "S122-H",
+   "spot_id": "S122-Z-S3",
+   "zone_id": "S122-Z",
+   "zone_name": "Al-Fattah Al-Aleem neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.602134,
+   "spot_lat": 30.01888,
+   "hub_lon": 31.599121,
+   "hub_lat": 30.024536,
+   "bike_m": 1078,
+   "walk_m": 1078,
+   "ride_m": 1078,
+   "graph": "bike graph",
+   "ride_min": 4.3,
+   "walk_min": 13.5,
+   "fare_egp": 10.35,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S122",
+   "station": "Al-Fattah Al-Aleem",
+   "pilot": false,
+   "hub_id": "S122-H",
+   "spot_id": "S122-Z-S4",
+   "zone_id": "S122-Z",
+   "zone_name": "Al-Fattah Al-Aleem neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.601279,
+   "spot_lat": 30.019426,
+   "hub_lon": 31.599121,
+   "hub_lat": 30.024536,
+   "bike_m": 973,
+   "walk_m": 973,
+   "ride_m": 973,
+   "graph": "bike graph",
+   "ride_min": 3.9,
+   "walk_min": 12.2,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S124",
+   "station": "R2",
+   "pilot": false,
+   "hub_id": "S124-H",
+   "spot_id": "NAC-R2-S1",
+   "zone_id": "NAC-R2",
+   "zone_name": "R2 (New Capital residential district 2, APPROXIMATE)",
+   "tier": "core",
+   "spot_lon": 31.654927,
+   "spot_lat": 30.025042,
+   "hub_lon": 31.663367,
+   "hub_lat": 30.018584,
+   "bike_m": 4235,
+   "walk_m": 4431,
+   "ride_m": 4235,
+   "graph": "bike graph",
+   "ride_min": 16.9,
+   "walk_min": 55.4,
+   "fare_egp": 24.56,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S124",
+   "station": "R2",
+   "pilot": false,
+   "hub_id": "S124-H",
+   "spot_id": "NAC-R2-S2",
+   "zone_id": "NAC-R2",
+   "zone_name": "R2 (New Capital residential district 2, APPROXIMATE)",
+   "tier": "core",
+   "spot_lon": 31.654031,
+   "spot_lat": 30.034492,
+   "hub_lon": 31.663367,
+   "hub_lat": 30.018584,
+   "bike_m": 5013,
+   "walk_m": 5209,
+   "ride_m": 5013,
+   "graph": "bike graph",
+   "ride_min": 20.1,
+   "walk_min": 65.1,
+   "fare_egp": 28.06,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S124",
+   "station": "R2",
+   "pilot": false,
+   "hub_id": "S124-H",
+   "spot_id": "NAC-R2-S3",
+   "zone_id": "NAC-R2",
+   "zone_name": "R2 (New Capital residential district 2, APPROXIMATE)",
+   "tier": "core",
+   "spot_lon": 31.669868,
+   "spot_lat": 30.026031,
+   "hub_lon": 31.663367,
+   "hub_lat": 30.018584,
+   "bike_m": 2728,
+   "walk_m": 2924,
+   "ride_m": 2728,
+   "graph": "bike graph",
+   "ride_min": 10.9,
+   "walk_min": 36.5,
+   "fare_egp": 17.78,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S124",
+   "station": "R2",
+   "pilot": false,
+   "hub_id": "S124-H",
+   "spot_id": "NAC-R2-S4",
+   "zone_id": "NAC-R2",
+   "zone_name": "R2 (New Capital residential district 2, APPROXIMATE)",
+   "tier": "core",
+   "spot_lon": 31.669012,
+   "spot_lat": 30.038737,
+   "hub_lon": 31.663367,
+   "hub_lat": 30.018584,
+   "bike_m": 4471,
+   "walk_m": 4667,
+   "ride_m": 4471,
+   "graph": "bike graph",
+   "ride_min": 17.9,
+   "walk_min": 58.3,
+   "fare_egp": 25.62,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S125",
+   "station": "Justice City",
+   "pilot": false,
+   "hub_id": "S125-H",
+   "spot_id": "S125-Z-S1",
+   "zone_id": "S125-Z",
+   "zone_name": "Justice City neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.769345,
+   "spot_lat": 30.016176,
+   "hub_lon": 31.77053,
+   "hub_lat": 30.005927,
+   "bike_m": 1342,
+   "walk_m": 1396,
+   "ride_m": 1342,
+   "graph": "bike graph",
+   "ride_min": 5.4,
+   "walk_min": 17.5,
+   "fare_egp": 11.54,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S125",
+   "station": "Justice City",
+   "pilot": false,
+   "hub_id": "S125-H",
+   "spot_id": "S125-Z-S2",
+   "zone_id": "S125-Z",
+   "zone_name": "Justice City neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.768224,
+   "spot_lat": 30.014753,
+   "hub_lon": 31.77053,
+   "hub_lat": 30.005927,
+   "bike_m": 1252,
+   "walk_m": 1306,
+   "ride_m": 1252,
+   "graph": "bike graph",
+   "ride_min": 5.0,
+   "walk_min": 16.3,
+   "fare_egp": 11.13,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S125",
+   "station": "Justice City",
+   "pilot": false,
+   "hub_id": "S125-H",
+   "spot_id": "S125-Z-S3",
+   "zone_id": "S125-Z",
+   "zone_name": "Justice City neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.772743,
+   "spot_lat": 30.016279,
+   "hub_lon": 31.77053,
+   "hub_lat": 30.005927,
+   "bike_m": 1230,
+   "walk_m": 1285,
+   "ride_m": 1230,
+   "graph": "bike graph",
+   "ride_min": 4.9,
+   "walk_min": 16.1,
+   "fare_egp": 11.04,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S125",
+   "station": "Justice City",
+   "pilot": false,
+   "hub_id": "S125-H",
+   "spot_id": "S125-Z-S4",
+   "zone_id": "S125-Z",
+   "zone_name": "Justice City neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.772065,
+   "spot_lat": 30.017107,
+   "hub_lon": 31.77053,
+   "hub_lat": 30.005927,
+   "bike_m": 1307,
+   "walk_m": 1361,
+   "ride_m": 1307,
+   "graph": "bike graph",
+   "ride_min": 5.2,
+   "walk_min": 17.0,
+   "fare_egp": 11.38,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S126",
+   "station": "American University",
+   "pilot": false,
+   "hub_id": "S126-H",
+   "spot_id": "S126-Z-S1",
+   "zone_id": "S126-Z",
+   "zone_name": "American University neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.497731,
+   "spot_lat": 30.025421,
+   "hub_lon": 31.490503,
+   "hub_lat": 30.025504,
+   "bike_m": 697,
+   "walk_m": 697,
+   "ride_m": 697,
+   "graph": "bike graph",
+   "ride_min": 2.8,
+   "walk_min": 8.7,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S126",
+   "station": "American University",
+   "pilot": false,
+   "hub_id": "S126-H",
+   "spot_id": "S126-Z-S2",
+   "zone_id": "S126-Z",
+   "zone_name": "American University neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.49898,
+   "spot_lat": 30.02371,
+   "hub_lon": 31.490503,
+   "hub_lat": 30.025504,
+   "bike_m": 2024,
+   "walk_m": 1013,
+   "ride_m": 1013,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 4.1,
+   "walk_min": 12.7,
+   "fare_egp": 10.06,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S126",
+   "station": "American University",
+   "pilot": false,
+   "hub_id": "S126-H",
+   "spot_id": "S126-Z-S3",
+   "zone_id": "S126-Z",
+   "zone_name": "American University neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.494832,
+   "spot_lat": 30.021269,
+   "hub_lon": 31.490503,
+   "hub_lat": 30.025504,
+   "bike_m": 2857,
+   "walk_m": 1086,
+   "ride_m": 1086,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 4.3,
+   "walk_min": 13.6,
+   "fare_egp": 10.39,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S126",
+   "station": "American University",
+   "pilot": false,
+   "hub_id": "S126-H",
+   "spot_id": "S126-Z-S4",
+   "zone_id": "S126-Z",
+   "zone_name": "American University neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.499737,
+   "spot_lat": 30.018127,
+   "hub_lon": 31.490503,
+   "hub_lat": 30.025504,
+   "bike_m": 3276,
+   "walk_m": 1579,
+   "ride_m": 1579,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 6.3,
+   "walk_min": 19.7,
+   "fare_egp": 12.6,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S127",
+   "station": "Moushir Tantawi",
+   "pilot": false,
+   "hub_id": "S127-H",
+   "spot_id": "S127-Z-S1",
+   "zone_id": "S127-Z",
+   "zone_name": "Moushir Tantawi neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.382125,
+   "spot_lat": 30.01427,
+   "hub_lon": 31.383185,
+   "hub_lat": 30.018999,
+   "bike_m": 886,
+   "walk_m": 1072,
+   "ride_m": 886,
+   "graph": "bike graph",
+   "ride_min": 3.5,
+   "walk_min": 13.4,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S127",
+   "station": "Moushir Tantawi",
+   "pilot": false,
+   "hub_id": "S127-H",
+   "spot_id": "S127-Z-S2",
+   "zone_id": "S127-Z",
+   "zone_name": "Moushir Tantawi neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.374675,
+   "spot_lat": 30.018554,
+   "hub_lon": 31.383185,
+   "hub_lat": 30.018999,
+   "bike_m": 1137,
+   "walk_m": 1112,
+   "ride_m": 1137,
+   "graph": "bike graph",
+   "ride_min": 4.5,
+   "walk_min": 13.9,
+   "fare_egp": 10.62,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S127",
+   "station": "Moushir Tantawi",
+   "pilot": false,
+   "hub_id": "S127-H",
+   "spot_id": "S127-Z-S3",
+   "zone_id": "S127-Z",
+   "zone_name": "Moushir Tantawi neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.38245,
+   "spot_lat": 30.018396,
+   "hub_lon": 31.383185,
+   "hub_lat": 30.018999,
+   "bike_m": 93,
+   "walk_m": 679,
+   "ride_m": 93,
+   "graph": "bike graph",
+   "ride_min": 0.4,
+   "walk_min": 8.5,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S127",
+   "station": "Moushir Tantawi",
+   "pilot": false,
+   "hub_id": "S127-H",
+   "spot_id": "S127-Z-S4",
+   "zone_id": "S127-Z",
+   "zone_name": "Moushir Tantawi neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.387675,
+   "spot_lat": 30.01778,
+   "hub_lon": 31.383185,
+   "hub_lat": 30.018999,
+   "bike_m": 476,
+   "walk_m": 454,
+   "ride_m": 476,
+   "graph": "bike graph",
+   "ride_min": 1.9,
+   "walk_min": 5.7,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S128",
+   "station": "Arts and Culture City",
+   "pilot": false,
+   "hub_id": "S128-H",
+   "spot_id": "S128-Z-S1",
+   "zone_id": "S128-Z",
+   "zone_name": "Arts and Culture City neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.7317,
+   "spot_lat": 30.013246,
+   "hub_lon": 31.725789,
+   "hub_lat": 30.00777,
+   "bike_m": 1372,
+   "walk_m": 1180,
+   "ride_m": 1372,
+   "graph": "bike graph",
+   "ride_min": 5.5,
+   "walk_min": 14.7,
+   "fare_egp": 11.68,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S128",
+   "station": "Arts and Culture City",
+   "pilot": false,
+   "hub_id": "S128-H",
+   "spot_id": "S128-Z-S2",
+   "zone_id": "S128-Z",
+   "zone_name": "Arts and Culture City neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.727608,
+   "spot_lat": 30.011906,
+   "hub_lon": 31.725789,
+   "hub_lat": 30.00777,
+   "bike_m": 1233,
+   "walk_m": 1041,
+   "ride_m": 1233,
+   "graph": "bike graph",
+   "ride_min": 4.9,
+   "walk_min": 13.0,
+   "fare_egp": 11.05,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S128",
+   "station": "Arts and Culture City",
+   "pilot": false,
+   "hub_id": "S128-H",
+   "spot_id": "S128-Z-S3",
+   "zone_id": "S128-Z",
+   "zone_name": "Arts and Culture City neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.734435,
+   "spot_lat": 30.016942,
+   "hub_lon": 31.725789,
+   "hub_lat": 30.00777,
+   "bike_m": 1935,
+   "walk_m": 1730,
+   "ride_m": 1935,
+   "graph": "bike graph",
+   "ride_min": 7.7,
+   "walk_min": 21.6,
+   "fare_egp": 14.21,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S128",
+   "station": "Arts and Culture City",
+   "pilot": false,
+   "hub_id": "S128-H",
+   "spot_id": "S128-Z-S4",
+   "zone_id": "S128-Z",
+   "zone_name": "Arts and Culture City neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.729468,
+   "spot_lat": 30.0148,
+   "hub_lon": 31.725789,
+   "hub_lat": 30.00777,
+   "bike_m": 1498,
+   "walk_m": 1305,
+   "ride_m": 1498,
+   "graph": "bike graph",
+   "ride_min": 6.0,
+   "walk_min": 16.3,
+   "fare_egp": 12.24,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S129",
+   "station": "Stadium",
+   "pilot": false,
+   "hub_id": "S129-H",
+   "spot_id": "S129-Z-S1",
+   "zone_id": "S129-Z",
+   "zone_name": "Stadium neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.323871,
+   "spot_lat": 30.070671,
+   "hub_lon": 31.317748,
+   "hub_lat": 30.07161,
+   "bike_m": 725,
+   "walk_m": 732,
+   "ride_m": 725,
+   "graph": "bike graph",
+   "ride_min": 2.9,
+   "walk_min": 9.2,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S129",
+   "station": "Stadium",
+   "pilot": false,
+   "hub_id": "S129-H",
+   "spot_id": "S129-Z-S2",
+   "zone_id": "S129-Z",
+   "zone_name": "Stadium neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.323603,
+   "spot_lat": 30.068919,
+   "hub_lon": 31.317748,
+   "hub_lat": 30.07161,
+   "bike_m": 829,
+   "walk_m": 837,
+   "ride_m": 829,
+   "graph": "bike graph",
+   "ride_min": 3.3,
+   "walk_min": 10.5,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S129",
+   "station": "Stadium",
+   "pilot": false,
+   "hub_id": "S129-H",
+   "spot_id": "S129-Z-S3",
+   "zone_id": "S129-Z",
+   "zone_name": "Stadium neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.328441,
+   "spot_lat": 30.070041,
+   "hub_lon": 31.317748,
+   "hub_lat": 30.07161,
+   "bike_m": 1671,
+   "walk_m": 1678,
+   "ride_m": 1671,
+   "graph": "bike graph",
+   "ride_min": 6.7,
+   "walk_min": 21.0,
+   "fare_egp": 13.02,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S129",
+   "station": "Stadium",
+   "pilot": false,
+   "hub_id": "S129-H",
+   "spot_id": "S129-Z-S4",
+   "zone_id": "S129-Z",
+   "zone_name": "Stadium neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.320962,
+   "spot_lat": 30.067052,
+   "hub_lon": 31.317748,
+   "hub_lat": 30.07161,
+   "bike_m": 678,
+   "walk_m": 685,
+   "ride_m": 678,
+   "graph": "bike graph",
+   "ride_min": 2.7,
+   "walk_min": 8.6,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S130",
+   "station": "Hesham Barakat",
+   "pilot": true,
+   "hub_id": "S130-H",
+   "spot_id": "S130-Z-S1",
+   "zone_id": "S130-Z",
+   "zone_name": "Hesham Barakat neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.334117,
+   "spot_lat": 30.066959,
+   "hub_lon": 31.321825,
+   "hub_lat": 30.063667,
+   "bike_m": 1745,
+   "walk_m": 1732,
+   "ride_m": 1745,
+   "graph": "bike graph",
+   "ride_min": 7.0,
+   "walk_min": 21.6,
+   "fare_egp": 13.35,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S130",
+   "station": "Hesham Barakat",
+   "pilot": true,
+   "hub_id": "S130-H",
+   "spot_id": "S130-Z-S2",
+   "zone_id": "S130-Z",
+   "zone_name": "Hesham Barakat neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.331453,
+   "spot_lat": 30.064217,
+   "hub_lon": 31.321825,
+   "hub_lat": 30.063667,
+   "bike_m": 1716,
+   "walk_m": 1713,
+   "ride_m": 1716,
+   "graph": "bike graph",
+   "ride_min": 6.9,
+   "walk_min": 21.4,
+   "fare_egp": 13.22,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S130",
+   "station": "Hesham Barakat",
+   "pilot": true,
+   "hub_id": "S130-H",
+   "spot_id": "S130-Z-S3",
+   "zone_id": "S130-Z",
+   "zone_name": "Hesham Barakat neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.327094,
+   "spot_lat": 30.064294,
+   "hub_lon": 31.321825,
+   "hub_lat": 30.063667,
+   "bike_m": 1312,
+   "walk_m": 1312,
+   "ride_m": 1312,
+   "graph": "bike graph",
+   "ride_min": 5.2,
+   "walk_min": 16.4,
+   "fare_egp": 11.4,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S130",
+   "station": "Hesham Barakat",
+   "pilot": true,
+   "hub_id": "S130-H",
+   "spot_id": "S130-Z-S4",
+   "zone_id": "S130-Z",
+   "zone_name": "Hesham Barakat neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.326625,
+   "spot_lat": 30.067477,
+   "hub_lon": 31.321825,
+   "hub_lat": 30.063667,
+   "bike_m": 883,
+   "walk_m": 883,
+   "ride_m": 883,
+   "graph": "bike graph",
+   "ride_min": 3.5,
+   "walk_min": 11.0,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S131",
+   "station": "Al-Azhar University",
+   "pilot": true,
+   "hub_id": "S131-H",
+   "spot_id": "S131-Z-S1",
+   "zone_id": "S131-Z",
+   "zone_name": "Al-Azhar University neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.329126,
+   "spot_lat": 30.056267,
+   "hub_lon": 31.324818,
+   "hub_lat": 30.053754,
+   "bike_m": 874,
+   "walk_m": 923,
+   "ride_m": 874,
+   "graph": "bike graph",
+   "ride_min": 3.5,
+   "walk_min": 11.5,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S131",
+   "station": "Al-Azhar University",
+   "pilot": true,
+   "hub_id": "S131-H",
+   "spot_id": "S131-Z-S2",
+   "zone_id": "S131-Z",
+   "zone_name": "Al-Azhar University neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.334654,
+   "spot_lat": 30.058014,
+   "hub_lon": 31.324818,
+   "hub_lat": 30.053754,
+   "bike_m": 1555,
+   "walk_m": 1603,
+   "ride_m": 1555,
+   "graph": "bike graph",
+   "ride_min": 6.2,
+   "walk_min": 20.0,
+   "fare_egp": 12.5,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S131",
+   "station": "Al-Azhar University",
+   "pilot": true,
+   "hub_id": "S131-H",
+   "spot_id": "S131-Z-S3",
+   "zone_id": "S131-Z",
+   "zone_name": "Al-Azhar University neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.327087,
+   "spot_lat": 30.052245,
+   "hub_lon": 31.324818,
+   "hub_lat": 30.053754,
+   "bike_m": 328,
+   "walk_m": 377,
+   "ride_m": 328,
+   "graph": "bike graph",
+   "ride_min": 1.3,
+   "walk_min": 4.7,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S131",
+   "station": "Al-Azhar University",
+   "pilot": true,
+   "hub_id": "S131-H",
+   "spot_id": "S131-Z-S4",
+   "zone_id": "S131-Z",
+   "zone_name": "Al-Azhar University neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.324175,
+   "spot_lat": 30.054897,
+   "hub_lon": 31.324818,
+   "hub_lat": 30.053754,
+   "bike_m": 862,
+   "walk_m": 615,
+   "ride_m": 862,
+   "graph": "bike graph",
+   "ride_min": 3.4,
+   "walk_min": 7.7,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S132",
+   "station": "Central Business District",
+   "pilot": true,
+   "hub_id": "S132-H",
+   "spot_id": "NAC-R3-S1",
+   "zone_id": "NAC-R3",
+   "zone_name": "R3 (New Capital residential district 3)",
+   "tier": "core",
+   "spot_lon": 31.69002,
+   "spot_lat": 30.026134,
+   "hub_lon": 31.689112,
+   "hub_lat": 30.017134,
+   "bike_m": 4532,
+   "walk_m": 3140,
+   "ride_m": 4532,
+   "graph": "bike graph",
+   "ride_min": 18.1,
+   "walk_min": 39.3,
+   "fare_egp": 25.89,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S132",
+   "station": "Central Business District",
+   "pilot": true,
+   "hub_id": "S132-H",
+   "spot_id": "NAC-R3-S2",
+   "zone_id": "NAC-R3",
+   "zone_name": "R3 (New Capital residential district 3)",
+   "tier": "core",
+   "spot_lon": 31.699582,
+   "spot_lat": 30.024624,
+   "hub_lon": 31.689112,
+   "hub_lat": 30.017134,
+   "bike_m": 5515,
+   "walk_m": 3070,
+   "ride_m": 3070,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 12.3,
+   "walk_min": 38.4,
+   "fare_egp": 19.31,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S132",
+   "station": "Central Business District",
+   "pilot": true,
+   "hub_id": "S132-H",
+   "spot_id": "NAC-R3-S3",
+   "zone_id": "NAC-R3",
+   "zone_name": "R3 (New Capital residential district 3)",
+   "tier": "core",
+   "spot_lon": 31.702373,
+   "spot_lat": 30.031385,
+   "hub_lon": 31.689112,
+   "hub_lat": 30.017134,
+   "bike_m": 6135,
+   "walk_m": 3759,
+   "ride_m": 3759,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 15.0,
+   "walk_min": 47.0,
+   "fare_egp": 22.42,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S132",
+   "station": "Central Business District",
+   "pilot": true,
+   "hub_id": "S132-H",
+   "spot_id": "NAC-R3-S4",
+   "zone_id": "NAC-R3",
+   "zone_name": "R3 (New Capital residential district 3)",
+   "tier": "core",
+   "spot_lon": 31.690583,
+   "spot_lat": 30.039633,
+   "hub_lon": 31.689112,
+   "hub_lat": 30.017134,
+   "bike_m": 5457,
+   "walk_m": 4604,
+   "ride_m": 5457,
+   "graph": "bike graph",
+   "ride_min": 21.8,
+   "walk_min": 57.5,
+   "fare_egp": 30.05,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S132",
+   "station": "Central Business District",
+   "pilot": true,
+   "hub_id": "S132-H",
+   "spot_id": "NAC-R3-S5",
+   "zone_id": "NAC-R3",
+   "zone_name": "R3 (New Capital residential district 3)",
+   "tier": "expansion_6",
+   "spot_lon": 31.684331,
+   "spot_lat": 30.037989,
+   "hub_lon": 31.689112,
+   "hub_lat": 30.017134,
+   "bike_m": 4813,
+   "walk_m": 3960,
+   "ride_m": 4813,
+   "graph": "bike graph",
+   "ride_min": 19.3,
+   "walk_min": 49.5,
+   "fare_egp": 27.16,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S132",
+   "station": "Central Business District",
+   "pilot": true,
+   "hub_id": "S132-H",
+   "spot_id": "NAC-R3-S6",
+   "zone_id": "NAC-R3",
+   "zone_name": "R3 (New Capital residential district 3)",
+   "tier": "expansion_6",
+   "spot_lon": 31.691241,
+   "spot_lat": 30.032149,
+   "hub_lon": 31.689112,
+   "hub_lat": 30.017134,
+   "bike_m": 5081,
+   "walk_m": 3847,
+   "ride_m": 5081,
+   "graph": "bike graph",
+   "ride_min": 20.3,
+   "walk_min": 48.1,
+   "fare_egp": 28.37,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S132",
+   "station": "Central Business District",
+   "pilot": true,
+   "hub_id": "S132-H",
+   "spot_id": "NAC-R3-S7",
+   "zone_id": "NAC-R3",
+   "zone_name": "R3 (New Capital residential district 3)",
+   "tier": "expansion_8",
+   "spot_lon": 31.703083,
+   "spot_lat": 30.036769,
+   "hub_lon": 31.689112,
+   "hub_lat": 30.017134,
+   "bike_m": 6731,
+   "walk_m": 4414,
+   "ride_m": 6731,
+   "graph": "bike graph",
+   "ride_min": 26.9,
+   "walk_min": 55.2,
+   "fare_egp": 35.79,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S132",
+   "station": "Central Business District",
+   "pilot": true,
+   "hub_id": "S132-H",
+   "spot_id": "NAC-R3-S8",
+   "zone_id": "NAC-R3",
+   "zone_name": "R3 (New Capital residential district 3)",
+   "tier": "expansion_8",
+   "spot_lon": 31.695902,
+   "spot_lat": 30.021239,
+   "hub_lon": 31.689112,
+   "hub_lat": 30.017134,
+   "bike_m": 5328,
+   "walk_m": 2450,
+   "ride_m": 2450,
+   "graph": "walk graph (bike route > 1.6x walk: footpath shortcut, dismount or field check)",
+   "ride_min": 9.8,
+   "walk_min": 30.6,
+   "fare_egp": 16.53,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S132",
+   "station": "Central Business District",
+   "pilot": true,
+   "hub_id": "S132-H",
+   "spot_id": "NAC-GIU-S1",
+   "zone_id": "NAC-GIU",
+   "zone_name": "GIU campus (German International University)",
+   "tier": "core",
+   "spot_lon": 31.70029,
+   "spot_lat": 30.003564,
+   "hub_lon": 31.689112,
+   "hub_lat": 30.017134,
+   "bike_m": 2459,
+   "walk_m": 2459,
+   "ride_m": 2459,
+   "graph": "bike graph",
+   "ride_min": 9.8,
+   "walk_min": 30.7,
+   "fare_egp": 16.57,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S132",
+   "station": "Central Business District",
+   "pilot": true,
+   "hub_id": "S132-H",
+   "spot_id": "NAC-GIU-S2",
+   "zone_id": "NAC-GIU",
+   "zone_name": "GIU campus (German International University)",
+   "tier": "core",
+   "spot_lon": 31.702193,
+   "spot_lat": 30.004291,
+   "hub_lon": 31.689112,
+   "hub_lat": 30.017134,
+   "bike_m": 2688,
+   "walk_m": 2688,
+   "ride_m": 2688,
+   "graph": "bike graph",
+   "ride_min": 10.8,
+   "walk_min": 33.6,
+   "fare_egp": 17.59,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S133",
+   "station": "Misr Mosque",
+   "pilot": false,
+   "hub_id": "S133-H",
+   "spot_id": "S133-Z-S1",
+   "zone_id": "S133-Z",
+   "zone_name": "Misr Mosque neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.75687,
+   "spot_lat": 30.00298,
+   "hub_lon": 31.751416,
+   "hub_lat": 29.993546,
+   "bike_m": 1304,
+   "walk_m": 1304,
+   "ride_m": 1304,
+   "graph": "bike graph",
+   "ride_min": 5.2,
+   "walk_min": 16.3,
+   "fare_egp": 11.37,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S133",
+   "station": "Misr Mosque",
+   "pilot": false,
+   "hub_id": "S133-H",
+   "spot_id": "S133-Z-S2",
+   "zone_id": "S133-Z",
+   "zone_name": "Misr Mosque neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.756857,
+   "spot_lat": 30.00118,
+   "hub_lon": 31.751416,
+   "hub_lat": 29.993546,
+   "bike_m": 1105,
+   "walk_m": 1105,
+   "ride_m": 1105,
+   "graph": "bike graph",
+   "ride_min": 4.4,
+   "walk_min": 13.8,
+   "fare_egp": 10.47,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S133",
+   "station": "Misr Mosque",
+   "pilot": false,
+   "hub_id": "S133-H",
+   "spot_id": "S133-Z-S3",
+   "zone_id": "S133-Z",
+   "zone_name": "Misr Mosque neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.755557,
+   "spot_lat": 30.000139,
+   "hub_lon": 31.751416,
+   "hub_lat": 29.993546,
+   "bike_m": 935,
+   "walk_m": 935,
+   "ride_m": 935,
+   "graph": "bike graph",
+   "ride_min": 3.7,
+   "walk_min": 11.7,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S133",
+   "station": "Misr Mosque",
+   "pilot": false,
+   "hub_id": "S133-H",
+   "spot_id": "S133-Z-S4",
+   "zone_id": "S133-Z",
+   "zone_name": "Misr Mosque neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.753906,
+   "spot_lat": 29.996153,
+   "hub_lon": 31.751416,
+   "hub_lat": 29.993546,
+   "bike_m": 404,
+   "walk_m": 404,
+   "ride_m": 404,
+   "graph": "bike graph",
+   "ride_min": 1.6,
+   "walk_min": 5.1,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S134",
+   "station": "Governmental District",
+   "pilot": false,
+   "hub_id": "S134-H",
+   "spot_id": "S134-Z-S1",
+   "zone_id": "S134-Z",
+   "zone_name": "Governmental District neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.74981,
+   "spot_lat": 30.010955,
+   "hub_lon": 31.74499,
+   "hub_lat": 30.008235,
+   "bike_m": 740,
+   "walk_m": 740,
+   "ride_m": 740,
+   "graph": "bike graph",
+   "ride_min": 3.0,
+   "walk_min": 9.2,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S134",
+   "station": "Governmental District",
+   "pilot": false,
+   "hub_id": "S134-H",
+   "spot_id": "S134-Z-S2",
+   "zone_id": "S134-Z",
+   "zone_name": "Governmental District neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.751399,
+   "spot_lat": 30.010222,
+   "hub_lon": 31.74499,
+   "hub_lat": 30.008235,
+   "bike_m": 813,
+   "walk_m": 813,
+   "ride_m": 813,
+   "graph": "bike graph",
+   "ride_min": 3.3,
+   "walk_min": 10.2,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S134",
+   "station": "Governmental District",
+   "pilot": false,
+   "hub_id": "S134-H",
+   "spot_id": "S134-Z-S3",
+   "zone_id": "S134-Z",
+   "zone_name": "Governmental District neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.752902,
+   "spot_lat": 30.012819,
+   "hub_lon": 31.74499,
+   "hub_lat": 30.008235,
+   "bike_m": 1225,
+   "walk_m": 1218,
+   "ride_m": 1225,
+   "graph": "bike graph",
+   "ride_min": 4.9,
+   "walk_min": 15.2,
+   "fare_egp": 11.01,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  },
+  {
+   "station_id": "S134",
+   "station": "Governmental District",
+   "pilot": false,
+   "hub_id": "S134-H",
+   "spot_id": "S134-Z-S4",
+   "zone_id": "S134-Z",
+   "zone_name": "Governmental District neighbourhood",
+   "tier": "core",
+   "spot_lon": 31.748223,
+   "spot_lat": 30.012692,
+   "hub_lon": 31.74499,
+   "hub_lat": 30.008235,
+   "bike_m": 788,
+   "walk_m": 763,
+   "ride_m": 788,
+   "graph": "bike graph",
+   "ride_min": 3.2,
+   "walk_min": 9.5,
+   "fare_egp": 10.0,
+   "directions": [
+    "hub->spot",
+    "spot->hub"
+   ]
+  }
+ ]
+}
