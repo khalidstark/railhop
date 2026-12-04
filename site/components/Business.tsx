@@ -92,14 +92,14 @@ function PilotLine({ bikes, lang, more }: { bikes: Record<string, number>; lang:
     return () => io.disconnect();
   }, []);
   const st = STATIONS_ORDER.slice(0, 9);
-  const W = 1400, x0 = 90, x1 = 1170;
+  const W = 1560, x0 = 90, x1 = 1170;
   const pos = (i: number) => { const x = x0 + ((x1 - x0) * i) / (st.length - 1); return { x, y: 190 + Math.sin((i / (st.length - 1)) * Math.PI * 1.3) * 26 }; };
   let k = 0;
   return (
     <svg ref={ref} className={`pilot-line${on ? " on" : ""}`} viewBox={`0 0 ${W} 360`} role="img" aria-label="The six pilot stations on the East Nile Monorail">
       <path d={st.map((_, i) => { const p = pos(i); return `${i ? "L" : "M"}${p.x} ${p.y}`; }).join(" ")} className="pl-track" />
-      <path d={`M${pos(st.length - 1).x} ${pos(st.length - 1).y} L${W - 30} ${pos(st.length - 1).y - 6}`} className="pl-more" />
-      <text x={W - 34} y={pos(st.length - 1).y + 34} textAnchor="end" className="pl-more-t">{more} →</text>
+      <path d={`M${pos(st.length - 1).x} ${pos(st.length - 1).y} L${W - 20} ${pos(st.length - 1).y}`} className="pl-more" />
+      <text x={x1 + 64} y={pos(st.length - 1).y + 36} textAnchor="start" className="pl-more-t">{more} →</text>
       {st.map((s, i) => {
         const p = pos(i), n = bikes[s.id];
         if (!n) return <circle key={s.id} cx={p.x} cy={p.y} r="8" className="pl-dot" />;
