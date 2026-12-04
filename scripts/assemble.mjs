@@ -7,8 +7,9 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
 const lastMile = path.resolve(root, '..', 'cairo-lastmile-micromobility', 'web');
 const skip = process.argv.includes('--skip-build');
