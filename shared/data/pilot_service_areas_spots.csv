@@ -1,41 +1,62 @@
 version,station_id,station,zone_id,zone_name,spot_id,lat,lon,bikes,ride_m,fare_egp,demand_hub_to_spot,demand_spot_to_hub,served_hub_to_spot,served_spot_to_hub,pass_rides_day,revenue_month
-a_lean_315k,S115,El Musheer Ahmed Ismail,S115-Z,El Musheer Ahmed Ismail neighbourhood,S115-Z-S3,30.050362,31.351,2,987.0,10.0,4.55,4.55,4.55,4.55,0.0,2687.0
-a_lean_315k,S115,El Musheer Ahmed Ismail,S115-Z,El Musheer Ahmed Ismail neighbourhood,S115-Z-S4,30.055359,31.346179,2,1560.0,12.52,6.43,6.43,6.43,6.43,0.0,4748.0
-a_lean_315k,S131,Al-Azhar University,S131-Z,Al-Azhar University neighbourhood,S131-Z-S2,30.058014,31.334654,2,1555.0,12.5,4.76,4.76,4.76,4.76,0.0,3509.0
-a_lean_315k,S116,Jehan Sadat,S116-Z,Jehan Sadat neighbourhood,S116-Z-S1,30.053482,31.358157,2,1671.0,13.02,1.76,1.76,1.76,1.76,0.0,1352.0
-a_lean_315k,S118,Airforce Hospital,S118-Z,Airforce Hospital neighbourhood,S118-Z-S2,30.017764,31.426068,2,1035.0,10.16,1.36,1.36,1.36,1.36,0.0,814.0
-a_lean_315k,S114,7th District,S114-Z,7th District neighbourhood,S114-Z-S2,30.038803,31.337189,2,1392.0,11.76,5.32,5.32,5.32,5.32,0.0,3693.0
-a_lean_315k,S130,Hesham Barakat,S130-Z,Hesham Barakat neighbourhood,S130-Z-S1,30.066959,31.334117,2,1745.0,13.35,3.58,3.58,3.58,3.58,0.0,2818.0
-a_lean_315k,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S1,30.026134,31.69002,2,4532.0,25.89,0.4,0.4,0.4,0.4,0.0,611.0
-a_lean_315k,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S2,30.024624,31.699582,2,3070.0,19.31,0.45,0.45,0.45,0.45,0.0,513.0
-a_lean_315k,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S3,30.031385,31.702373,2,3759.0,22.42,0.22,0.22,0.22,0.22,0.0,288.0
-a_lean_315k,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S4,30.039633,31.690583,2,5457.0,30.05,0.18,0.18,0.18,0.18,0.0,317.0
+a_lean_315k,S115,El Musheer Ahmed Ismail,S115-Z1,El Musheer Ahmed Ismail residential zone A,S115-Z1-S1,30.051861,31.351684,2,1229.0,11.03,8.06,8.06,8.06,8.06,0.0,5246.0
+a_lean_315k,S115,El Musheer Ahmed Ismail,S115-Z1,El Musheer Ahmed Ismail residential zone A,S115-Z1-S2,30.053662,31.34533,2,1447.0,12.01,9.34,9.34,9.34,9.34,0.0,6622.0
+a_lean_315k,S115,El Musheer Ahmed Ismail,S115-Z2,El Musheer Ahmed Ismail residential zone B,S115-Z2-S1,30.038152,31.341651,2,1282.0,11.27,4.11,4.11,4.11,4.11,0.0,2730.0
+a_lean_315k,S115,El Musheer Ahmed Ismail,S115-Z2,El Musheer Ahmed Ismail residential zone B,S115-Z2-S2,30.045208,31.342976,2,356.0,10.0,4.35,4.35,4.35,4.35,0.0,2568.0
+a_lean_315k,S131,Al-Azhar University,S131-Z1,Al-Azhar University residential zone A,S131-Z1-S1,30.056267,31.329126,2,874.0,10.0,5.54,5.54,5.54,5.54,0.0,3272.0
+a_lean_315k,S131,Al-Azhar University,S131-Z1,Al-Azhar University residential zone A,S131-Z1-S2,30.055208,31.337241,2,1531.0,12.39,6.05,6.05,6.05,6.05,0.0,4422.0
+a_lean_315k,S114,7th District,S114-Z1,7th District residential zone,S114-Z1-S1,30.040158,31.33452,2,1032.0,10.14,8.89,8.89,8.89,8.89,0.0,5317.0
+a_lean_315k,S114,7th District,S114-Z1,7th District residential zone,S114-Z1-S2,30.046871,31.329952,2,635.0,10.0,3.5,3.5,3.5,3.5,0.0,2065.0
+a_lean_315k,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S1,30.037274,31.693511,2,5696.0,31.13,0.48,0.48,0.48,0.48,0.0,884.0
+a_lean_315k,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S2,30.024134,31.696895,2,2807.0,18.13,0.68,0.68,0.68,0.68,0.0,728.0
+a_lean_315k,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S3,30.026134,31.69002,2,4532.0,25.89,0.6,0.6,0.6,0.6,0.0,914.0
+a_lean_315k,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S1,30.02693,31.652798,2,5778.0,31.5,0.73,0.73,0.73,0.73,0.0,1351.0
+a_lean_315k,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S2,30.032194,31.673379,2,4534.0,25.9,0.49,0.49,0.49,0.49,0.0,752.0
+a_lean_315k,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S3,30.026937,31.667306,2,4206.0,24.43,0.51,0.51,0.51,0.51,0.0,739.0
+a_lean_315k,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S4,30.037716,31.661839,2,5876.0,31.94,0.38,0.38,0.38,0.38,0.0,709.0
 a_lean_315k,S132,Central Business District,NAC-GIU,GIU campus (German International University),NAC-GIU-S2,30.004291,31.702193,2,2688.0,17.59,0.89,0.89,0.89,0.89,0.0,922.0
-a_lean_315k,S115,El Musheer Ahmed Ismail,hub,station hub,S115-H,,,3,,,,,,,,
+a_lean_315k,S115,El Musheer Ahmed Ismail,hub,station hub,S115-H,,,4,,,,,,,,
 a_lean_315k,S131,Al-Azhar University,hub,station hub,S131-H,,,3,,,,,,,,
-a_lean_315k,S116,Jehan Sadat,hub,station hub,S116-H,,,3,,,,,,,,
-a_lean_315k,S118,Airforce Hospital,hub,station hub,S118-H,,,3,,,,,,,,
 a_lean_315k,S114,7th District,hub,station hub,S114-H,,,3,,,,,,,,
-a_lean_315k,S130,Hesham Barakat,hub,station hub,S130-H,,,3,,,,,,,,
 a_lean_315k,S132,Central Business District,hub,station hub,S132-H,,,3,,,,,,,,
-b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,S115-Z,El Musheer Ahmed Ismail neighbourhood,S115-Z-S1,30.054201,31.356249,2,1754.0,13.39,2.56,2.56,2.56,2.56,0.0,2027.0
-b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,S115-Z,El Musheer Ahmed Ismail neighbourhood,S115-Z-S3,30.050362,31.351,2,987.0,10.0,4.15,4.15,4.15,4.15,0.0,2450.0
-b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,S115-Z,El Musheer Ahmed Ismail neighbourhood,S115-Z-S4,30.055359,31.346179,2,1560.0,12.52,6.4,6.4,6.4,6.4,0.0,4729.0
-b_headline_924k_ceiling,S131,Al-Azhar University,S131-Z,Al-Azhar University neighbourhood,S131-Z-S1,30.056267,31.329126,2,874.0,10.0,3.56,3.56,3.56,3.56,0.0,2102.0
-b_headline_924k_ceiling,S131,Al-Azhar University,S131-Z,Al-Azhar University neighbourhood,S131-Z-S2,30.058014,31.334654,2,1555.0,12.5,4.1,4.1,4.1,4.1,0.0,3025.0
-b_headline_924k_ceiling,S131,Al-Azhar University,S131-Z,Al-Azhar University neighbourhood,S131-Z-S3,30.052245,31.327087,2,328.0,10.0,2.6,2.6,2.6,2.6,0.0,1536.0
-b_headline_924k_ceiling,S116,Jehan Sadat,S116-Z,Jehan Sadat neighbourhood,S116-Z-S1,30.053482,31.358157,2,1671.0,13.02,1.76,1.76,1.76,1.76,0.0,1352.0
-b_headline_924k_ceiling,S118,Airforce Hospital,S118-Z,Airforce Hospital neighbourhood,S118-Z-S2,30.017764,31.426068,2,1035.0,10.16,1.36,1.36,1.36,1.36,0.0,814.0
-b_headline_924k_ceiling,S114,7th District,S114-Z,7th District neighbourhood,S114-Z-S1,30.039736,31.331601,2,753.0,10.0,4.17,4.17,4.17,4.17,0.0,2461.0
-b_headline_924k_ceiling,S114,7th District,S114-Z,7th District neighbourhood,S114-Z-S2,30.038803,31.337189,2,1392.0,11.76,3.75,3.75,3.75,3.75,0.0,2603.0
-b_headline_924k_ceiling,S130,Hesham Barakat,S130-Z,Hesham Barakat neighbourhood,S130-Z-S1,30.066959,31.334117,2,1745.0,13.35,3.2,3.2,3.2,3.2,0.0,2522.0
-b_headline_924k_ceiling,S130,Hesham Barakat,S130-Z,Hesham Barakat neighbourhood,S130-Z-S3,30.064294,31.327094,2,1312.0,11.4,2.86,2.86,2.86,2.86,0.0,1921.0
-b_headline_924k_ceiling,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S1,30.026134,31.69002,2,4532.0,25.89,0.4,0.4,0.4,0.4,0.0,611.0
-b_headline_924k_ceiling,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S2,30.024624,31.699582,2,3070.0,19.31,0.45,0.45,0.45,0.45,0.0,513.0
-b_headline_924k_ceiling,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S3,30.031385,31.702373,2,3759.0,22.42,0.22,0.22,0.22,0.22,0.0,288.0
-b_headline_924k_ceiling,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S4,30.039633,31.690583,2,5457.0,30.05,0.18,0.18,0.18,0.18,0.0,317.0
+b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,S115-Z1,El Musheer Ahmed Ismail residential zone A,S115-Z1-S1,30.051861,31.351684,2,1229.0,11.03,7.53,7.53,7.53,7.53,0.0,4898.0
+b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,S115-Z1,El Musheer Ahmed Ismail residential zone A,S115-Z1-S2,30.053662,31.34533,2,1447.0,12.01,1.81,1.81,1.81,1.81,0.0,1285.0
+b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,S115-Z1,El Musheer Ahmed Ismail residential zone A,S115-Z1-S3,30.050306,31.3429,2,1244.0,11.1,5.0,5.0,5.0,5.0,0.0,3277.0
+b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,S115-Z1,El Musheer Ahmed Ismail residential zone A,S115-Z1-S4,30.055359,31.346179,2,1560.0,12.52,6.75,6.75,6.75,6.75,0.0,4983.0
+b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,S115-Z2,El Musheer Ahmed Ismail residential zone B,S115-Z2-S1,30.038152,31.341651,2,1282.0,11.27,4.11,4.11,4.11,4.11,0.0,2730.0
+b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,S115-Z2,El Musheer Ahmed Ismail residential zone B,S115-Z2-S2,30.045208,31.342976,2,356.0,10.0,4.35,4.35,4.35,4.35,0.0,2568.0
+b_headline_924k_ceiling,S131,Al-Azhar University,S131-Z1,Al-Azhar University residential zone A,S131-Z1-S1,30.056267,31.329126,2,874.0,10.0,5.32,5.32,5.32,5.32,0.0,3139.0
+b_headline_924k_ceiling,S131,Al-Azhar University,S131-Z1,Al-Azhar University residential zone A,S131-Z1-S2,30.055208,31.337241,2,1531.0,12.39,5.85,5.85,5.85,5.85,0.0,4277.0
+b_headline_924k_ceiling,S131,Al-Azhar University,S131-Z1,Al-Azhar University residential zone A,S131-Z1-S3,30.050444,31.32998,2,803.0,10.0,2.46,2.46,2.46,2.46,0.0,1449.0
+b_headline_924k_ceiling,S131,Al-Azhar University,S131-Z2,Al-Azhar University residential zone B,S131-Z2-S1,30.05072,31.320316,2,886.0,10.0,4.14,4.14,4.14,4.14,0.0,2442.0
+b_headline_924k_ceiling,S131,Al-Azhar University,S131-Z2,Al-Azhar University residential zone B,S131-Z2-S2,30.055273,31.32247,2,652.0,10.0,1.46,1.46,1.46,1.46,0.0,861.0
+b_headline_924k_ceiling,S116,Jehan Sadat,S116-Z1,Jehan Sadat residential zone,S116-Z1-S1,30.035151,31.348982,2,976.0,10.0,1.03,1.03,1.03,1.03,0.0,607.0
+b_headline_924k_ceiling,S116,Jehan Sadat,S116-Z1,Jehan Sadat residential zone,S116-Z1-S2,30.046757,31.356784,2,860.0,10.0,2.06,2.06,2.06,2.06,0.0,1218.0
+b_headline_924k_ceiling,S116,Jehan Sadat,S116-Z1,Jehan Sadat residential zone,S116-Z1-S3,30.053587,31.358168,2,1682.0,13.07,1.83,1.83,1.83,1.83,0.0,1409.0
+b_headline_924k_ceiling,S116,Jehan Sadat,S116-Z1,Jehan Sadat residential zone,S116-Z1-S4,30.048416,31.364483,2,1707.0,13.18,1.67,1.67,1.67,1.67,0.0,1297.0
+b_headline_924k_ceiling,S118,Airforce Hospital,S118-Z1,Airforce Hospital residential zone A,S118-Z1-S1,30.013834,31.423165,2,1239.0,11.07,2.02,2.02,2.02,2.02,0.0,1320.0
+b_headline_924k_ceiling,S118,Airforce Hospital,S118-Z1,Airforce Hospital residential zone A,S118-Z1-S2,30.021212,31.430643,2,1017.0,10.07,1.69,1.69,1.69,1.69,0.0,1006.0
+b_headline_924k_ceiling,S118,Airforce Hospital,S118-Z2,Airforce Hospital residential zone B,S118-Z2-S1,30.008356,31.430296,2,1155.0,10.7,2.26,2.26,2.26,2.26,0.0,1428.0
+b_headline_924k_ceiling,S118,Airforce Hospital,S118-Z2,Airforce Hospital residential zone B,S118-Z2-S2,30.011892,31.441688,2,1062.0,10.28,1.88,1.88,1.88,1.88,0.0,1142.0
+b_headline_924k_ceiling,S114,7th District,S114-Z1,7th District residential zone,S114-Z1-S1,30.040158,31.33452,2,1032.0,10.14,8.89,8.89,8.89,8.89,0.0,5317.0
+b_headline_924k_ceiling,S114,7th District,S114-Z1,7th District residential zone,S114-Z1-S2,30.046871,31.329952,2,635.0,10.0,3.5,3.5,3.5,3.5,0.0,2065.0
+b_headline_924k_ceiling,S130,Hesham Barakat,S130-Z1,Hesham Barakat residential zone,S130-Z1-S1,30.060967,31.315636,2,1107.0,10.48,1.95,1.95,1.95,1.95,0.0,1205.0
+b_headline_924k_ceiling,S130,Hesham Barakat,S130-Z1,Hesham Barakat residential zone,S130-Z1-S2,30.065265,31.329335,2,1389.0,11.75,7.82,7.82,7.82,7.82,0.0,5422.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S1,30.037274,31.693511,2,5696.0,31.13,0.41,0.41,0.41,0.41,0.0,754.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S2,30.024134,31.696895,2,2807.0,18.13,0.64,0.64,0.64,0.64,0.0,685.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S3,30.026134,31.69002,2,4532.0,25.89,0.58,0.58,0.58,0.58,0.0,883.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S4,30.031385,31.702373,2,3759.0,22.42,0.41,0.41,0.41,0.41,0.0,547.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S5,30.037989,31.684331,2,4813.0,27.16,0.22,0.22,0.22,0.22,0.0,356.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R3,R3 (New Capital residential district 3),NAC-R3-S6,30.033179,31.685566,2,4593.0,26.17,0.28,0.28,0.28,0.28,0.0,433.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S1,30.02693,31.652798,2,5778.0,31.5,0.53,0.53,0.53,0.53,0.0,977.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S2,30.032194,31.673379,2,4534.0,25.9,0.46,0.46,0.46,0.46,0.0,698.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S3,30.026937,31.667306,2,4206.0,24.43,0.51,0.51,0.51,0.51,0.0,739.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S4,30.037716,31.661839,2,5876.0,31.94,0.26,0.26,0.26,0.26,0.0,485.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S5,30.027049,31.657672,2,5210.0,28.95,0.4,0.4,0.4,0.4,0.0,678.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S6,30.038737,31.669012,2,5645.0,30.9,0.33,0.33,0.33,0.33,0.0,601.0
+b_headline_924k_ceiling,S132,Central Business District,NAC-R2,"R2 (New Capital residential district 2, APPROXIMATE)",NAC-R2-S7,30.034492,31.654031,2,6187.0,33.34,0.27,0.27,0.27,0.27,0.0,523.0
 b_headline_924k_ceiling,S132,Central Business District,NAC-GIU,GIU campus (German International University),NAC-GIU-S2,30.004291,31.702193,2,2688.0,17.59,0.89,0.89,0.89,0.89,0.0,922.0
-b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,hub,station hub,S115-H,,,3,,,,,,,,
+b_headline_924k_ceiling,S115,El Musheer Ahmed Ismail,hub,station hub,S115-H,,,4,,,,,,,,
 b_headline_924k_ceiling,S131,Al-Azhar University,hub,station hub,S131-H,,,3,,,,,,,,
 b_headline_924k_ceiling,S116,Jehan Sadat,hub,station hub,S116-H,,,3,,,,,,,,
 b_headline_924k_ceiling,S118,Airforce Hospital,hub,station hub,S118-H,,,3,,,,,,,,
