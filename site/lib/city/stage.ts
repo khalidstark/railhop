@@ -515,7 +515,7 @@ export function createMapStage(container: HTMLElement): MapStage {
     const grow = smooth(CH.demand - 0.6, CH.demand + 0.1, p) * o.pillars;
     paint("pillars", "fill-extrusion-height", ["*", ["get", "w"], Math.round(DEMAND_M * grow * 100) / 100]);
     paint("pillars", "fill-extrusion-opacity", q2(0.95 * Math.min(1, o.pillars * 2)));
-    const n = 44 * smooth(CH.points - 0.6, CH.points + 0.05, p);
+    const n = 44 * smooth(CH.points - 0.65, CH.points - 0.08, p);
     const nr = Math.round(n * 4) / 4;
     paint("posts", "fill-extrusion-height", ["*", ["case", ["get", "pilot"], ["match", ["get", "kind"], "station", 3200, 2600], ["match", ["get", "kind"], "station", 1100, 800]], ["min", 1, ["max", 0, ["-", nr, ["get", "order"]]]]]);
     paint("pilot-rings", "circle-stroke-opacity", q2(o.posts * smooth(CH.points - 0.1, CH.points + 0.15, p)));
