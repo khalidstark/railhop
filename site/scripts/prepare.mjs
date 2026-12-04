@@ -60,7 +60,7 @@ writeFileSync(join(assetsDst, "manifest.json"), JSON.stringify({ files }, null, 
 const shotsSrc = join(repo, "app/docs/screenshots"), shotsDst = join(pub, "app-shots");
 rmSync(shotsDst, { recursive: true, force: true });
 mkdirSync(shotsDst, { recursive: true });
-const APP_SHOTS = ["06-home", "08-routes", "09-routes-closure", "12-quote", "14-scan", "16-ride", "18-receipt", "24-owner", "21-missions-verified"];
+const APP_SHOTS = ["06-home", "08-routes", "10-routes-closure", "13-quote", "15-scan", "17-ride", "19-receipt", "25-owner", "22-missions-verified"];
 let nShots = 0;
 for (const lang of ["en", "ar"]) for (const n of [...APP_SHOTS.map((s) => `phone-${lang}-${s}`), `desktop-${lang}-ops-final`]) {
   const f = join(shotsSrc, `${n}.webp`);

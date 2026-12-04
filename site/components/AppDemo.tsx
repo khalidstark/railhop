@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "./Lang";
 import { IPhone, IMap } from "./Icons";
 
-const SHOTS = ["08-routes", "09-routes-closure", "14-scan", "18-receipt", "24-owner", "21-missions-verified", "06-home"];
+const SHOTS = ["08-routes", "10-routes-closure", "15-scan", "19-receipt", "25-owner", "22-missions-verified", "06-home"];
 
 export default function AppDemo() {
   const { t, lang } = useLang();
