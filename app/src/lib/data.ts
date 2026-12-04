@@ -43,7 +43,7 @@ export interface BusinessCase {
   network: { points: number; points_per_station: number; bikes_per_point: number; bikes: number; return_rule: string; label: string };
   fare: { first_km_egp: number; per_km_after_egp: number; example_2km_egp: number; label: string };
   unit_economics: { assumptions: string; label: string };
-  owners: { cash_share_of_net_ride_revenue_pct: number; terms: string; label: string };
+  owners: { platform_share_of_net_ride_revenue_pct: number; cash_share_of_net_ride_revenue_pct: number; terms: string; label: string };
 }
 
 export interface MonorailStop { station_id: string; name: string; m: number }

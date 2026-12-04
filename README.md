@@ -4,7 +4,7 @@
 
 The proposed launch has seven hubs, 43 parking spots and 123 pedal bikes. The investment is EGP 1,011,000. The published scenario assumes 6% take-up and 100 unsigned student passes at EGP 300/month. It projects EGP 31,799 monthly net at launch and EGP 94,267 in the 2030 growth scenario. The proposed 72-bike proof pilot has six undecided locations. The 44-point layout, guide PDF, historical screenshots and broad 141-station study document earlier research.
 
-The launch map opens at /map/. Use /map/?mode=study for the research map. The booking app simulates inventory, locks, payments, owner earnings and rebalancing. The filmed CBD?GIU reference trip is 2,908 m (EGP 18.55); Gate 1 and Gate 2 have separate routed fares of EGP 16.57 and EGP 17.59. Field checks of Green River crossings and campus parking, a hardware quote, actual take-up and a university agreement are pending. Owner payouts of 25% are a demonstration assumption pending agreement on the split.
+The launch map opens at /map/. Use /map/?mode=study for the research map. The booking app simulates inventory, locks, payments, owner earnings and rebalancing. The filmed CBD–GIU reference trip is 2,908 m (EGP 18.55); Gate 1 and Gate 2 have separate routed fares of EGP 16.57 and EGP 17.59. Field checks of Green River crossings and campus parking, a hardware quote, actual take-up and a university agreement are pending. For rides on verified owner bikes, the agreed split of net ride revenue is 25% to the owner and 75% to RAILHOP.
 
 
 
