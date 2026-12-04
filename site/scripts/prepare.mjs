@@ -3,8 +3,9 @@
 // exist, so the page never requests a missing file), and serves MapLibre's worker from public/.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, copyFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const repo = join(root, "..");
 const pub = join(root, "public");
 
