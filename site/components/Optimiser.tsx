@@ -17,7 +17,7 @@ function Money({ v }: { v: number }) {
   return <span data-count={v} data-sign="1">{(v < 0 ? "−" : "+") + fmt(Math.abs(v))}</span>;
 }
 
-export default function Optimiser() {
+export default function Optimiser({ detailsOnly = false }: { detailsOnly?: boolean }) {
   const { t, lang } = useLang();
   const o = t.biz.opt;
   const R = OPT.runs, I = OPT.inputs, U = BC.university;
@@ -37,7 +37,7 @@ export default function Optimiser() {
 
   return (
     <div className="opt">
-      <ol className="opt-steps" data-reveal="stagger">
+      {!detailsOnly && <ol className="opt-steps" data-reveal="stagger">
         <li className="card os">
           <span className="os-n">1</span>
           <h3>{o.s1}</h3>
@@ -64,7 +64,7 @@ export default function Optimiser() {
           <p>{fill(o.s3p, { points: C.points, stations: pilot.length, bikes: C.bikes, capex: fmt(C.capex) })}</p>
           <Label text={MODEL} />
         </li>
-      </ol>
+      </ol>}
 
       <div className="opt-grid" data-reveal="stagger">
         <article className="card opt-pilot">

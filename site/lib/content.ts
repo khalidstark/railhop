@@ -6,11 +6,13 @@ import bc from "@/generated/business_case.json";
 import opt from "@/generated/pilot_optimisation.json";
 import optStations from "@/generated/pilot_stations.json";
 import stationAr from "@/generated/station_names_ar.json";
+import stationsOrder from "@/generated/stations_order.json";
 
 export const BC = bc;
 export const OPT = opt;
 export const OPT_STATIONS = optStations as { scenario: string; station: string; station_id: string; demand_share: number; ride_km: number; fare_egp: number; trips_day_station: number; open_in_pilot: number; bikes_A: number; bikes_B: number }[];
 export const STATION_AR = stationAr as Record<string, string>;
+export const STATIONS_ORDER = stationsOrder as { id: string; name: string; ar: string; no: number }[];
 // Ride-cap sensitivity of the optimised pilot (base case), from optimiser runs with the cap set
 // to 5.1 and 12 (scripts/19_pilot_optimiser.py, CAP_RIDES); the 8 rides run is in OPT itself.
 export const CAP_SENSITIVITY = [{ cap: 5.1, net: 3413 }, { cap: 8, net: opt.runs.Base.C_optimised_pilot.net_month }, { cap: 12, net: 34345 }];
@@ -142,6 +144,28 @@ const en = {
     ],
     note: "Geography and analysis use real data. Bikes, bookings and HopPoints in the app are simulated and labelled. The opening dive video is an AI illustration.",
   },
+  simple: {
+    egypt: { k: "Cairo, Egypt", h: "A new monorail, {util}% full.", s: "About {riders} riders a day on a line built for {cap}." },
+    line: { k: "22 stations · 54 km", h: "The train isn't the problem.", s: "The last kilometre is." },
+    train: { k: "New Administrative Capital", h: "The train arrives.", s: "Real track, real buildings, real satellite imagery." },
+    walk: { k: "The walk", h: "{min} minutes on foot.", s: "CBD station to GIU, in the sun. By bike: {bike} minutes." },
+    catch: { k: "Catchment", h: "The circle lies.", s: "15 minutes of walking reaches only {share}% of the 1 km circle.", l: ["1 km circle", "out of reach"] },
+    demand: { k: "Demand", h: "Where the people are.", s: "The taller the pillar, the more people who would ride." },
+    streets: { k: "Real streets", h: "{line} m on the map. {bikeKm} km by bike.", s: "We plan on real streets, so the app never promises a route that doesn't exist.", l: ["straight line", "on foot", "by bike"] },
+    points: { k: "Placement", h: "44 points. 12 to start.", s: "Two per station. Gold marks the optimised pilot." },
+    sol: ["{bikes} bikes at {points} points. Ride, then return to any point.", "Owners lend inspected bikes and earn {share}% of every ride.", "Move a bike to an empty point, earn HopPoints."],
+    app: { h: "Same student. Three options.", p: "Walk, bike or a ride-hail car, on real streets. Book, scan, ride.", gis: "Open the GIS map" },
+    biz: {
+      k: "Business", h1: "From averages to a pilot that pays.", unit: "EGP a month",
+      steps: ["Team business case, on averages", "The same 44 points, on the real map", "Optimised pilot: 12 points, 44 bikes"],
+      h2: "The pilot.", s2: "Six stations where the demand is.", more: "12 more stations to the New Capital",
+      stats: ["points", "bikes", "EGP to start", "payback"], year: "≈ 1 year",
+      h3: "How it grows.", grow: ["University deal", "12-point pilot", "Scooters on campus", "Owners add bikes"],
+      growS: ["A campus signs first", "Six stations, 44 bikes", "Only inside campuses", "Asset-light growth"],
+      uni: "{n} students × {pass} EGP a month opens the New Capital stations.",
+      details: "Details: the numbers behind it", label: "Optimiser, base case",
+    },
+  },
   labels: { DERIVED: "DERIVED", OBSERVED: "OBSERVED", SIMULATED: "SIMULATED" },
   source: "Source",
 };
@@ -259,6 +283,28 @@ const ar: Copy = {
     credits: "البيانات والمصادر",
     creditList: en_credits(),
     note: "الجغرافيا والتحليل من بيانات حقيقية. الدراجات والحجوزات وHopPoints في التطبيق محاكاة ومعلَّمة. فيديو النزول الافتتاحي رسم توضيحي بالذكاء الاصطناعي.",
+  },
+  simple: {
+    egypt: { k: "القاهرة، مصر", h: "مونوريل جديد، ممتلئ {util}% فقط.", s: "نحو {riders} راكب يوميًا على خط بُني لـ{cap}." },
+    line: { k: "22 محطة · 54 كم", h: "القطار ليس المشكلة.", s: "المشكلة في الكيلومتر الأخير." },
+    train: { k: "العاصمة الإدارية الجديدة", h: "القطار يصل.", s: "مسار حقيقي، ومبانٍ حقيقية، وصور فضائية حقيقية." },
+    walk: { k: "المشي", h: "{min} دقيقة سيرًا.", s: "من محطة حي المال إلى الجامعة الألمانية، تحت الشمس. بالدراجة: {bike} دقيقة." },
+    catch: { k: "نطاق الخدمة", h: "الدائرة تكذب.", s: "15 دقيقة من المشي تصل إلى {share}% فقط من دائرة الكيلومتر.", l: ["دائرة 1 كم", "خارج الوصول"] },
+    demand: { k: "الطلب", h: "أين يسكن الناس.", s: "كلما ارتفع العمود، زاد من سيركب." },
+    streets: { k: "الشوارع الحقيقية", h: "{line} م على الخريطة. {bikeKm} كم بالدراجة.", s: "نخطط على الشوارع الحقيقية، فلا يعد التطبيق بطريق غير موجود.", l: ["خط مستقيم", "مشيًا", "بالدراجة"] },
+    points: { k: "المواقع", h: "44 نقطة. نبدأ بـ12.", s: "نقطتان لكل محطة. الذهبي هو التجربة المحسَّنة." },
+    sol: ["{bikes} دراجة في {points} نقطة. اركب ثم أعدها لأي نقطة.", "الملّاك يعيرون دراجات مفحوصة ويكسبون {share}% من كل رحلة.", "انقل دراجة إلى نقطة فارغة واكسب HopPoints."],
+    app: { h: "نفس الطالب. ثلاثة خيارات.", p: "مشي أو دراجة أو سيارة أجرة، على شوارع حقيقية. احجز، امسح، اركب.", gis: "افتح خريطة GIS" },
+    biz: {
+      k: "نموذج العمل", h1: "من المتوسطات إلى تجربة تربح.", unit: "جنيه شهريًا",
+      steps: ["دراسة جدوى الفريق، على المتوسطات", "نفس الـ44 نقطة على الخريطة الحقيقية", "التجربة المحسَّنة: 12 نقطة و44 دراجة"],
+      h2: "التجربة.", s2: "ست محطات حيث الطلب.", more: "12 محطة أخرى حتى العاصمة الجديدة",
+      stats: ["نقطة", "دراجة", "جنيه للبداية", "الاسترداد"], year: "≈ سنة",
+      h3: "كيف ننمو.", grow: ["اتفاق مع جامعة", "تجربة 12 نقطة", "سكوتر داخل الحرم", "الملّاك يضيفون دراجات"],
+      growS: ["جامعة توقّع أولًا", "ست محطات، 44 دراجة", "داخل الحرم الجامعي فقط", "نمو بأصول خفيفة"],
+      uni: "{n} طالبًا × {pass} جنيه شهريًا تفتح محطات العاصمة الجديدة.",
+      details: "التفاصيل: الأرقام وراء ذلك", label: "أداة التحسين، الحالة الأساسية",
+    },
   },
   labels: { DERIVED: "مشتق", OBSERVED: "مرصود", SIMULATED: "محاكاة" },
   source: "المصدر",

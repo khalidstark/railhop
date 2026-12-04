@@ -16,15 +16,14 @@ import { reducedMotion, webglOk } from "@/lib/motion";
 import { smooth } from "@/lib/orbit/geo3";
 import { useChapters } from "./useChapters";
 import { useLang } from "./Lang";
-import { Label } from "./Label";
-import { Avatar, IBike, IClock, IMap, IPeople, IPin, IRoute, IStation, IWalk, IChart } from "./Icons";
+import { IBike, IClock, IMap, IPeople, IPin, IRoute, IStation, IWalk } from "./Icons";
 import { BC, fill, fmt } from "@/lib/content";
 
 const STILL_AFTER_MS = 6000;
 const CH_VIDEO = 3, CH_TRAIN = 4;
 
 export default function Story() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const c = t.city;
   const root = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null), mapEl = useRef<HTMLDivElement>(null);
   const globeLayer = useRef<HTMLDivElement>(null), mapLayer = useRef<HTMLDivElement>(null), videoLayer = useRef<HTMLDivElement>(null);
@@ -129,8 +128,7 @@ export default function Story() {
     }
   });
 
-  const L = BC.line, A = BC.access_gap, F = facts;
-  const opened = new Date(L.opened + "T12:00:00Z").toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const L = BC.line, F = facts, S = t.simple;
   const walkMin = F ? Math.round(F.walkMin) : 36;
   const setHud = (k: string) => (el: HTMLElement | null) => { hud.current[k] = el; };
 
@@ -177,114 +175,42 @@ export default function Story() {
             <h1 className="hero-h1"><span>{t.hero.h1a}</span> <em>{t.hero.h1b}</em></h1>
             <p className="lede">{t.hero.lede}</p>
             <p className="hero-hint"><span className="hint-dot" />{t.hero.hint}</p>
-            <p className="hero-cap">{t.hero.cap}</p>
           </div>
           <div className="scroll-cue" aria-hidden="true"><span /></div>
         </div>
-
-        <div className="ch" data-ch>
-          <div className="ch-in card-f">
-            <p className="kicker"><i className="kic"><IMap size={16} /></i>{t.egypt.kicker}</p>
-            <h2 className="ch-h">{t.egypt.h}</h2>
-            <p>{fill(t.egypt.p, { opened, hours: lang === "ar" ? "6 صباحًا إلى 6 مساءً" : L.hours })}</p>
-            <dl className="ch-stats">
-              <div><dt><IStation size={15} />{t.egypt.stations}</dt><dd>{L.stations}</dd></div>
-              <div><dt><IPeople size={15} />{t.egypt.capacity}</dt><dd>{fmt(L.capacity_per_day)}</dd></div>
-              <div><dt><IPeople size={15} />{t.egypt.riders}</dt><dd className="amber">~{fmt(L.riders_per_day)}</dd></div>
-              <div><dt><IChart size={15} />{t.egypt.used}</dt><dd className="teal">{L.utilization_pct}%</dd></div>
-            </dl>
-            <p className="src"><Label text={L.label} /> {t.source}: {L.source}</p>
-          </div>
-        </div>
-
-        <div className="ch ch-tall" data-ch>
-          <div className="ch-in card-f">
-            <p className="kicker"><i className="kic"><IRoute size={16} /></i>{t.cairo.kicker}</p>
-            <h2 className="ch-h">{t.cairo.h}</h2>
-            <p>{fill(t.cairo.p, { units: fmt(A.r3_units), residents: fmt(A.r3_residents), walk: A.r3_walk_to_station_min, auc: fmt(A.auc_students), giu: fmt(A.giu_students) })}</p>
-            <p className="src"><Label text={A.label} /> {lang === "ar" ? "دراسة جدوى الفريق" : "Team business case"}</p>
-          </div>
-        </div>
-
+        <Card k={S.egypt.k} icon={<IMap size={16} />} h={fill(S.egypt.h, { util: L.utilization_pct })} s={fill(S.egypt.s, { riders: fmt(L.riders_per_day), cap: fmt(L.capacity_per_day) })} />
+        <Card tall k={S.line.k} icon={<IRoute size={16} />} h={S.line.h} s={S.line.s} />
         <div className="ch ch-video" data-ch><div className="ch-in" /></div>
-
-        <div className="ch" data-ch>
-          <div className="ch-in card-f">
-            <p className="kicker"><i className="kic"><IStation size={16} /></i>{c.c0k}</p>
-            <h2 className="ch-h">{c.c0h}</h2>
-            <p>{c.c0p}</p>
-            <p className="src"><Label text="OBSERVED" /> OpenStreetMap · GlobalBuildingAtlas · Esri</p>
-          </div>
-        </div>
-
-        <div className="ch ch-tall" data-ch>
-          <div className="ch-in card-f">
-            <p className="kicker"><i className="kic"><IClock size={16} /></i>{c.c1k}</p>
-            <h2 className="ch-h">{fill(c.c1h, { min: walkMin })}</h2>
-            <p>{fill(c.c1p, { m: F ? fmt(F.walkM) : "2,908", min: walkMin })}</p>
-            <figure className="bubble">
-              <Avatar size={46} />
-              <div>
-                <blockquote>{fill(c.quote, { walk: walkMin, bike: F ? Math.round(F.bikeMin) : 12 })}</blockquote>
-                <figcaption><b>{c.persona}</b> · <Label text="ILLUSTRATIVE" title={c.personaTag} /> {c.personaTag}</figcaption>
-              </div>
-            </figure>
-            <p className="muted small">{fill(c.c1b, { bike: F ? fmt(F.bikeMin, 1) : "11.6" })}</p>
-            <p className="src"><Label text="DERIVED" /> OSM walk graph · demo_routes</p>
-          </div>
-        </div>
-
-        <div className="ch ch-xtall" data-ch>
-          <div className="ch-in card-f">
-            <p className="kicker"><i className="kic"><IWalk size={16} /></i>{c.c2k}</p>
-            <h2 className="ch-h">{c.c2h}</h2>
-            <p>{fill(c.c2p, { area: F ? fmt(F.isoArea15, 2) : "…", share: F ? fmt(F.isoShare) : "…" })}</p>
-            <ul className="legend">
-              <li><i className="lg-circle" />{c.c2l[0]}</li>
-              <li><i className="lg-hatch" />{lang === "ar" ? "لا يصلها أحد سيرًا" : "not reachable on foot"}</li>
-              {[5, 10, 15, 25].map((m, i) => <li key={m}><i className="lg-iso" data-b={m} />{c.c2l[i + 1]}</li>)}
-            </ul>
-            <p className="src"><Label text="DERIVED" /> isochrones_monorail_east {lang === "ar" ? "(حواف منعّمة للعرض)" : "(edges smoothed for display)"}</p>
-          </div>
-        </div>
-
-        <div className="ch ch-tall" data-ch>
-          <div className="ch-in card-f">
-            <p className="kicker"><i className="kic"><IPeople size={16} /></i>{c.c3k}</p>
-            <h2 className="ch-h">{c.c3h}</h2>
-            <p>{fill(c.c3p, { cells: F ? fmt(F.cells) : "…" })}</p>
-            <div className="pillar-key" aria-hidden="true"><i style={{ height: 10 }} /><i style={{ height: 22 }} /><i style={{ height: 38 }} /><span>{c.c3l}</span></div>
-            <p className="src"><Label text="DERIVED" /> WorldPop · census · TfC survey</p>
-            <a className="gis-link" href="/map/"><IMap size={16} />{c.mapBtn} <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-
-        <div className="ch ch-tall" data-ch>
-          <div className="ch-in card-f">
-            <p className="kicker"><i className="kic"><IBike size={16} /></i>{c.c4k}</p>
-            <h2 className="ch-h">{fill(c.c4h, { line: F ? fmt(F.cbdLineB) : "…", bikeKm: F ? fmt(F.cbdBikeB / 1000, 1) : "…" })}</h2>
-            <div className="three-len">
-              <div><i className="tl-line" /><span>{c.c4l[0]}</span><b>{F ? fmt(F.cbdLineB) : "…"} m</b></div>
-              <div><i className="tl-walk" /><span>{c.c4l[1]}</span><b>{F ? fmt(F.cbdWalkB) : "…"} m</b></div>
-              <div><i className="tl-bike" /><span>{c.c4l[2]}</span><b>{F ? fmt(F.cbdBikeB) : "…"} m</b></div>
-            </div>
-            <p>{fill(c.c4p, { line: F ? fmt(F.cbdLineB) : "…", walk: F ? fmt(F.cbdWalkB) : "…", bike: F ? fmt(F.cbdBikeB) : "…" })}</p>
-            <p className="src"><Label text="DERIVED" /> {c.c4n}</p>
-          </div>
-        </div>
-
-        <div className="ch ch-tall" data-ch>
-          <div className="ch-in card-f">
-            <p className="kicker"><i className="kic"><IPin size={16} /></i>{c.c5k}</p>
-            <h2 className="ch-h">{c.c5h}</h2>
-            <p>{c.c5p}</p>
+        <Card k={S.train.k} icon={<IStation size={16} />} h={S.train.h} s={S.train.s} />
+        <Card tall k={S.walk.k} icon={<IClock size={16} />} h={fill(S.walk.h, { min: walkMin })} s={fill(S.walk.s, { bike: F ? Math.round(F.bikeMin) : 12 })} />
+        <Card xtall k={S.catch.k} icon={<IWalk size={16} />} h={S.catch.h} s={fill(S.catch.s, { share: F ? fmt(F.isoShare) : "30" })}>
+          <ul className="legend mini"><li><i className="lg-circle" />{S.catch.l[0]}</li><li><i className="lg-hatch" />{S.catch.l[1]}</li></ul>
+        </Card>
+        <Card tall k={S.demand.k} icon={<IPeople size={16} />} h={S.demand.h} s={S.demand.s} />
+        <Card tall k={S.streets.k} icon={<IBike size={16} />} h={fill(S.streets.h, { line: F ? fmt(F.cbdLineB) : "430", bikeKm: F ? fmt(F.cbdBikeB / 1000, 1) : "4.7" })} s={S.streets.s}>
+          <ul className="legend mini"><li><i className="lg-walk" />{S.streets.l[0]}</li><li><i className="lg-foot" />{S.streets.l[1]}</li><li><i className="lg-bike" />{S.streets.l[2]}</li></ul>
+        </Card>
+        <Card tall k={S.points.k} icon={<IPin size={16} />} h={S.points.h} s={S.points.s}>
+          <div className="pts-row">
             <div className="pts-count"><b ref={setHud("count")}>44</b><span>/ 44</span></div>
-            <ul className="legend"><li><i className="lg-gold" />{c.c5g}</li><li><i className="lg-dim" />{c.c5o}</li></ul>
-            <a className="btn btn-primary" href="/map/"><span>{c.mapBtn}</span><i aria-hidden="true">→</i></a>
-            <p className="src"><Label text="DERIVED" /> railhop_points.geojson</p>
+            <a className="gis-link" href="/map/"><IMap size={16} />{t.simple.app.gis} <span aria-hidden="true">→</span></a>
           </div>
-        </div>
+        </Card>
       </div>
     </section>
+  );
+}
+
+/** A story card: kicker, a big headline, one short sentence (and at most a tiny legend). */
+function Card({ k, icon, h, s, tall, xtall, children }: { k: string; icon: React.ReactNode; h: string; s: string; tall?: boolean; xtall?: boolean; children?: React.ReactNode }) {
+  return (
+    <div className={`ch${tall ? " ch-tall" : ""}${xtall ? " ch-xtall" : ""}`} data-ch>
+      <div className="ch-in card-f card-s">
+        <p className="kicker"><i className="kic">{icon}</i>{k}</p>
+        <h2 className="ch-h">{h}</h2>
+        <p className="one">{s}</p>
+        {children}
+      </div>
+    </div>
   );
 }

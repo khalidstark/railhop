@@ -12,8 +12,7 @@ const targets = [
   ["01-hero", ".story [data-ch]", 0], ["02-egypt", ".story [data-ch]", 1], ["03-line", ".story [data-ch]", 2], ["04-film", ".story [data-ch]", 3],
   ["05-train", ".story [data-ch]", 4], ["06-walk", ".story [data-ch]", 5], ["07-catchment", ".story [data-ch]", 6], ["08-demand", ".story [data-ch]", 7],
   ["09-streets", ".story [data-ch]", 8], ["10-points", ".story [data-ch]", 9],
-  ["11-solution-1", ".sol-step", 0], ["12-solution-2", ".sol-step", 1], ["13-solution-3", ".sol-step", 2], ["14-app", ".appdemo", -2], ["15-business", ".business", -2],
-  ["16-business-2", ".opt-grid", -2], ["16b-business-3", ".opt-how", -1], ["16c-blocks", ".blocks-h", -2], ["17-rollout", ".rollout", -1], ["18-cta", ".cta", -2],
+  ["11-solution-1", ".sol-step", 0], ["12-solution-2", ".sol-step", 1], ["13-solution-3", ".sol-step", 2], ["14-app", ".app2", -1], ["15-business-1", ".bz-1", -1], ["16-business-2", ".bz-2", -1], ["17-business-3", ".bz-3", -1], ["18-cta", ".cta", -2],
 ];
 const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 for (const [name, sel, i] of targets) {

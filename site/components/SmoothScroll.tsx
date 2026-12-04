@@ -26,7 +26,8 @@ export default function SmoothScroll() {
     document.querySelectorAll<HTMLVideoElement>("video[autoplay][loop]").forEach((v) => films.observe(v));
     if (reducedMotion()) return () => films.disconnect();
     gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true, anchors: { offset: 0 } });
+    const video = /[?&]video=1/.test(location.search);
+    const lenis = new Lenis({ lerp: video ? 0.05 : 0.085, wheelMultiplier: video ? 0.6 : 0.9, smoothWheel: true, anchors: { offset: 0 } });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);

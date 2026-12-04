@@ -16,6 +16,8 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     const params = new URLSearchParams(location.search);
     // ?clean=1 hides the text and chrome (used to render the fallback stills from the live stages).
     if (params.get("clean") === "1") document.documentElement.classList.add("clean");
+    // ?video=1: for screen recording (no nav, attributions or badges; slower scroll pacing).
+    if (params.get("video") === "1") document.documentElement.classList.add("video");
     const q = params.get("lang");
     const l = (q || saved) === "ar" ? "ar" : "en";
     if (l !== "en") setLang(l); // eslint-disable-line react-hooks/set-state-in-effect

@@ -1,134 +1,123 @@
 "use client";
 
-// Chapter 7: the business model. Every figure is read from the business case file and shown
-// with that file's label.
+// Chapter 7: the business, in three screens: averages → real map → the optimised pilot; the
+// pilot on the line; how it grows. Figures come from the business case and the optimiser output
+// (labels kept, small). The full detail sits in a collapsed "Details" block at the end.
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "./Lang";
-import { Label } from "./Label";
-import Optimiser from "./Optimiser";
-import { IBike, IChart, ICoin, IPeople, IShield, IStation, IRoute } from "./Icons";
-import { BC, fill, fmt } from "@/lib/content";
+import BusinessDetails from "./BusinessDetails";
+import { IArrow, IBike, ICoin, IPeople, IPin, IStar } from "./Icons";
+import { BC, OPT, OPT_STATIONS, STATIONS_ORDER, fill, fmt } from "@/lib/content";
 
-type Scen = "Low" | "Base" | "High";
-const SCEN: Scen[] = ["Low", "Base", "High"];
-
-function Count({ v, dec = 0, sign = false }: { v: number; dec?: number; sign?: boolean }) {
-  const txt = (sign ? (v < 0 ? "−" : v > 0 ? "+" : "") : v < 0 ? "−" : "") + fmt(Math.abs(v), dec);
-  return <span data-count={v} data-dec={dec} data-sign={sign ? "1" : "0"}>{txt}</span>;
+function Money({ v }: { v: number }) {
+  return <span data-count={v} data-sign="1">{(v < 0 ? "−" : "+") + fmt(Math.abs(v))}</span>;
 }
 
 export default function Business() {
   const { t, lang } = useLang();
-  const b = t.biz;
-  const F = BC.fare, U = BC.unit_economics, D = BC.demand, M = BC.financials_monthly_egp;
-  const [km, setKm] = useState(2);
-  const fare = F.first_km_egp + F.per_km_after_egp * Math.max(0, km - 1);
-  const base = D.scenarios.find((s) => s.name === "Base")!;
-  const rides = [
-    { k: b.ridesBE, v: U.bike.breakeven_rides_day, c: "amber", l: U.label },
-    { k: b.ridesBase, v: base.trips_per_vehicle_day, c: "teal", l: D.label },
-    { k: b.ridesNacto, v: D.nacto_benchmark.station_bike, c: "sky", l: `SOURCED · ${D.nacto_benchmark.source}` },
-  ];
-  const maxR = Math.max(...rides.map((r) => r.v));
-  const plMax = Math.max(...SCEN.flatMap((s) => [Math.abs(M.full_network[s]), Math.abs(M.bikes_only[s])]));
+  const b = t.simple.biz;
+  const C = OPT.runs.Base.C_optimised_pilot, B = OPT.runs.Base.B_real_map_44_points, U = BC.university;
+  const vals = [BC.financials_monthly_egp.bikes_only.Base, B.net_month, C.net_month];
+  const labels = [BC.financials_monthly_egp.label, "MODEL OUTPUT", "MODEL OUTPUT"];
+  const bikes = Object.fromEntries(OPT_STATIONS.filter((r) => r.scenario === "Base" && r.open_in_pilot === 1).map((r) => [r.station_id, r.bikes_A + r.bikes_B]));
+  const payback = Math.round(C.capex / C.net_month);
+  const [open, setOpen] = useState(false);
 
   return (
     <section className="business light" id="business">
-      <header className="sec-head" data-reveal>
-        <p className="kicker">{b.kicker}</p>
-        <h2 className="sec-h">{b.opt.h}</h2>
-        <p className="sec-p">{b.opt.p} {b.p}</p>
-      </header>
-
-      <Optimiser />
-
-      <h3 className="blocks-h">{lang === "ar" ? "اللبنات الأساسية (دراسة جدوى الفريق)" : "The building blocks (team business case)"}</h3>
-
-      <div className="biz-grid" data-reveal="stagger">
-        {/* Fare */}
-        <article className="card c-fare">
-          <header><h3><i className="kic"><ICoin size={18} /></i>{b.fare}</h3><Label text={F.label} /></header>
-          <p className="formula">{fill(b.fareF, { first: F.first_km_egp, per: F.per_km_after_egp })}</p>
-          <div className="fare-out"><span>{fill(b.fareEx, { km: fmt(km, km % 1 ? 1 : 0) })}</span><b>{fmt(fare, 1)}</b><small>{b.egp}</small></div>
-          <input type="range" min={1} max={6} step={0.5} value={km} onChange={(e) => setKm(+e.target.value)} aria-label={b.km} />
-          <div className="range-ticks"><span>1 {b.km}</span><span>6 {b.km}</span></div>
-          <p className="muted small">{fill(b.fareRef, { ref: F.reference_study_avg_egp })}</p>
-        </article>
-
-        {/* One bike */}
-        <article className="card c-bike">
-          <header><h3><i className="kic"><IBike size={18} /></i>{b.bike}</h3><Label text={U.label} /></header>
-          <div className="big2">
-            <div><b><Count v={U.bike.monthly_cost_egp} /></b><span>{b.egp} · {b.bikeCost}</span></div>
-            <div><b className="amber"><Count v={U.bike.breakeven_rides_day} dec={1} /></b><span>{b.bikeBE}</span></div>
-          </div>
-          <p className="muted small" lang="en">{U.assumptions}</p>
-        </article>
-
-        {/* Rides per bike */}
-        <article className="card c-rides">
-          <header><h3><i className="kic"><IChart size={18} /></i>{b.ridesT}</h3></header>
-          <ul className="hbars">
-            {rides.map((r) => (
-              <li key={r.k}>
-                <div className="hb-top"><span>{r.k}</span><b>{fmt(r.v, 1)}</b></div>
-                <div className="hb-track"><i className={r.c} data-bar style={{ width: `${(r.v / maxR) * 100}%` }} /></div>
-                <Label text={r.l} />
-              </li>
-            ))}
-          </ul>
-        </article>
-
-        {/* Scenario P&L */}
-        <article className="card c-pl">
-          <header><h3><i className="kic"><IChart size={18} /></i>{b.pl}</h3><Label text={M.label} /></header>
-          <div className="pl-legend"><span><i className="sw-full" />{b.plFull}</span><span><i className="sw-bikes" />{b.plBikes}</span></div>
-          <div className="pl">
-            {SCEN.map((s) => (
-              <div className="pl-row" key={s}>
-                <span className="pl-s">{b.scen[s]}</span>
-                {([["full_network", "full"], ["bikes_only", "bikes"]] as const).map(([k, cls]) => {
-                  const v = M[k][s];
-                  return (
-                    <div className="pl-bar" key={k}>
-                      <div className="pl-axis" />
-                      <i className={`${cls} ${v < 0 ? "neg" : "pos"}`} data-bar style={{ width: `${(Math.abs(v) / plMax) * 50}%` }} />
-                      <em className={v < 0 ? "neg" : "pos"}>{v < 0 ? "−" : "+"}{fmt(Math.abs(v))}</em>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-          <p className="muted small">{b.perMonth}</p>
-        </article>
-
-      </div>
-
-      {/* Rollout */}
-      <div className="rollout" data-reveal>
-        <h3 className="row-h"><i className="kic"><IRoute size={18} /></i>{b.rollout}</h3>
-        <ol className="phases">
-          {BC.rollout.map((r) => {
-            const cap = typeof r.capex_egp === "string" ? b.capexOwner : Array.isArray(r.capex_egp) ? `${fmt(r.capex_egp[0])}–${fmt(r.capex_egp[1])} EGP` : r.capex_egp === 0 ? "0 EGP" : `${fmt(r.capex_egp)} EGP`;
-            return (
-              <li key={r.phase}>
-                <span className="ph-n">{r.phase}</span>
-                <b lang="en">{r.name}</b>
-                <p lang="en">{r.what}</p>
-                <dl><dt>{b.capex}</dt><dd>{cap}</dd><dt>{b.gate}</dt><dd lang="en">{r.gate}</dd></dl>
-              </li>
-            );
-          })}
+      {/* 1 · averages → real map → pilot */}
+      <div className="bz bz-1">
+        <p className="kicker" data-reveal>{b.k}</p>
+        <h2 className="sec-h bz-h" data-reveal>{b.h1}</h2>
+        <ol className="bz-steps" data-reveal="stagger">
+          {vals.map((v, i) => (
+            <li key={i} className={`bz-card${i === 2 ? " hero" : ""}${v < 0 ? " neg" : ""}`}>
+              <span className="bz-n">{i === 2 ? <IStar size={16} /> : i + 1}</span>
+              <b className="bz-v"><Money v={v} /></b>
+              <span className="bz-u">{b.unit}</span>
+              <p>{b.steps[i]}</p>
+              <small className="bz-l">{labels[i]}</small>
+              {i < 2 && <i className="bz-arrow" aria-hidden="true"><IArrow size={22} /></i>}
+            </li>
+          ))}
         </ol>
-        <p className="src"><Label text="PLAN" /> {lang === "ar" ? "دراسة جدوى الفريق" : "Team business case"}</p>
       </div>
 
-      <div className="riskgrid" data-reveal="stagger">
-        <article className="card"><h3><i className="kic"><IShield size={18} /></i>{b.risks}</h3><ul className="ticks warn">{BC.risks.map((r) => <li key={r} lang="en">{r}</li>)}</ul></article>
-        <article className="card"><h3><i className="kic"><IChart size={18} /></i>{b.kpis}</h3><ul className="ticks">{BC.kpis.map((r) => <li key={r} lang="en">{r}</li>)}</ul></article>
+      {/* 2 · the pilot on the line */}
+      <div className="bz bz-2">
+        <h2 className="sec-h bz-h" data-reveal>{b.h2}</h2>
+        <p className="sec-p" data-reveal>{b.s2}</p>
+        <PilotLine bikes={bikes} lang={lang} more={b.more} />
+        <dl className="bz-stats" data-reveal="stagger">
+          <div><dd><span data-count={C.points}>{C.points}</span></dd><dt>{b.stats[0]}</dt></div>
+          <div><dd><span data-count={C.bikes}>{C.bikes}</span></dd><dt>{b.stats[1]}</dt></div>
+          <div><dd>{fmt(C.capex / 1000)}k</dd><dt>{b.stats[2]}</dt></div>
+          <div><dd>{b.year}</dd><dt>{b.stats[3]} ({payback} {lang === "ar" ? "شهرًا" : "months"})</dt></div>
+        </dl>
+        <p className="bz-foot">MODEL OUTPUT · {b.label}</p>
       </div>
+
+      {/* 3 · how it grows */}
+      <div className="bz bz-3">
+        <h2 className="sec-h bz-h" data-reveal>{b.h3}</h2>
+        <ol className="grow" data-reveal="stagger">
+          {b.grow.map((g, i) => (
+            <li key={i}>
+              <span className="gi">{[<IPeople key="p" size={26} />, <IPin key="i" size={26} />, <IBike key="b" size={26} />, <ICoin key="c" size={26} />][i]}</span>
+              <span className="gn">{i}</span>
+              <b>{g}</b>
+              <span>{b.growS[i]}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="bz-uni" data-reveal>{fill(b.uni, { n: U.subscribers_to_close_gap, pass: U.pass_egp_month })} <small>{U.label}</small></p>
+      </div>
+
+      <details className="bz-details" onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>
+        <summary>{b.details}</summary>
+        {open && <BusinessDetails />}
+      </details>
     </section>
+  );
+}
+
+/** The west end of the line (stations 1–10) with the six pilot stations in gold and their bikes. */
+function PilotLine({ bikes, lang, more }: { bikes: Record<string, number>; lang: string; more: string }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setOn(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(ref.current!);
+    return () => io.disconnect();
+  }, []);
+  const st = STATIONS_ORDER.slice(0, 9);
+  const W = 1400, x0 = 90, x1 = 1170;
+  const pos = (i: number) => { const x = x0 + ((x1 - x0) * i) / (st.length - 1); return { x, y: 190 + Math.sin((i / (st.length - 1)) * Math.PI * 1.3) * 26 }; };
+  let k = 0;
+  return (
+    <svg ref={ref} className={`pilot-line${on ? " on" : ""}`} viewBox={`0 0 ${W} 360`} role="img" aria-label="The six pilot stations on the East Nile Monorail">
+      <path d={st.map((_, i) => { const p = pos(i); return `${i ? "L" : "M"}${p.x} ${p.y}`; }).join(" ")} className="pl-track" />
+      <path d={`M${pos(st.length - 1).x} ${pos(st.length - 1).y} L${W - 30} ${pos(st.length - 1).y - 6}`} className="pl-more" />
+      <text x={W - 34} y={pos(st.length - 1).y + 34} textAnchor="end" className="pl-more-t">{more} →</text>
+      {st.map((s, i) => {
+        const p = pos(i), n = bikes[s.id];
+        if (!n) return <circle key={s.id} cx={p.x} cy={p.y} r="8" className="pl-dot" />;
+        const up = k++ % 2 === 0, d = (k - 1) * 0.12;
+        const ty = up ? p.y - 64 : p.y + 64;
+        return (
+          <g key={s.id} className="pl-pilot" style={{ animationDelay: `${d}s` }}>
+            <circle cx={p.x} cy={p.y} r="22" className="pl-ring" />
+            <circle cx={p.x} cy={p.y} r="13" className="pl-gold" />
+            <g transform={`translate(${p.x} ${ty})`}>
+              <rect x="-38" y="-20" width="76" height="40" rx="20" className="pl-bub" />
+              <g transform="translate(-14 1) scale(.82)" className="pl-bike"><circle cx="-7" cy="3" r="5" /><circle cx="7" cy="3" r="5" /><path d="M-7 3 -2 -5h7l2 8M-2 -5 2 3h-9" /></g>
+              <text x="14" y="7" textAnchor="middle" className="pl-n">{n}</text>
+            </g>
+            <text x={p.x} y={up ? p.y + 46 : p.y - 36} textAnchor="middle" className="pl-name">{lang === "ar" ? s.ar : s.name}</text>
+          </g>
+        );
+      })}
+    </svg>
   );
 }

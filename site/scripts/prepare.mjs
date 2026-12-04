@@ -22,6 +22,8 @@ copyFileSync(join(repo, "shared/data/pilot_optimisation.json"), join(root, "gene
   const pts = JSON.parse(readFileSync(join(repo, "shared/data/railhop_points.geojson"), "utf8"));
   const ar = Object.fromEntries(pts.features.map((f) => [f.properties.station_id, f.properties.station_ar]));
   writeFileSync(join(root, "generated/station_names_ar.json"), JSON.stringify(ar));
+  const order = [...new Map(pts.features.map((f) => [f.properties.station_id, { id: f.properties.station_id, name: f.properties.station, ar: f.properties.station_ar, no: f.properties.station_no }])).values()].sort((a, b) => a.no - b.no);
+  writeFileSync(join(root, "generated/stations_order.json"), JSON.stringify(order));
 }
 
 // 2. Building tiles (GlobalBuildingAtlas, East-monorail corridor)

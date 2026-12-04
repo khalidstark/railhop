@@ -9,7 +9,6 @@ import type { BikeScene } from "@/lib/bikes";
 import { webglOk } from "@/lib/motion";
 import { useChapters } from "./useChapters";
 import { useLang } from "./Lang";
-import { Label } from "./Label";
 import { BC, fill } from "@/lib/content";
 
 export default function Solution() {
@@ -46,7 +45,6 @@ export default function Solution() {
 
   const N = BC.network, O = BC.owners;
   const vars = { bpp: N.bikes_per_point, points: N.points, bikes: N.bikes, share: O.cash_share_of_net_ride_revenue_pct, gate: O.add_owners_above_rides_per_vehicle_day };
-  const labels = [N.label, O.label, "SIMULATED"];
   return (
     <section className="solution light" id="solution" ref={root} data-mode="loading">
       <header className="sec-head" data-reveal>
@@ -69,8 +67,7 @@ export default function Solution() {
                   {i === 0 ? <SceneBikes labels={t.solution.scenes.bikes} /> : i === 1 ? <SceneOwners labels={t.solution.scenes.owners} /> : <SceneHop labels={t.solution.scenes.hop} />}
                 </div>
                 <h3><i className="kic">{i === 0 ? <IBike size={18} /> : i === 1 ? <ICoin size={18} /> : <IStar size={18} />}</i>{s.t}<span className="sol-n">0{i + 1}</span></h3>
-                <p>{fill(s.p, vars)}</p>
-                <p className="src"><Label text={labels[i]} />{i === 2 ? ` ${t.solution.sim}` : ""}</p>
+                <p className="one">{fill(t.simple.sol[i], vars)}</p>
               </div>
             </li>
           ))}
