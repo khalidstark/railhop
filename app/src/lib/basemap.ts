@@ -51,6 +51,9 @@ export function addBaseLayers(map: MLMap, data: AppData) {
   if (map.getLayer('building')) map.setLayoutProperty('building', 'visibility', 'none');
   // Road-shield layers filter on a numeric field that is null for most Cairo roads (console noise); not needed here.
   for (const l of map.getStyle().layers) if (/shield/.test(l.id)) map.removeLayer(l.id);
+  // Lighter, cleaner map: fewer labels (keep towns, cities and major roads)
+  for (const id of ['highway-name-path', 'highway-name-minor', 'label_other', 'label_village', 'label_state', 'waterway_line_label', 'water_name_point_label', 'water_name_line_label', 'airport', 'label_country_1', 'label_country_2', 'label_country_3', 'aeroway-taxiway', 'aeroway-runway', 'aeroway-runway-casing', 'boundary_3', 'boundary_disputed'])
+    if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'none');
   map.addSource('rh-buildings', {
     type: 'vector',
     tiles: [`${origin}${import.meta.env.BASE_URL}tiles/buildings/{z}/{x}/{y}.pbf`],

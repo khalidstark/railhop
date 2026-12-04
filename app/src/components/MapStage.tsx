@@ -14,7 +14,7 @@ import type { PointState } from '../sim/types';
 const BIKE_SVG =
   '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h2l3 11.5M5.5 17.5 9 9h7l-4 8.5"/></svg>';
 
-const pinColor = (s: PointState) => (s.status === 'empty' ? '#D64545' : s.status === 'full' ? '#4C85E8' : s.status === 'low' ? '#E59A2F' : '#16B8A6');
+const pinColor = (s: PointState) => (s.available === 0 ? '#9AA9B6' : '#16B8A6');
 
 const empty = { type: 'FeatureCollection' as const, features: [] as GeoJSON.Feature[] };
 const line = (coords: LngLat[], props: Record<string, unknown> = {}): GeoJSON.Feature => ({ type: 'Feature', properties: props, geometry: { type: 'LineString', coordinates: coords } });
@@ -38,6 +38,7 @@ export function MapStage() {
   const snap = useSim(1000);
   const nav = useNavigate();
   const lastSceneKey = useRef('');
+  const rideCam = useRef<{ padding: maplibregl.PaddingOptions } | null>(null);
 
   // init
   useEffect(() => {
@@ -109,7 +110,7 @@ export function MapStage() {
       rec.el.style.display = '';
       if (rec.last !== key) {
         const changed = rec.last && rec.last.split('|')[0] !== String(st.available);
-        rec.el.innerHTML = `<div class="rh-pin ${small ? 'small' : ''} ${sel ? 'sel' : ''} ${changed ? 'rh-flash' : ''}" style="--pin:${pinColor(st)}"><span class="dot">${BIKE_SVG}</span><span class="n tnum">${st.available}</span></div>`;
+        rec.el.innerHTML = `<div class="rh-pin ${small ? 'small' : ''} ${sel ? 'sel' : ''} ${changed ? 'rh-flash' : ''} ${p.id === CBD_ID ? 'rh-pulse' : ''}" style="--pin:${pinColor(st)}"><span class="dot">${BIKE_SVG}</span><span class="n tnum">${st.available}</span></div>`;
         rec.el.setAttribute('aria-label', `${p.station} ${p.kind}: ${st.available} bikes available (simulated)`);
         rec.el.style.zIndex = sel ? '5' : p.id === CBD_ID || p.id === GIU_ID ? '3' : '1';
         rec.last = key;
@@ -163,7 +164,10 @@ export function MapStage() {
       routes.setData(empty);
       closure.setData(empty);
       progress.setData(empty);
-      if (first) map.fitBounds([[31.31, 29.99], [31.78, 30.075]], { padding: pad(130, 0.42, 20), pitch: 0, bearing: 0, duration: dur });
+      if (first) {
+        const b = bbox([...d.routes['CBD-GIU-bike'].coords, d.pointById[CBD_ID].lngLat, d.pointById[GIU_ID].lngLat]);
+        map.fitBounds(b, { padding: pad(150, 0.46, 40), pitch: 50, bearing: -18, duration: dur, maxZoom: 15.4 });
+      }
     } else if (scene.kind === 'routes') {
       const opts = planCbdToGiu(d, snap);
       const feats: GeoJSON.Feature[] = [];
@@ -200,23 +204,56 @@ export function MapStage() {
       const trip = snap.trips.find((t) => t.id === scene.tripId);
       if (!trip) return;
       const r = d.routes[trip.routeId];
-      routes.setData({ type: 'FeatureCollection', features: [line(r.coords, { mode: 'bike', sel: false })] });
-      closure.setData(snap.conditions.closure ? { type: 'FeatureCollection', features: [line(d.routes['CBD-GIU-closure'].coords)] } : empty);
-      const pos = along(r.coords, r.cum, scene.progressM);
-      progress.setData({ type: 'FeatureCollection', features: [line(sliceTo(r.coords, r.cum, scene.progressM))] });
-      if (!bikeMarker.current) {
-        const el = document.createElement('div');
-        el.innerHTML = `<div style="width:38px;height:38px;border-radius:999px;background:#16B8A6;border:3px solid #fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(16,42,67,.35)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h2l3 11.5M5.5 17.5 9 9h7l-4 8.5"/></svg></div>`;
-        el.setAttribute('aria-label', 'Your bike (simulated position along the real route)');
-        bikeMarker.current = new maplibregl.Marker({ element: el }).setLngLat(pos.p).addTo(map);
-      } else bikeMarker.current.setLngLat(pos.p);
       if (first) {
-        map.easeTo({ center: pos.p, zoom: 16.2, pitch: 58, bearing: pos.bearing, duration: dur, padding: desk ? pad(0, 0, 0) : { top: 180, bottom: Math.round(H * 0.3), left: 0, right: 0 } });
-      } else if (!map.isMoving()) {
-        map.easeTo({ center: pos.p, bearing: pos.bearing, duration: reduced() ? 0 : 900, easing: (x) => x });
+        routes.setData({ type: 'FeatureCollection', features: [line(r.coords, { mode: 'bike', sel: false })] });
+        closure.setData(snap.conditions.closure ? { type: 'FeatureCollection', features: [line(d.routes['CBD-GIU-closure'].coords)] } : empty);
+        rideCam.current = { padding: desk ? pad(0, 0, 0) : { top: 200, bottom: Math.round(H * 0.28), left: 0, right: 0 } };
       }
     }
   }, [scene, snap, loaded]);
+
+  // Ride: smooth follow camera + bike marker driven every frame from the demo clock
+  const rideTripId = scene.kind === 'ride' ? scene.tripId : null;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !loaded || !rideTripId) return;
+    const trip = api.snapshot().trips.find((t) => t.id === rideTripId);
+    if (!trip) return;
+    const r = api.data.routes[trip.routeId];
+    const total = r.lengthM;
+    const progress = map.getSource('rh-progress') as GeoJSONSource;
+    const el = document.createElement('div');
+    el.innerHTML = `<div class="rh-ride-dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h2l3 11.5M5.5 17.5 9 9h7l-4 8.5"/></svg></div>`;
+    el.setAttribute('aria-label', 'Your bike');
+    const startPos = along(r.coords, r.cum, 0);
+    const marker = new maplibregl.Marker({ element: el }).setLngLat(startPos.p).addTo(map);
+    bikeMarker.current = marker;
+    let bearing = startPos.bearing;
+    let raf = 0;
+    let frame = 0;
+    const red = reduced();
+    map.jumpTo({ center: startPos.p, zoom: 16.4, pitch: 60, bearing, padding: rideCam.current?.padding });
+    const tick = () => {
+      const dist = Math.min(total, ((api.now() - trip.startedAt) / 1000) * (15 / 3.6));
+      // look a little ahead so the camera turns before the corner
+      const pos = along(r.coords, r.cum, dist);
+      const ahead = along(r.coords, r.cum, Math.min(total, dist + 60));
+      const target = dist < total - 5 ? ahead.bearing : bearing;
+      let diff = ((target - bearing + 540) % 360) - 180;
+      bearing = (bearing + diff * 0.04 + 360) % 360;
+      marker.setLngLat(pos.p);
+      if (!red && !map.isMoving()) map.jumpTo({ center: pos.p, bearing });
+      if (frame++ % 6 === 0) progress.setData({ type: 'FeatureCollection', features: [line(sliceTo(r.coords, r.cum, dist))] });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      marker.remove();
+      bikeMarker.current = null;
+      progress.setData(empty);
+    };
+  }, [rideTripId, loaded]);
 
   return (
     <div className="absolute inset-0" dir="ltr">

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
-import { motion } from 'motion/react';
+import { NavLink, useLocation, useNavigate, useOutlet } from 'react-router';
+import { AnimatePresence, motion } from 'motion/react';
 import { Bike, Home, Receipt, User, Wallet, Coins, Clock3, MonitorDot } from 'lucide-react';
 import { DemoBanner, LogoMark, Toast } from './ui';
 import { MapStage } from './MapStage';
@@ -8,6 +8,7 @@ import { CoachMarks } from './CoachMarks';
 import { fmtClock, useT } from '../i18n';
 import { useUI } from '../state/ui';
 import { useSim } from '../state/useSim';
+import { VIDEO } from '../state/modes';
 
 const MAIN_TABS = ['/', '/trips', '/wallet', '/profile', '/missions', '/owner'];
 
@@ -100,20 +101,32 @@ export function AppShell() {
   const loc = useLocation();
   const { lang } = useT();
   const showTabs = MAIN_TABS.includes(loc.pathname);
+  const outlet = useOutlet();
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
   return (
     <div className="flex h-full w-full flex-col bg-cloud">
-      <DemoBanner wide />
+      <DemoBanner />
       <div className="relative min-h-0 flex-1 overflow-hidden">
         <MapStage />
-        <Outlet />
+        <AnimatePresence mode="sync" initial={false}>
+          <motion.div
+            key={loc.pathname}
+            className="pointer-events-none absolute inset-0 z-10 [&>*]:pointer-events-auto"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {outlet}
+          </motion.div>
+        </AnimatePresence>
         <ActiveBanner />
         <TabBar phoneVisible={showTabs} />
         <Toast />
-        <CoachMarks />
+        {!VIDEO && <CoachMarks />}
       </div>
     </div>
   );

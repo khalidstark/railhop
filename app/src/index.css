@@ -248,3 +248,30 @@ html[lang='ar'] body {
 @media (min-width: 1280px) {
   .rh-back { inset-inline-start: 600px !important; }
 }
+
+/* ---------- redesign: pins, ride dot ---------- */
+.rh-pin { position: relative; padding: 4px 9px 4px 4px; font-size: 12px; border-width: 2.5px; }
+.rh-pin .dot { width: 20px; height: 20px; }
+.rh-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 3px solid var(--pin, #16b8a6);
+  animation: pin-pulse 2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes pin-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.rh-ride-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #16b8a6;
+  border: 3px solid #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 8px rgb(22 184 166 / 0.22), 0 8px 18px rgb(16 42 67 / 0.35);
+}

@@ -25,76 +25,48 @@ export function Wordmark({ dark = false, size = 'md' }: { dark?: boolean; size?:
   );
 }
 
+/** Slim top bar with one subtle "Demo" pill. */
 export function DemoBanner({ wide = false }: { wide?: boolean }) {
   const { t } = useT();
   return (
-    <div role="status" className="relative z-40 flex h-7 shrink-0 items-center justify-center gap-2 bg-amber px-3 text-[11px] font-bold tracking-wide text-navy" data-testid="demo-banner">
-      <span className="relative inline-block h-2 w-2 rounded-full bg-navy" />
-      <span>{t('demo.banner')}</span>
-      {wide && <span className="hidden font-medium opacity-80 sm:inline">· {t('demo.bannerSub')}</span>}
+    <div role="status" className="relative z-40 flex h-6 shrink-0 items-center justify-center bg-navy" data-testid="demo-banner">
+      <span className="inline-flex h-[18px] items-center gap-1.5 rounded-full bg-white/10 px-2.5 text-[10.5px] font-semibold tracking-wide text-white/80">
+        <span className="h-1.5 w-1.5 rounded-full bg-amber" />
+        {wide ? t('demo.dataNote') : t('demo.pill')}
+      </span>
     </div>
   );
 }
 
-const KIND_STYLE: Record<string, string> = {
-  OBSERVED: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
-  DERIVED: 'bg-sky-50 text-[#1f4fa8] ring-sky-200',
-  ESTIMATED: 'bg-indigo-50 text-indigo-800 ring-indigo-200',
-  SIMULATED: 'bg-amber-50 text-[#8a5300] ring-amber-200',
-  UNKNOWN: 'bg-slate-100 text-slate-700 ring-slate-300',
-  ASSUMPTION: 'bg-violet-50 text-violet-800 ring-violet-200',
-};
+export function DataTag(_props: { kind: string; note?: string; dark?: boolean }) {
+  return null;
+}
 
-/** A small chip naming where a number comes from (data_kind). Tap for an explanation. */
-export function DataTag({ kind, note, dark = false }: { kind: string; note?: string; dark?: boolean }) {
-  const { t } = useT();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLSpanElement>(null);
+/** Number that counts up when it changes. */
+export function CountUp({ value, digits = 0, format, from }: { value: number; digits?: number; format?: (n: number) => string; from?: number }) {
+  const [shown, setShown] = useState(from ?? value);
+  const prev = useRef(from ?? value);
   useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    const from = prev.current;
+    prev.current = value;
+    if (from === value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(value);
+      return;
+    }
+    const t0 = performance.now();
+    const dur = 700;
+    let raf = 0;
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      setShown(from + (value - from) * e);
+      if (k < 1) raf = requestAnimationFrame(step);
     };
-    window.addEventListener('pointerdown', close);
-    return () => window.removeEventListener('pointerdown', close);
-  }, [open]);
-  return (
-    <span ref={ref} className="relative inline-flex">
-      <span
-        role="button"
-        tabIndex={0}
-        onClick={(e) => {
-          e.stopPropagation();
-          setOpen((o) => !o);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            e.stopPropagation();
-            setOpen((o) => !o);
-          }
-        }}
-        className={`inline-flex h-[18px] cursor-help items-center rounded-[5px] px-1.5 text-[9.5px] font-bold uppercase tracking-wider ring-1 ring-inset ${dark ? 'bg-white/10 text-white/85 ring-white/20' : KIND_STYLE[kind] ?? KIND_STYLE.UNKNOWN}`}
-        aria-label={`${kind}: ${t(`dk.${kind}`)}`}
-        dir="ltr"
-      >
-        {kind}
-      </span>
-      <AnimatePresence>
-        {open && (
-          <motion.span
-            initial={{ opacity: 0, y: 4, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4 }}
-            className="absolute bottom-6 start-0 z-50 w-56 rounded-xl bg-navy p-3 text-start text-[11.5px] font-medium normal-case leading-snug tracking-normal text-white shadow-float"
-          >
-            <span className="block font-bold">{t(`dk.${kind}`)}</span>
-            {note && <span className="mt-1 block text-white/75">{note}</span>}
-          </motion.span>
-        )}
-      </AnimatePresence>
-    </span>
-  );
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  const n = Math.round(shown * 10 ** digits) / 10 ** digits;
+  return <>{format ? format(n) : n.toFixed(digits)}</>;
 }
 
 type BtnProps = {
@@ -171,12 +143,12 @@ export function Sheet({ children, className = '', maxH = '62%' }: { children: Re
       initial={{ y: 60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: 60, opacity: 0 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 38 }}
-      className={`rh-panel absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-[28px] bg-white shadow-sheet ${className}`}
+      transition={{ type: 'spring', stiffness: 360, damping: 36 }}
+      className={`rh-panel absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-[24px] bg-white shadow-sheet ${className}`}
       style={{ maxHeight: maxH }}
     >
       <div className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-line md:hidden" aria-hidden="true" />
-      <div className="scroll-y no-scrollbar min-h-0 flex-1 px-5 pb-5 pt-3">{children}</div>
+      <div className="scroll-y no-scrollbar min-h-0 flex-1 px-6 pb-6 pt-3 md:pt-6">{children}</div>
     </motion.section>
   );
 }
@@ -185,26 +157,26 @@ export function Sheet({ children, className = '', maxH = '62%' }: { children: Re
 export function Page({ title, children, back, action, testid }: { title: string; children: ReactNode; back?: string | true; action?: ReactNode; testid?: string }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: 18 }}
-      animate={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.22 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       className="rh-panel absolute inset-0 z-10 flex flex-col bg-cloud"
       data-testid={testid}
     >
-      <header className="flex items-center gap-3 px-5 pb-3 pt-4">
+      <header className="flex items-center gap-3 px-6 pb-4 pt-6">
         {back && <BackButton to={back === true ? undefined : back} />}
-        <h1 className="flex-1 text-[22px] font-extrabold tracking-tight text-navy">{title}</h1>
+        <h1 className="flex-1 text-[26px] font-extrabold tracking-tight text-navy">{title}</h1>
         {action}
       </header>
-      <div className="scroll-y no-scrollbar min-h-0 flex-1 px-5 pb-28 md:pb-8">{children}</div>
+      <div className="scroll-y no-scrollbar min-h-0 flex-1 px-6 pb-28 md:pb-8">{children}</div>
     </motion.div>
   );
 }
 
 export function Card({ children, className = '', onClick }: { children: ReactNode; className?: string; onClick?: () => void }) {
   return (
-    <div onClick={onClick} className={`rounded-3xl bg-white p-4 shadow-card ring-1 ring-line/70 ${onClick ? 'press cursor-pointer' : ''} ${className}`}>
+    <div onClick={onClick} className={`rounded-[20px] bg-white p-5 shadow-card ring-1 ring-line/60 ${onClick ? 'press cursor-pointer' : ''} ${className}`}>
       {children}
     </div>
   );

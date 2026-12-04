@@ -55,10 +55,20 @@ export function fmtClock(lang: Lang, seconds: number) {
   return lang === 'ar' ? str.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]) : str;
 }
 
-export function pointName(lang: Lang, p: { station: string; stationAr: string; kind: string }, short = false) {
-  const st = lang === 'ar' ? p.stationAr : p.station;
-  if (p.kind === 'demo_destination') return lang === 'ar' ? 'نقطة حرم GIU' : 'GIU campus point';
-  if (short) return st;
-  const suffix = p.kind === 'station' ? (lang === 'ar' ? 'نقطة المحطة' : 'station point') : lang === 'ar' ? 'نقطة الحي' : 'neighbourhood point';
-  return `${st} · ${suffix}`;
+const SHORT: Record<string, [string, string]> = {
+  S132: ['CBD', 'حي المال'],
+  S131: ['Al-Azhar', 'الأزهر'],
+  S126: ['AUC', 'الجامعة الأمريكية'],
+  S115: ['El Musheer', 'المشير'],
+  S117: ['One Ninety', 'وان ناينتي'],
+  S134: ['Government District', 'الحي الحكومي'],
+};
+
+/** Friendly point names: "CBD Station", "GIU Campus", "Al-Andalus · Neighbourhood". */
+export function pointName(lang: Lang, p: { station: string; stationAr: string; kind: string; stationId?: string }, short = false) {
+  if (p.kind === 'demo_destination') return lang === 'ar' ? 'حرم GIU' : 'GIU Campus';
+  const sh = p.stationId && SHORT[p.stationId] ? SHORT[p.stationId][lang === 'ar' ? 1 : 0] : lang === 'ar' ? p.stationAr : p.station;
+  if (p.kind === 'station') return lang === 'ar' ? `محطة ${sh}` : `${sh} Station`;
+  if (short) return sh;
+  return lang === 'ar' ? `${sh} · الحي` : `${sh} · Neighbourhood`;
 }

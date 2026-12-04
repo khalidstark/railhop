@@ -6,7 +6,8 @@ import { fmtTime, useT } from '../i18n';
 import { useUI } from '../state/ui';
 import { useSim } from '../state/useSim';
 import { STEPS } from '../components/CoachMarks';
-import { Btn, Card, DataTag, Page } from '../components/ui';
+import { Btn, Card, Page } from '../components/ui';
+import { DEBUG } from '../state/modes';
 
 type BIPEvent = Event & { prompt: () => Promise<void> };
 let deferred: BIPEvent | null = null;
@@ -117,31 +118,21 @@ export function Profile() {
         )}
       </div>
 
-      <Card className="mt-5">
-        <div className="flex items-center gap-2 text-[13px]">
-          <Clock className="h-4 w-4 text-muted" />
-          <span className="flex-1 text-navy">{t('prof.clock')}</span>
-          <span className="tnum font-semibold text-navy">{fmtTime(lang, s.now)}</span>
-          <span className="tnum text-[11px] text-muted">{api.rate()}×</span>
-        </div>
-        <div className="mt-2 flex items-center gap-2 text-[13px]">
-          <Database className="h-4 w-4 text-muted" />
-          <span className="flex-1 text-navy">{t('prof.storage')}</span>
-          <span className="font-semibold text-navy">{api.persistent ? 'IndexedDB' : 'In-memory'}</span>
-        </div>
-      </Card>
-
-      <h2 className="mb-2 mt-5 text-[12px] font-bold uppercase tracking-wider text-muted">{t('prof.labels')}</h2>
-      <Card>
-        {['OBSERVED', 'DERIVED', 'ESTIMATED', 'SIMULATED', 'UNKNOWN', 'ASSUMPTION'].map((k, i) => (
-          <div key={k} className={`flex items-center gap-3 py-2 ${i ? 'border-t border-line' : ''}`}>
-            <span className="w-24 shrink-0">
-              <DataTag kind={k} />
-            </span>
-            <span className="text-[12.5px] text-navy">{t(`dk.${k}`)}</span>
+      {DEBUG && (
+        <Card className="mt-5">
+          <div className="flex items-center gap-2 text-[13px]">
+            <Clock className="h-4 w-4 text-muted" />
+            <span className="flex-1 text-navy">{t('prof.clock')}</span>
+            <span className="tnum font-semibold text-navy">{fmtTime(lang, s.now)}</span>
+            <span className="tnum text-[11px] text-muted">{api.rate()}×</span>
           </div>
-        ))}
-      </Card>
+          <div className="mt-2 flex items-center gap-2 text-[13px]">
+            <Database className="h-4 w-4 text-muted" />
+            <span className="flex-1 text-navy">{t('prof.storage')}</span>
+            <span className="font-semibold text-navy">{api.persistent ? 'IndexedDB' : 'In-memory'}</span>
+          </div>
+        </Card>
+      )}
 
       <h2 className="mb-2 mt-5 text-[12px] font-bold uppercase tracking-wider text-muted">{t('prof.sources')}</h2>
       <Card className="text-[12.5px] leading-relaxed text-navy">

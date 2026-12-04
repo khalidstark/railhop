@@ -26,7 +26,18 @@ function Boot({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
-    api.ready().then(() => setReady(true)).catch((e) => setErr(String(e)));
+    api
+      .ready()
+      .then(async () => {
+        // ?video=1: clean recording mode — fresh demo data, rider mode, start on Home
+        if (new URLSearchParams(window.location.search).get('video') === '1') {
+          await api.reset();
+          useUI.setState({ onboarded: true, mode: 'rider', demo: { active: false, step: 0 } });
+          window.history.replaceState(null, '', `${import.meta.env.BASE_URL}`);
+        }
+        setReady(true);
+      })
+      .catch((e) => setErr(String(e)));
   }, []);
   if (err) return <div className="grid h-full place-items-center bg-navy p-8 text-center text-white">Could not load RAILHOP data. {err}</div>;
   if (!ready)
@@ -45,7 +56,8 @@ function Boot({ children }: { children: ReactNode }) {
 
 function Gate({ children }: { children: ReactNode }) {
   const onboarded = useUI((s) => s.onboarded);
-  const demo = new URLSearchParams(window.location.search).get('demo') === '1';
+  const q = new URLSearchParams(window.location.search);
+  const demo = q.get('demo') === '1' || q.get('video') === '1';
   if (!onboarded && !demo) return <Navigate to="/welcome" replace />;
   return <>{children}</>;
 }

@@ -56,7 +56,7 @@ export function Trips() {
                   <div className="flex items-center gap-3">
                     <CalendarClock className="h-5 w-5 text-muted" />
                     <div className="min-w-0 flex-1 text-[13.5px] font-semibold text-navy">
-                      <span dir="ltr">{b.id}</span> · {name(b.from)}
+                      {name(b.from)} → {name(b.to)}
                       <div className="tnum text-[12px] font-normal text-muted">{fmtDate(lang, b.confirmedAt)}</div>
                     </div>
                     <span className="text-[11.5px] font-bold text-muted">{t(`status.${b.status}`)}</span>

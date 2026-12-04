@@ -62,7 +62,7 @@ export function Wallet() {
           {s.ledger.map((l) => (
             <div key={l.id} className="mt-2 flex items-center gap-2 border-t border-line pt-2 text-[13px]">
               <Sparkles className="h-4 w-4 text-amber" />
-              <span className="flex-1 text-navy">{t('hop.mission', { id: l.reason.split(':')[1] })}</span>
+              <span className="flex-1 text-navy">{t('nav.missions')}</span>
               <span className="text-[11px] font-bold text-muted">{l.state === 'AVAILABLE' ? t('wallet.available') : t('wallet.pending')}</span>
               <span className="tnum font-bold text-success">+{fmtNum(lang, l.points)}</span>
             </div>
@@ -81,7 +81,7 @@ export function Wallet() {
             <span className={`grid h-9 w-9 place-items-center rounded-xl ${x.amountEgp > 0 ? 'bg-success/10 text-success' : 'bg-cloud text-navy'}`}>{x.amountEgp > 0 ? <ArrowDownLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}</span>
             <div className="min-w-0 flex-1">
               <div className="text-[13.5px] font-semibold text-navy">
-                {x.kind === 'topup' ? t('tx.topup') : t('tx.fare')} {x.ref && <span className="text-muted" dir="ltr">· {x.ref}</span>}
+                {x.kind === 'topup' ? t('tx.topup') : t('tx.fare')}
               </div>
               <div className="tnum text-[12px] text-muted">{fmtDate(lang, x.at)}</div>
             </div>

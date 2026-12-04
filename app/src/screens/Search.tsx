@@ -71,7 +71,7 @@ export function Search() {
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14.5px] font-semibold text-navy">{pointName(lang, p)}</span>
                 <span className="tnum text-[12px] text-muted">
-                  {t('home.bikesAt', { n: fmtNum(lang, s.points[p.id].available) })} · {p.id}
+                  {t('home.bikesAt', { n: fmtNum(lang, s.points[p.id].available) })}
                 </span>
               </span>
             </button>
