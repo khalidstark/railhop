@@ -132,7 +132,7 @@ function PilotLine({ bikes, lang, t }: { bikes: Record<string, number>; lang: st
       {bikes[cbd.id] && (
         <g className="pl-pilot pl-giu" style={{ animationDelay: `${k * 0.12 + 0.1}s` }}>
           <path d={`M${C.x} ${C.y} C${C.x + 70} ${C.y + 10} ${G.x - 90} ${G.y} ${G.x} ${G.y}`} className="pl-link" />
-          <text x={(C.x + G.x) / 2 + 6} y={C.y + 80} textAnchor="middle" className="pl-link-t">{t.giu}</text>
+          <text x={C.x + 30} y={G.y + 40} textAnchor="end" className="pl-link-t">{t.giu} →</text>
           <circle cx={C.x} cy={C.y} r="22" className="pl-ring" />
           <circle cx={C.x} cy={C.y} r="13" className="pl-gold" />
           <text x={C.x} y={C.y - 36} textAnchor="middle" className="pl-name">{t.cbd}</text>
