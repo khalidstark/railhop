@@ -19,6 +19,7 @@ export interface RHPoint {
   capacity: number;
   /** part of the optimised pilot (has bikes); other points are "coming soon" */
   pilot: boolean;
+  launchBikes?: number;
   walkFromStationM?: number;
   snapM?: number;
 }
@@ -155,10 +156,16 @@ async function doLoad(): Promise<AppData> {
   // Keep the filmed reference trip as a separate demo destination.
   for (const f of launch.geography.features) {
     const site = f.properties;
+    if (site.kind === 'hub') {
+      const hub = hubs.find(p => p.stationId === site.station_id)!;
+      hub.launchBikes = site.launch_bikes;
+      hub.capacity = Math.max(DOCKS_PER_POINT, site.launch_bikes + 2);
+    }
     if (site.kind !== 'spot') continue;
     const hub = hubs.find(p => p.stationId === site.station_id)!;
     points.push({...hub, id: site.id, kind: 'neighbourhood', pilot: true,
-      station: site.zone_name, stationAr: site.zone_name,
+      station: site.zone_name, stationAr: site.zone_name, launchBikes: site.launch_bikes,
+      capacity: Math.max(DOCKS_PER_POINT, site.launch_bikes + 2),
       lngLat: f.geometry.coordinates, method: site.method, source: 'Launch plan'});
   }
   for (const f of launch.geography.features) {

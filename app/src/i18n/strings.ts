@@ -360,7 +360,7 @@ export const S = {
   'rc.total': ['Total', 'الإجمالي'],
   'mis.stepOf': ['{s}', '{s}'],
   'own.earnedTotal': ['earned by your bike', 'ربحتها دراجتك'],
-  'own.shareShort': ['You get {pct}% of every ride', 'تحصل على {pct}٪ من كل رحلة'],
+  'own.shareShort': ['Demo payout: {pct}% of net ride revenue', 'حصة توضيحية: {pct}٪ من صافي إيراد الرحلة'],
   'own.ridesCount': ['rides', 'رحلات'],
   'pilot.chip': ['{n} pilot points · more coming soon', '{n} نقطة تجريبية · المزيد قريبًا'],
   'pilot.soon': ['Coming soon', 'قريبًا'],
