@@ -228,12 +228,13 @@ export function createMapStage(container: HTMLElement): MapStage {
   const data = Promise.all([
     getJSON("/data/monorail_east.geojson"), getJSON("/data/stations_monorail_east.geojson"), getJSON("/data/isochrones_monorail_east.geojson"),
     getJSON<{ lon: number[]; lat: number[]; w: number[] }>("/data/demand_cells_corridor.json"), getJSON("/data/demo_routes.geojson"), getJSON("/data/railhop_points.geojson"),
-    getJSON<{ runs: { Base: { C_optimised_pilot: { stations: string[] } } }; stations: { station_id: string; name: string }[] }>("/data/pilot_optimisation.json").catch(() => null),
+    getJSON<{ runs: { Base: { C_optimised_pilot: { stations: string[] } } }; stations: { station_id: string; name: string }[] }>("/data/pilot_optimisation_with_giu.json").catch(() => null),
   ]);
 
   map.on("load", async () => {
     const [mono, stations, iso, cells, routes, points, opt] = await data;
-    // The optimised pilot's stations (base case): their points rise gold, the rest stay dim.
+    // The pilot's stations (base case, CBD forced open and paired with the GIU campus): their
+    // points rise gold, the rest stay dim. CBD's own neighbourhood point gives way to GIU.
     const pilotIds = new Set(opt ? opt.stations.filter((s) => opt.runs.Base.C_optimised_pilot.stations.includes(s.name)).map((s) => s.station_id) : []);
     if (disposed) return;
     const trackF = mono.features[0] as GeoJSON.Feature<GeoJSON.LineString, { length_m: number; stops: { station_id: string; m: number }[] }>;
@@ -260,8 +261,13 @@ export function createMapStage(container: HTMLElement): MapStage {
     const order = [...points.features].sort((a, b) => (a.properties!.station_no - b.properties!.station_no) || (a.properties!.kind === "station" ? -1 : 1));
     const posts: FC = { type: "FeatureCollection", features: order.map((f, i) => {
       const [x, y] = (f.geometry as GeoJSON.Point).coordinates;
-      return { type: "Feature", properties: { order: i, kind: f.properties!.kind, pilot: pilotIds.has(f.properties!.station_id) }, geometry: { type: "Polygon", coordinates: hexagon(x, y, 260) } };
+      const pilot = pilotIds.has(f.properties!.station_id) && f.properties!.point_id !== "S132-B";
+      return { type: "Feature", properties: { order: i, kind: f.properties!.kind, pilot }, geometry: { type: "Polygon", coordinates: hexagon(x, y, 260) } };
     }) };
+    // The GIU campus point: the end of the real CBD → GIU walking route.
+    const giuEnd = (routes.features.find((f) => f.properties?.route_id === "CBD-GIU-walk")!.geometry as GeoJSON.LineString).coordinates.slice(-1)[0] as LngLat;
+    const giuOrder = order.findIndex((f) => f.properties!.point_id === "S132-B");
+    if (pilotIds.has("S132")) posts.features.push({ type: "Feature", properties: { order: giuOrder, kind: "neighbourhood", pilot: true }, geometry: { type: "Polygon", coordinates: hexagon(giuEnd[0], giuEnd[1], 260) } });
     const pillars: FC = { type: "FeatureCollection", features: cells.lon.map((x, i) => ({ type: "Feature", properties: { w: cells.w[i] }, geometry: { type: "Polygon", coordinates: hexagon(x, cells.lat[i], 42) } })) };
     const isoCbd = iso.features.filter((f) => f.properties?.station_id === "S132").map((f) => ({ ...f, geometry: smoothGeom(f.geometry) }))
       .sort((a, b) => b.properties!.band_min - a.properties!.band_min);
@@ -286,7 +292,10 @@ export function createMapStage(container: HTMLElement): MapStage {
     }
     map.addSource("pillars", { type: "geojson", data: pillars });
     map.addSource("posts", { type: "geojson", data: posts });
-    map.addSource("pilotPts", { type: "geojson", data: { type: "FeatureCollection", features: order.filter((f) => pilotIds.has(f.properties!.station_id)) } });
+    map.addSource("pilotPts", { type: "geojson", data: { type: "FeatureCollection", features: [
+      ...order.filter((f) => pilotIds.has(f.properties!.station_id) && f.properties!.point_id !== "S132-B"),
+      ...(pilotIds.has("S132") ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: giuEnd } } as GeoJSON.Feature] : []),
+    ] } });
     map.addSource("walkAll", { type: "geojson", data: walkF });
     map.addSource("walkDone", { type: "geojson", data: empty });
     map.addSource("abLine", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [A, B] } } });

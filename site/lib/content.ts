@@ -3,19 +3,30 @@
 // and reach the text through {placeholders}.
 
 import bc from "@/generated/business_case.json";
-import opt from "@/generated/pilot_optimisation.json";
+import opt from "@/generated/pilot_optimisation_with_giu.json";
+import opt12 from "@/generated/pilot_optimisation.json";
+import cap51 from "@/generated/pilot_optimisation_cap5.1.json";
+import cap12 from "@/generated/pilot_optimisation_cap12.json";
 import optStations from "@/generated/pilot_stations.json";
 import stationAr from "@/generated/station_names_ar.json";
 import stationsOrder from "@/generated/stations_order.json";
 
 export const BC = bc;
+// The plan we present: the optimiser with CBD forced open, paired with the GIU campus.
 export const OPT = opt;
+// The same optimiser without the GIU link (12 points): kept for comparison.
+export const OPT12 = opt12;
 export const OPT_STATIONS = optStations as { scenario: string; station: string; station_id: string; demand_share: number; ride_km: number; fare_egp: number; trips_day_station: number; open_in_pilot: number; bikes_A: number; bikes_B: number }[];
 export const STATION_AR = stationAr as Record<string, string>;
 export const STATIONS_ORDER = stationsOrder as { id: string; name: string; ar: string; no: number }[];
-// Ride-cap sensitivity of the optimised pilot (base case), from optimiser runs with the cap set
-// to 5.1 and 12 (scripts/19_pilot_optimiser.py, CAP_RIDES); the 8 rides run is in OPT itself.
-export const CAP_SENSITIVITY = [{ cap: 5.1, net: 3413 }, { cap: 8, net: opt.runs.Base.C_optimised_pilot.net_month }, { cap: 12, net: 34345 }];
+// Ride-cap sensitivity of the 12-point pilot (base case): optimiser runs with the cap at 5.1, 8, 12.
+export const CAP_SENSITIVITY = [{ cap: 5.1, net: cap51.runs.Base.C_optimised_pilot.net_month }, { cap: 8, net: opt12.runs.Base.C_optimised_pilot.net_month }, { cap: 12, net: cap12.runs.Base.C_optimised_pilot.net_month }];
+// What the GIU link costs and how many GIU student passes cover it.
+export const GIU = (() => {
+  const cost = opt12.runs.Base.C_optimised_pilot.net_month - opt.runs.Base.C_optimised_pilot.net_month;
+  const pass = bc.university.pass_egp_month, passes = Math.ceil(cost / pass);
+  return { cost, passes, pass, withPasses: opt.runs.Base.C_optimised_pilot.net_month + passes * pass };
+})();
 export type Lang = "en" | "ar";
 
 export const fmt = (n: number, d = 0) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -152,14 +163,14 @@ const en = {
     catch: { k: "Catchment", h: "The circle lies.", s: "15 minutes of walking reaches only {share}% of the 1 km circle.", l: ["1 km circle", "out of reach"] },
     demand: { k: "Demand", h: "Where the people are.", s: "The taller the pillar, the more people who would ride." },
     streets: { k: "Real streets", h: "{line} m on the map. {bikeKm} km by bike.", s: "We plan on real streets, so the app never promises a route that doesn't exist.", l: ["straight line", "on foot", "by bike"] },
-    points: { k: "Placement", h: "44 points. 12 to start.", s: "Two per station. Gold marks the optimised pilot." },
+    points: { k: "Placement", h: "44 points. 14 to start.", s: "Two per station. Gold marks the pilot, including the link to GIU." },
     sol: ["{bikes} bikes at {points} points. Ride, then return to any point.", "Owners lend inspected bikes and earn {share}% of every ride.", "Move a bike to an empty point, earn HopPoints."],
     app: { h: "Same student. Three options.", p: "Walk, bike or a ride-hail car, on real streets. Book, scan, ride.", gis: "Open the GIS map" },
     biz: {
       k: "Business", h1: "From averages to a pilot that pays.", unit: "EGP a month",
-      steps: ["Team business case, on averages", "The same 44 points, on the real map", "Optimised pilot: 12 points, 44 bikes"],
-      h2: "The pilot.", s2: "Six stations where the demand is.", more: "12 more stations to the New Capital",
-      stats: ["points", "bikes", "EGP to start", "payback"], year: "≈ 1 year",
+      steps: ["Team business case, on averages", "The same 44 points, on the real map", "The pilot: 14 points, 45 bikes, incl. GIU"], passes: "+ ~{n} GIU student passes → ≈ +{v}",
+      h2: "The pilot.", s2: "Six stations where the demand is, plus the link to GIU.", more: "8 stations", giu: "GIU link · backed by a student pass", giuCampus: "GIU Campus", cbd: "CBD Station", payback2: "≈ 1 year with the GIU passes",
+      stats: ["points", "bikes", "EGP to start", "payback"], year: "≈ {m} months",
       h3: "How it grows.", grow: ["University deal", "12-point pilot", "Scooters on campus", "Owners add bikes"],
       growS: ["A campus signs first", "Six stations, 44 bikes", "Only inside campuses", "Asset-light growth"],
       uni: "{n} students × {pass} EGP a month opens the New Capital stations.",
@@ -292,14 +303,14 @@ const ar: Copy = {
     catch: { k: "نطاق الخدمة", h: "الدائرة تكذب.", s: "15 دقيقة من المشي تصل إلى {share}% فقط من دائرة الكيلومتر.", l: ["دائرة 1 كم", "خارج الوصول"] },
     demand: { k: "الطلب", h: "أين يسكن الناس.", s: "كلما ارتفع العمود، زاد من سيركب." },
     streets: { k: "الشوارع الحقيقية", h: "{line} م على الخريطة. {bikeKm} كم بالدراجة.", s: "نخطط على الشوارع الحقيقية، فلا يعد التطبيق بطريق غير موجود.", l: ["خط مستقيم", "مشيًا", "بالدراجة"] },
-    points: { k: "المواقع", h: "44 نقطة. نبدأ بـ12.", s: "نقطتان لكل محطة. الذهبي هو التجربة المحسَّنة." },
+    points: { k: "المواقع", h: "44 نقطة. نبدأ بـ14.", s: "نقطتان لكل محطة. الذهبي هو التجربة، ومعها الوصلة إلى الجامعة الألمانية." },
     sol: ["{bikes} دراجة في {points} نقطة. اركب ثم أعدها لأي نقطة.", "الملّاك يعيرون دراجات مفحوصة ويكسبون {share}% من كل رحلة.", "انقل دراجة إلى نقطة فارغة واكسب HopPoints."],
     app: { h: "نفس الطالب. ثلاثة خيارات.", p: "مشي أو دراجة أو سيارة أجرة، على شوارع حقيقية. احجز، امسح، اركب.", gis: "افتح خريطة GIS" },
     biz: {
       k: "نموذج العمل", h1: "من المتوسطات إلى تجربة تربح.", unit: "جنيه شهريًا",
-      steps: ["دراسة جدوى الفريق، على المتوسطات", "نفس الـ44 نقطة على الخريطة الحقيقية", "التجربة المحسَّنة: 12 نقطة و44 دراجة"],
-      h2: "التجربة.", s2: "ست محطات حيث الطلب.", more: "12 محطة أخرى حتى العاصمة الجديدة",
-      stats: ["نقطة", "دراجة", "جنيه للبداية", "الاسترداد"], year: "≈ سنة",
+      steps: ["دراسة جدوى الفريق، على المتوسطات", "نفس الـ44 نقطة على الخريطة الحقيقية", "التجربة: 14 نقطة و45 دراجة، ومعها الجامعة الألمانية"], passes: "+ نحو {n} اشتراك طلابي في الجامعة الألمانية ← ≈ +{v}",
+      h2: "التجربة.", s2: "ست محطات حيث الطلب، ومعها الوصلة إلى الجامعة الألمانية.", more: "8 محطات", giu: "وصلة الجامعة الألمانية · يدعمها اشتراك طلابي", giuCampus: "حرم الجامعة الألمانية", cbd: "محطة حي المال", payback2: "≈ سنة مع اشتراكات الجامعة",
+      stats: ["نقطة", "دراجة", "جنيه للبداية", "الاسترداد"], year: "≈ {m} شهرًا",
       h3: "كيف ننمو.", grow: ["اتفاق مع جامعة", "تجربة 12 نقطة", "سكوتر داخل الحرم", "الملّاك يضيفون دراجات"],
       growS: ["جامعة توقّع أولًا", "ست محطات، 44 دراجة", "داخل الحرم الجامعي فقط", "نمو بأصول خفيفة"],
       uni: "{n} طالبًا × {pass} جنيه شهريًا تفتح محطات العاصمة الجديدة.",

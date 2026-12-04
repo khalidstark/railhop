@@ -8,7 +8,7 @@
 import { useLang } from "./Lang";
 import { Label } from "./Label";
 import { IBike, IChart, IMap, IPin, IPeople, IStar, IArrow } from "./Icons";
-import { BC, CAP_SENSITIVITY, OPT, OPT_STATIONS, STATION_AR, fill, fmt } from "@/lib/content";
+import { BC, CAP_SENSITIVITY, OPT, OPT12, OPT_STATIONS, STATION_AR, fill, fmt } from "@/lib/content";
 
 const NEW_CAPITAL = ["S122", "S123", "S124", "S132", "S128", "S134", "S133", "S125"]; // Al-Fattah Al-Aleem to Justice City
 const MODEL = "MODEL OUTPUT";
@@ -27,7 +27,7 @@ export default function Optimiser({ detailsOnly = false }: { detailsOnly?: boole
   const avgFare = OPT.stations.reduce((a, s) => a + s.share * s.fare, 0);
   const nc = OPT.stations.filter((s) => NEW_CAPITAL.includes(s.station_id)).reduce((a, s) => a + s.share, 0) * 100;
   const C = R.Base.C_optimised_pilot, B = R.Base.B_real_map_44_points;
-  const pilot = OPT_STATIONS.filter((r) => r.scenario === "Base" && r.open_in_pilot === 1).map((r) => ({ id: r.station_id, name: lang === "ar" ? STATION_AR[r.station_id] ?? r.station : r.station, bikes: r.bikes_A + r.bikes_B }));
+  const pilot = OPT_STATIONS.filter((r) => r.scenario === "Base" && r.open_in_pilot === 1).map((r) => ({ id: r.station_id, name: r.station_id === "S132" ? (lang === "ar" ? "محطة حي المال ↔ حرم الجامعة الألمانية" : "CBD Station ↔ GIU Campus") : lang === "ar" ? STATION_AR[r.station_id] ?? r.station : r.station, bikes: r.bikes_A + r.bikes_B }));
   const pilotIds = new Set(pilot.map((p) => p.id));
   const payback = Math.round(C.capex / C.net_month);
   const scen = (["Low", "Base", "High"] as const).map((k) => ({ k, v: R[k].C_optimised_pilot.net_month }));
@@ -92,6 +92,7 @@ export default function Optimiser({ detailsOnly = false }: { detailsOnly?: boole
               </div>
             ))}
           </div>
+          <p className="small"><b>{lang === "ar" ? "بدون الجامعة الألمانية" : "Without GIU"}: +{fmt(OPT12.runs.Base.C_optimised_pilot.net_month)}</b> {lang === "ar" ? "شهريًا (12 نقطة، 6 محطات)" : "a month (12 points, 6 stations)"}</p>
           <p className="muted small">{OPT.runs.Base.C_optimised_pilot.solver.status}</p>
         </article>
 
@@ -110,7 +111,7 @@ export default function Optimiser({ detailsOnly = false }: { detailsOnly?: boole
         </article>
 
         <article className="card opt-sens">
-          <header><h3><i className="kic"><IBike size={18} /></i>{o.sens}</h3><Label text={MODEL} /></header>
+          <header><h3><i className="kic"><IBike size={18} /></i>{o.sens} {lang === "ar" ? "(تجربة 12 نقطة)" : "(12-point pilot)"}</h3><Label text={MODEL} /></header>
           <p className="small">{o.sensP}</p>
           <div className="sens">
             {CAP_SENSITIVITY.map((s) => (

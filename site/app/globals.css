@@ -646,3 +646,11 @@ html[dir="rtl"] .pl-name, html[dir="rtl"] .pl-more-t { font-family: var(--arabic
   .pilot-list span { display: inline-flex; align-items: center; gap: 6px; font: 800 18px/1 var(--display); color: var(--navy); }
   .pilot-list .ic { color: #0E8C7E; }
 }
+.pl-link { fill: none; stroke: url(#none); stroke: var(--teal); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 12; }
+.pilot-line.on .pl-link { animation: dashflow 1.2s linear infinite; }
+@keyframes dashflow { to { stroke-dashoffset: -26; } }
+.pl-link-t { font: 700 14px var(--sans); fill: #0E8C7E; }
+.pl-campus { fill: var(--amber); stroke: #fff; stroke-width: 4; filter: drop-shadow(0 6px 10px rgba(243, 172, 77, .5)); }
+.bz-pass { margin-top: 4px !important; font-size: 15px !important; color: #0E8C7E !important; font-weight: 700 !important; }
+.pilot-list li[data-giu="true"] { border-color: var(--teal); background: #F1FBF9; }
+.pilot-list li[data-giu="true"] i { background: var(--teal); box-shadow: 0 0 0 3px #CFF2EC; }

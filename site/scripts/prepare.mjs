@@ -14,11 +14,16 @@ cpSync(join(repo, "shared/data"), join(pub, "data"), { recursive: true });
 mkdirSync(join(root, "generated"), { recursive: true });
 copyFileSync(join(repo, "shared/data/business_case.json"), join(root, "generated/business_case.json"));
 // The optimiser plan (team analysis): JSON as is, plus the station table as JSON for the page.
-copyFileSync(join(repo, "shared/data/pilot_optimisation.json"), join(root, "generated/pilot_optimisation.json"));
+// The pilot with CBD forced open and its pair CBD Station ↔ GIU Campus (the plan we present),
+// the 12-point pilot without GIU, and the ride-cap sensitivity runs.
+for (const f of ["pilot_optimisation.json", "pilot_optimisation_with_giu.json", "pilot_optimisation_cap5.1.json", "pilot_optimisation_cap12.json"])
+  copyFileSync(join(repo, "shared/data", f), join(root, "generated", f));
 {
-  const [head, ...rows] = readFileSync(join(repo, "shared/data/pilot_optimisation_stations.csv"), "utf8").trim().split(/\r?\n/).map((l) => l.split(","));
-  const table = rows.map((r) => Object.fromEntries(head.map((h, i) => [h, isNaN(+r[i]) || r[i] === "" ? r[i] : +r[i]])));
-  writeFileSync(join(root, "generated/pilot_stations.json"), JSON.stringify(table));
+  const csv = (f) => {
+    const [head, ...rows] = readFileSync(join(repo, "shared/data", f), "utf8").trim().split(/\r?\n/).map((l) => l.split(","));
+    return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, isNaN(+r[i]) || r[i] === "" ? r[i] : +r[i]])));
+  };
+  writeFileSync(join(root, "generated/pilot_stations.json"), JSON.stringify(csv("pilot_optimisation_stations_with_giu.csv")));
   const pts = JSON.parse(readFileSync(join(repo, "shared/data/railhop_points.geojson"), "utf8"));
   const ar = Object.fromEntries(pts.features.map((f) => [f.properties.station_id, f.properties.station_ar]));
   writeFileSync(join(root, "generated/station_names_ar.json"), JSON.stringify(ar));
