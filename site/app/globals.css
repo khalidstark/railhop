@@ -636,3 +636,13 @@ html[dir="rtl"] .pl-name, html[dir="rtl"] .pl-more-t { font-family: var(--arabic
 .bz-details[open] summary::before { content: "−"; }
 .biz-details-in { margin-top: 30px; }
 .sec-h { font-size: clamp(40px, 4.2vw, 72px); }
+.pilot-list { display: none; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 760px) {
+  .pilot-line { display: none; }
+  .pilot-list { display: flex; flex-direction: column; gap: 8px; }
+  .pilot-list li { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: #FFFDF9; border: 1px solid #ECEFF3; }
+  .pilot-list i { width: 14px; height: 14px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px #FFF1D8; }
+  .pilot-list b { color: var(--navy); font-size: 15px; }
+  .pilot-list span { display: inline-flex; align-items: center; gap: 6px; font: 800 18px/1 var(--display); color: var(--navy); }
+  .pilot-list .ic { color: #0E8C7E; }
+}

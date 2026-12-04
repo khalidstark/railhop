@@ -49,6 +49,9 @@ export default function Business() {
         <h2 className="sec-h bz-h" data-reveal>{b.h2}</h2>
         <p className="sec-p" data-reveal>{b.s2}</p>
         <PilotLine bikes={bikes} lang={lang} more={b.more} />
+        <ul className="pilot-list">
+          {STATIONS_ORDER.filter((x) => bikes[x.id]).map((x) => <li key={x.id}><i /><b>{lang === "ar" ? x.ar : x.name}</b><span><IBike size={16} />{bikes[x.id]}</span></li>)}
+        </ul>
         <dl className="bz-stats" data-reveal="stagger">
           <div><dd><span data-count={C.points}>{C.points}</span></dd><dt>{b.stats[0]}</dt></div>
           <div><dd><span data-count={C.bikes}>{C.bikes}</span></dd><dt>{b.stats[1]}</dt></div>
