@@ -36,7 +36,7 @@ export class SimEngine {
     this.seed = makeSeed(this.data, this.seedTime);
     this.events = await this.log.all();
     try {
-      this.chan = new BroadcastChannel('railhop-sim');
+      this.chan = new BroadcastChannel('railhop-launch-sim');
       this.chan.onmessage = (m: MessageEvent<Msg>) => this.onRemote(m.data);
     } catch {
       this.chan = null;
@@ -140,6 +140,12 @@ export class SimEngine {
     const bike = s.bikes.find((b) => b.at === input.from && b.status === 'idle' && b.owner !== 'you');
     if (!bike) return fail('reason.noBikes');
     const route = this.data.routes[input.routeId];
+    if (!route || route.mode !== 'bike') return fail('err.badPoint');
+    const referenceTrip = route.id === 'CBD-GIU-bike' || route.id === 'CBD-GIU-bike-detour';
+    if (referenceTrip ? input.from !== 'S132-A' || input.to !== 'GIU-DEMO'
+                      : route.kind !== 'launch' || route.fromId !== input.from || route.toId !== input.to)
+      return fail('err.badPoint');
+    if (route.lengthM / 1000 / POLICY.bike_kmh * 60 > POLICY.max_ride_minutes) return fail('reason.tooLong');
     const now = clock.now();
     const n = s.bookings.length + 1;
     const booking: Booking = {
@@ -149,7 +155,7 @@ export class SimEngine {
       to: input.to,
       routeId: route.id,
       distanceM: route.lengthM,
-      fareEgp: fareEgp(this.data.business, route.lengthM),
+      fareEgp: fareEgp(this.data.business, route.lengthM, route.kind === "launch"),
       rideMinutes: Math.round(((route.lengthM / 1000 / POLICY.bike_kmh) * 60) * 10) / 10,
       confirmedAt: now,
       pickupTargetAt: now + input.pickupInMin * 60_000,
@@ -202,7 +208,7 @@ export class SimEngine {
     if (!t || t.status !== 'ACTIVE') return fail('err.notActive');
     if (pointId !== t.to) return fail('err.wrongReturn');
     const distanceM = t.plannedDistanceM;
-    const fare = fareEgp(this.data.business, distanceM);
+    const fare = fareEgp(this.data.business, distanceM, this.data.routes[t.routeId].kind === "launch");
     const durationS = Math.round((clock.now() - t.startedAt) / 1000);
     await this.append('lock.locked', { bikeId: t.bikeId, pointId, lock: 'SIMULATED LOCK' });
     await this.append('trip.ended', { tripId, pointId, distanceM, fareEgp: fare, durationS });
@@ -270,7 +276,7 @@ export class SimEngine {
     const s = this.snapshot();
     if (!s.owner.onRide) return;
     const route = this.data.routes['S126-A-B-bike'];
-    const fare = fareEgp(this.data.business, route.lengthM);
+    const fare = fareEgp(this.data.business, route.lengthM, route.kind === "launch");
     const net = Math.round(fare * (1 - POLICY.payment_fee_pct / 100) * 100) / 100;
     const share = this.data.business.owners.cash_share_of_net_ride_revenue_pct / 100;
     await this.append('owner.ride_ended', {

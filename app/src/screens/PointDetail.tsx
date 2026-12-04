@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { motion } from 'motion/react';
 import { Bike, ShieldCheck, ParkingSquare } from 'lucide-react';
 import { api } from '../api';
-import { CBD_ID, GIU_ID } from '../lib/data';
+import { CBD_ID, GIU_ID, fareEgp } from '../lib/data';
 import { fmtNum, pointName, useT } from '../i18n';
 import { useMapScene } from '../state/mapScene';
 import { useSim } from '../state/useSim';
@@ -17,11 +17,12 @@ export function PointDetail() {
   const s = useSim();
   const setScene = useMapScene((st) => st.setScene);
   useEffect(() => setScene({ kind: 'point', id }), [id, setScene]);
+  const [error, setError] = useState("");
   const p = api.data.pointById[id];
   if (!p) return null;
   const ps = s.points[id];
   const giu = api.data.pointById[GIU_ID];
-  const isGiu = id === GIU_ID;
+
   if (!p.pilot) {
     return (
       <>
@@ -76,7 +77,7 @@ export function PointDetail() {
             ))}
           </div>
 
-          {!isGiu && (
+          {id === CBD_ID && (
             <div className="mt-5 flex items-center gap-3 rounded-[18px] bg-navy p-4 text-white">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-teal/20">
                 <ShieldCheck className="h-5 w-5 text-teal" />
@@ -85,6 +86,13 @@ export function PointDetail() {
             </div>
           )}
 
+          {Object.values(api.data.routes).filter(r => r.kind === 'launch' && r.fromId === id).map(r =>
+            <button className="mt-3 block rounded-xl bg-cloud p-3" key={r.id}
+              disabled={r.lengthM > 7500} onClick={async () => {
+                const result = await api.reserve({from:id, to:r.toId!, routeId:r.id, pickupInMin:10});
+                if (result.ok) nav('/reservation'); else setError(t(result.error, result.vars));
+              }}>{lang === 'ar' ? 'حجز' : 'Reserve'} · {pointName(lang, api.data.pointById[r.toId!])} · {r.note ? (lang === "ar" ? "عبر المحطة" : "via hub") : ""} · {fareEgp(api.data.business,r.lengthM,true)} EGP · {(r.lengthM/1000).toFixed(1)} km {r.lengthM > 7500 && t("reason.tooLong")}</button>)}
+          {error && <p role="alert">{error}</p>}
           {id === CBD_ID && (
             <div className="mt-5">
               <Btn full onClick={() => nav('/routes')} testid="plan-giu" className="!min-h-[56px] !text-[16px]">

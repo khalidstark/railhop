@@ -17,7 +17,7 @@ copyFileSync(join(repo, "shared/data/business_case.json"), join(root, "generated
 // The optimiser plan (team analysis): JSON as is, plus the station table as JSON for the page.
 // The pilot with CBD forced open and its pair CBD Station ↔ GIU Campus (the plan we present),
 // the 12-point pilot without GIU, and the ride-cap sensitivity runs.
-for (const f of ["pilot_optimisation.json", "pilot_optimisation_with_giu.json", "pilot_optimisation_cap5.1.json", "pilot_optimisation_cap12.json"])
+for (const f of ["pitch_scenario.json", "pilot_optimisation.json", "pilot_optimisation_with_giu.json", "pilot_optimisation_cap5.1.json", "pilot_optimisation_cap12.json"])
   copyFileSync(join(repo, "shared/data", f), join(root, "generated", f));
 {
   const csv = (f) => {
@@ -69,7 +69,9 @@ mkdirSync(shotsDst, { recursive: true });
 const APP_SHOTS = ["06-home", "08-routes", "10-routes-closure", "13-quote", "15-scan", "17-ride", "19-receipt", "25-owner", "22-missions-verified"];
 let nShots = 0;
 for (const lang of ["en", "ar"]) for (const n of [...APP_SHOTS.map((s) => `phone-${lang}-${s}`), `desktop-${lang}-ops-final`]) {
-  const f = join(shotsSrc, `${n}.webp`);
+  const arNames = {"06-home":"02-home","08-routes":"04-routes","10-routes-closure":"05-routes-closure","13-quote":"08-quote","15-scan":"10-scan","17-ride":"11-ride","19-receipt":"12-receipt","25-owner":"16-owner","22-missions-verified":"14-missions-verified"};
+  const sourceName = n.startsWith("phone-ar-") ? "phone-ar-" + arNames[n.slice(9)] : n;
+  const f = join(shotsSrc, `${sourceName}.webp`);
   if (existsSync(f)) { copyFileSync(f, join(shotsDst, `${n}.webp`)); nShots++; }
 }
 writeFileSync(join(shotsDst, "manifest.json"), JSON.stringify({ shots: APP_SHOTS, n: nShots }));

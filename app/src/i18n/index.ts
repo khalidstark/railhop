@@ -65,7 +65,8 @@ const SHORT: Record<string, [string, string]> = {
 };
 
 /** Friendly point names: "CBD Station", "GIU Campus", "Al-Andalus · Neighbourhood". */
-export function pointName(lang: Lang, p: { station: string; stationAr: string; kind: string; stationId?: string }, short = false) {
+export function pointName(lang: Lang, p: { station: string; stationAr: string; kind: string; stationId?: string; id?: string }, short = false) {
+  if (p.id?.includes('-S') && p.kind === 'neighbourhood') return p.station + ' · ' + p.id.split('-').at(-1);
   if (p.kind === 'demo_destination') return lang === 'ar' ? 'حرم GIU' : 'GIU Campus';
   const sh = p.stationId && SHORT[p.stationId] ? SHORT[p.stationId][lang === 'ar' ? 1 : 0] : lang === 'ar' ? p.stationAr : p.station;
   if (p.kind === 'station') return lang === 'ar' ? `محطة ${sh}` : `${sh} Station`;

@@ -82,13 +82,13 @@ export function loadData(): Promise<AppData> {
 }
 
 async function doLoad(): Promise<AppData> {
-  const [pts, routes, mono, stations, business, pilotRaw] = await Promise.all([
+  const [pts, routes, mono, stations, business, launch] = await Promise.all([
     j<FC>('railhop_points.geojson'),
     j<FC>('demo_routes.geojson'),
     j<FC>('monorail_east.geojson'),
     j<FC>('stations_monorail_east.geojson'),
     j<BusinessCase>('business_case.json'),
-    j<{ runs: { Base: { C_optimised_pilot: { stations: string[]; points: number; bikes: number } } } }>('pilot_optimisation_with_giu.json'),
+    j<{plan: {stations: string[]; spots: number; hubs: number; bikes: number}; geography: FC}>('launch.json'),
   ]);
 
   const points: RHPoint[] = pts.features.map((f) => {
@@ -148,14 +148,46 @@ async function doLoad(): Promise<AppData> {
     pilot: true,
   });
 
-  // Optimised pilot (Base scenario): stations by name → both points, except CBD where the pair is CBD Station ↔ GIU Campus
-  const run = pilotRaw.runs.Base.C_optimised_pilot;
-  const pilotNames = new Set(run.stations);
-  for (const p of points) {
-    if (p.kind === 'demo_destination') continue;
-    if (pilotNames.has(p.station)) p.pilot = p.stationId === 'S132' ? p.id === CBD_ID : true;
+  const run = launch.plan;
+  const hubs = points.filter(p => p.kind === 'station');
+  const pilotStationIds = hubs.filter(p => run.stations.includes(p.station)).map(p => p.stationId);
+  for (const p of hubs) p.pilot = pilotStationIds.includes(p.stationId);
+  // Keep the filmed reference trip as a separate demo destination.
+  for (const f of launch.geography.features) {
+    const site = f.properties;
+    if (site.kind !== 'spot') continue;
+    const hub = hubs.find(p => p.stationId === site.station_id)!;
+    points.push({...hub, id: site.id, kind: 'neighbourhood', pilot: true,
+      station: site.zone_name, stationAr: site.zone_name,
+      lngLat: f.geometry.coordinates, method: site.method, source: 'Launch plan'});
   }
-  const pilotStationIds = [...new Set(points.filter((p) => p.pilot && p.kind !== 'demo_destination').map((p) => p.stationId))];
+  for (const f of launch.geography.features) {
+    const p = f.properties;
+    if (p.kind !== 'route') continue;
+    const [hub, spot] = p.id.split('--');
+    const station = hub.replace(/-H$/, '-A');
+    for (const [from, to] of [[station, spot], [spot, station]]) {
+      const coords = from === station ? f.geometry.coordinates : [...f.geometry.coordinates].reverse();
+      const id = from + '--' + to;
+      routeMap[id] = { id, fromId: from, toId: to, mode: 'bike', kind: 'launch',
+        coords, cum: cumulative(coords), lengthM: p.length_m, dataKind: 'DERIVED' };
+    }
+  }
+
+  // For two spots of one station we can demonstrate a known street path via
+  // the hub. Direct OD pairs in the study carry distance but no route geometry.
+  const outbound = Object.values(routeMap).filter(r => r.kind === 'launch' && r.fromId?.endsWith('-A'));
+  for (const first of outbound) {
+    for (const second of outbound) {
+      if (first.fromId !== second.fromId || first.toId === second.toId) continue;
+      const from = first.toId!, to = second.toId!;
+      const id = from + '--' + to;
+      const coords = [...routeMap[from + '--' + first.fromId].coords, ...second.coords.slice(1)];
+      routeMap[id] = {id, fromId: from, toId: to, mode: 'bike', kind: 'launch',
+        coords, cum: cumulative(coords), lengthM: first.lengthM + second.lengthM,
+        dataKind: 'DERIVED', note: 'Via station hub'};
+    }
+  }
 
   const m = mono.features[0];
   const stationList = stations.features.map((f) => ({
@@ -172,7 +204,7 @@ async function doLoad(): Promise<AppData> {
     monorail: { coords: m.geometry.coordinates as LngLat[], stops: m.properties.stops, source: m.properties.source },
     stations: stationList,
     business,
-    pilot: { stations: pilotStationIds, points: run.points, bikes: run.bikes },
+    pilot: { stations: pilotStationIds, points: run.spots + run.hubs, bikes: run.bikes },
   };
 }
 
@@ -183,8 +215,8 @@ export function fareKm(distanceM: number): number {
 
 /** Fare from the team business case: first km flat, then per km. Label: ASSUMPTION.
  *  CBD→GIU: 10 + 4.5 × 1.9 = 18.55 EGP. */
-export function fareEgp(b: BusinessCase, distanceM: number): number {
-  const km = fareKm(distanceM);
+export function fareEgp(b: BusinessCase, distanceM: number, launchRoute = false): number {
+  const km = launchRoute ? distanceM / 1000 : fareKm(distanceM);
   const f = b.fare.first_km_egp + b.fare.per_km_after_egp * Math.max(0, km - 1);
   return Math.round(f * 100) / 100;
 }

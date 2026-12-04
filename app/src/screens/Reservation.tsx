@@ -19,7 +19,7 @@ export function Reservation() {
   const b = s.activeBooking;
   const last = s.bookings[0];
   const setScene = useMapScene((st) => st.setScene);
-  useEffect(() => setScene({ kind: 'point', id: CBD_ID }), [setScene]);
+  useEffect(() => setScene({ kind: 'point', id: b?.from ?? CBD_ID }), [b?.from, setScene]);
 
   useEffect(() => {
     if (s.activeTrip) nav('/ride', { replace: true });

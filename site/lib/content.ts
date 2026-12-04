@@ -163,7 +163,7 @@ const en = {
     catch: { k: "Catchment", h: "The circle lies.", s: "15 minutes of walking reaches only {share}% of the 1 km circle.", l: ["1 km circle", "out of reach"] },
     demand: { k: "Demand", h: "Where the people are.", s: "The taller the pillar, the more people who would ride." },
     streets: { k: "Real streets", h: "{line} m on the map. {bikeKm} km by bike.", s: "We plan on real streets, so the app never promises a route that doesn't exist.", l: ["straight line", "on foot", "by bike"] },
-    points: { k: "Placement", h: "44 points. 14 to start.", s: "Two per station. Gold marks the pilot, including the link to GIU." },
+    points: { k: "Placement", h: "Earlier two-point layout", s: "Initial siting study. The launch plan below uses station hubs and multiple parking spots." },
     sol: ["{bikes} bikes at {points} points. Ride, then return to any point.", "Owners lend inspected bikes and earn {share}% of every ride.", "Move a bike to an empty point, earn HopPoints."],
     app: { h: "Same student. Three options.", p: "Walk, bike or a ride-hail car, on real streets. Book, scan, ride.", gis: "Open the GIS map" },
     biz: {
@@ -303,7 +303,7 @@ const ar: Copy = {
     catch: { k: "نطاق الخدمة", h: "الدائرة تكذب.", s: "15 دقيقة من المشي تصل إلى {share}% فقط من دائرة الكيلومتر.", l: ["دائرة 1 كم", "خارج الوصول"] },
     demand: { k: "الطلب", h: "أين يسكن الناس.", s: "كلما ارتفع العمود، زاد من سيركب." },
     streets: { k: "الشوارع الحقيقية", h: "{line} م على الخريطة. {bikeKm} كم بالدراجة.", s: "نخطط على الشوارع الحقيقية، فلا يعد التطبيق بطريق غير موجود.", l: ["خط مستقيم", "مشيًا", "بالدراجة"] },
-    points: { k: "المواقع", h: "44 نقطة. نبدأ بـ14.", s: "نقطتان لكل محطة. الذهبي هو التجربة، ومعها الوصلة إلى الجامعة الألمانية." },
+    points: { k: "المواقع", h: "التصميم الأولي لنقاط الركن", s: "دراسة اختيار المواقع الأولى. تعتمد خطة الإطلاق التالية على عدة نقاط ركن لكل محطة." },
     sol: ["{bikes} دراجة في {points} نقطة. اركب ثم أعدها لأي نقطة.", "الملّاك يعيرون دراجات مفحوصة ويكسبون {share}% من كل رحلة.", "انقل دراجة إلى نقطة فارغة واكسب HopPoints."],
     app: { h: "نفس الطالب. ثلاثة خيارات.", p: "مشي أو دراجة أو سيارة أجرة، على شوارع حقيقية. احجز، امسح، اركب.", gis: "افتح خريطة GIS" },
     biz: {
