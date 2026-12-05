@@ -44,7 +44,7 @@ export async function openEventLog(): Promise<EventLog> {
   try {
     if (typeof indexedDB === 'undefined') throw new Error('no idb');
     const db = await Promise.race([
-      openDB('railhop-sim', 1, {
+      openDB('railhop-launch-sim', 1, {
         upgrade(d) {
           d.createObjectStore('events', { keyPath: 'seq', autoIncrement: true });
         },

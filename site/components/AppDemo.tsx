@@ -27,7 +27,7 @@ export default function AppDemo() {
     return () => clearInterval(id);
   }, []);
 
-  const src = (i: number) => `/app-shots/phone-${i === SHOTS.length - 1 ? (lang === "ar" ? "en" : "ar") : lang}-${SHOTS[i]}.webp`;
+  const src = (i: number) => `/app-shots/phone-${lang}-${SHOTS[i]}.webp`;
   const N = SHOTS.length;
 
   return (

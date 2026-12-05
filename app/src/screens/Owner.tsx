@@ -41,7 +41,7 @@ export function Owner() {
           <div className="mt-2 text-[14px] font-medium text-white/65">
             {t('own.earnedTotal')} · {fmtNum(lang, o.rides.length)} {t('own.ridesCount')}
           </div>
-          <div className="mt-1 text-[14px] font-medium text-teal">{t('own.shareShort', { pct: fmtNum(lang, pct) })}</div>
+          <div className="mt-1 text-[14px] font-medium text-teal">{t('own.shareShort', { pct: fmtNum(lang, pct), platform: fmtNum(lang, api.data.business.owners.platform_share_of_net_ride_revenue_pct) })}</div>
         </div>
 
         <div className="relative mt-6 flex items-center gap-2.5 rounded-[16px] bg-white/[.07] px-4 py-3 text-[14px]">

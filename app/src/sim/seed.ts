@@ -30,34 +30,18 @@ export interface SeedState {
  */
 export function makeSeed(data: AppData, seedTime: number): SeedState {
   const r = rng(SEED);
-  const fleet = data.pilot.bikes; // optimised pilot fleet (45)
-  const fixed: Record<string, number> = { [GIU_ID]: 10, [CBD_ID]: 2 };
-  const onOwnerRide = 1;
+  // Begin with the model allocation. Move bikes into the filmed reference
+  // trip and the maintenance/owner examples without increasing fleet size.
+  const counts = Object.fromEntries(data.points.map(p => [p.id, p.launchBikes ?? 0]));
   const maintenance = 2;
-  const others = data.points.filter((p) => p.pilot && !(p.id in fixed));
-  let remaining = fleet - Object.values(fixed).reduce((a, b) => a + b, 0) - onOwnerRide - maintenance;
-
-  const counts: Record<string, number> = { ...fixed };
-  for (const p of data.points) if (!(p.id in counts)) counts[p.id] = 0;
-  // fill evenly, then shuffle bikes around to create a realistic uneven picture
-  let i = 0;
-  while (remaining > 0) {
-    const p = others[i % others.length];
-    if (counts[p.id] < 3) {
-      counts[p.id]++;
-      remaining--;
-    }
-    i++;
-    if (i > 10000) break;
+  counts[CBD_ID] -= 8;
+  counts[GIU_ID] = 8;
+  for (const gate of ['NAC-GIU-S1', 'NAC-GIU-S2']) {
+    counts[gate] -= 1;
+    counts[GIU_ID] += 1;
   }
-  for (let k = 0; k < 10; k++) {
-    const a = others[Math.floor(r() * others.length)];
-    const b = others[Math.floor(r() * others.length)];
-    if (a.id !== b.id && counts[a.id] > 0 && counts[b.id] < a.capacity) {
-      counts[a.id]--;
-      counts[b.id]++;
-    }
-  }
+  for (const hub of data.points.filter(p => p.kind === 'station' && p.pilot && p.id !== CBD_ID).slice(0, maintenance + 1))
+    counts[hub.id] -= 1;
 
   const bikes: Bike[] = [];
   let n = 1;

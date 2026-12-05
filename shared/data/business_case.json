@@ -41,7 +41,7 @@
     "subscribers_to_close_gap": 183, "subscribers_revenue_egp_month": 54900, "gap_closed_egp_month": 31143,
     "label": "ILLUSTRATIVE (not signed)"
   },
-  "owners": { "cash_share_of_net_ride_revenue_pct": 25, "terms": "insurance, inspection at intake, points or discounts plus cash share", "add_owners_above_rides_per_vehicle_day": 2.5, "label": "TERMS AGREED" },
+  "owners": { "cash_share_of_net_ride_revenue_pct": 25, "platform_share_of_net_ride_revenue_pct": 75, "terms": "insurance, inspection at intake, points or discounts plus cash share", "add_owners_above_rides_per_vehicle_day": 2.5, "label": "TERMS AGREED" },
   "rollout": [
     { "phase": 0, "name": "Contract", "what": "Approach GIU and AUC for a pilot subscription", "capex_egp": 0, "gate": "One signed or written commitment" },
     { "phase": 1, "name": "Bike pilot", "what": "10 to 15 points (GIU, AUC, R3, densest areas), 3 bikes each", "capex_egp": [210000, 315000], "bikes": [30, 45], "gate": "Rides per vehicle near 1.8 a day or better; real fare and cost data" },

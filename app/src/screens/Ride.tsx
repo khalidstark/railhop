@@ -60,7 +60,7 @@ export function Ride() {
     );
   }
 
-  const fareNow = fareEgp(api.data.business, Math.max(dist, 1));
+  const fareNow = fareEgp(api.data.business, Math.max(dist, 1), route?.kind === "launch");
   const giu = api.data.pointById[trip.to];
 
   const doReturn = async () => {
